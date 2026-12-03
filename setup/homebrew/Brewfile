@@ -51,7 +51,7 @@ cask "android-studio"
 cask "appcleaner"
 # Display management tool
 cask "betterdisplay"
-# Desktop password and login vault
+# Open source desktop password manager with encrypted vault and autofilling
 cask "bitwarden"
 # OpenAI's Codex desktop app for managing coding agents
 cask "codex-app"
@@ -61,11 +61,17 @@ cask "docker-desktop"
 cask "evernote"
 # Web browser
 cask "firefox"
+# Monospaced coding typeface with ligatures for programming operators
 cask "font-fira-code"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
+# Japanese programming typeface combining Monaspace and IBM Plex Sans JP
 cask "font-moralerspace"
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
+# Japanese JetBrains Mono variant with Nerd Fonts icons
 cask "font-udev-gothic-nf"
 # Git client
 cask "fork"
@@ -202,7 +208,6 @@ vscode "yoshi47.selection-path-copier"
 vscode "yzhang.markdown-all-in-one"
 vscode "zainchen.json"
 vscode "zignd.html-css-class-completion"
-go "github.com/go-delve/delve/cmd/dlv"
 go "cmd/go"
 go "cmd/gofmt"
 npm "corepack"

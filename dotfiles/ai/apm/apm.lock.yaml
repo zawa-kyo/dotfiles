@@ -1,16 +1,21 @@
-lockfile_version: '1'
-generated_at: '2026-11-17T13:18:13.921797+00:00'
-apm_version: 0.35.0
+lockfile_version: '4'
+generated_at: '2026-12-03T02:02:57.336471+00:00'
+apm_version: 0.39.0
+manifest_targets: []
 dependencies:
 - repo_url: ayghri/i-have-adhd
   name: i-have-adhd
   host: github.com
-  resolved_commit: 1ecea1993b7fce257ffbd686c070948b5e07eda6
+  resolved_commit: 08ef2113990e2578f5f3097763211f0d53dc0f87
   version: unknown
   virtual_path: skills/i-have-adhd
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:9eabae642eff3104ecd1be7a1f28881bb84548ffe28159481e684bf2e69c1d71
+  content_hash: sha256:cdec75e9122909b8a2787f011d192820d3daaccd655173c624cf81d90e4f1b65
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:8acbb618089b738404f76ac60fca1aaa995d9a87995eddf95f0b777acd7f7d2c
 - repo_url: dreambigou/eli5
   materialization_repo_url: DreambigOu/ELI5
   name: eli5
@@ -20,32 +25,117 @@ dependencies:
   virtual_path: skills/eli5
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:ebe7a298b60d28ac26da8aa505d28dc97d124882abc7f33eddeb0d01e9852058
+  deployed_files:
+  - .agents/skills/eli5
+  - .agents/skills/eli5/SKILL.md
+  - .claude/skills/eli5
+  - .claude/skills/eli5/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/eli5/SKILL.md: sha256:a671efd44a818aee7dbe4ea2ec634079401c3f578c08cb634c2b6181ced2dbe9
+    .claude/skills/eli5/SKILL.md: sha256:a671efd44a818aee7dbe4ea2ec634079401c3f578c08cb634c2b6181ced2dbe9
+  content_hash: sha256:736b95aeaab8ec58f03beb4a23797824b682b93d24de5c182c88c49e7214ba3a
 - repo_url: mattpocock/skills
   name: grilling
   host: github.com
-  resolved_commit: 5863806dd4e15c63174bee4e7515a4256792ecfa
+  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
   version: unknown
   virtual_path: skills/productivity/grilling
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:823f08ad33368a9626991e6782f7ae14b958e39ef8503f6bdb3b98a58d237a58
+  content_hash: sha256:e0e4918ef2675bf3bc0e48fa83c40446cd961c107afdf435cbc2daa774cb0efe
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
 - repo_url: mizchi/skills
   name: empirical-prompt-tuning
   host: github.com
-  resolved_commit: 5a51332694840551613e4cb3812a2c3929bb738c
+  resolved_commit: f9a3069b86a7813c9f39a878667fc811c65b93f1
   version: unknown
   virtual_path: empirical-prompt-tuning
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:2b864d197ac10283265fd7b881075278c84a9bf22267a5f704b2f7e3df449cd8
+  deployed_files:
+  - .agents/skills/empirical-prompt-tuning
+  - .agents/skills/empirical-prompt-tuning/README.md
+  - .agents/skills/empirical-prompt-tuning/SKILL-ja.md
+  - .agents/skills/empirical-prompt-tuning/SKILL.md
+  - .claude/skills/empirical-prompt-tuning
+  - .claude/skills/empirical-prompt-tuning/README.md
+  - .claude/skills/empirical-prompt-tuning/SKILL-ja.md
+  - .claude/skills/empirical-prompt-tuning/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/empirical-prompt-tuning/README.md: sha256:0381b09cb59997829e8d2241585c2f9056c4cd9b0adc12bc09572d949d266bcd
+    .agents/skills/empirical-prompt-tuning/SKILL-ja.md: sha256:d61f3d60f5e5e64d8112bbec609fc4552619fdeee9bb685d5a2786910c0e2a2e
+    .agents/skills/empirical-prompt-tuning/SKILL.md: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
+    .claude/skills/empirical-prompt-tuning/README.md: sha256:0381b09cb59997829e8d2241585c2f9056c4cd9b0adc12bc09572d949d266bcd
+    .claude/skills/empirical-prompt-tuning/SKILL-ja.md: sha256:d61f3d60f5e5e64d8112bbec609fc4552619fdeee9bb685d5a2786910c0e2a2e
+    .claude/skills/empirical-prompt-tuning/SKILL.md: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
+  content_hash: sha256:99e533fa41a7c1e65552a1e66226fccd9e47f029858e6aa604933090fbd7eb3e
 - repo_url: zawa-kyo/skills
   name: zawa-kyo-skills
   host: github.com
   resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
   version: 0.1.0
   package_type: apm_package
-  content_hash: sha256:ab192ac1fb0ae8a404bdf3922292dfc1938c2e69f17025cf2e0d561e00577dc5
+  content_hash: sha256:604ac2fb5622b620b22af9f943c540482719e64c294fda880a243c047b76165c
+  package_targets:
+  - agent-skills
+  carried_licenses:
+  - path: dev/bootstrap-repo-docs/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: dev/guide-automated-tests/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: dev/guide-e2e-tests/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: dev/guide-integration-tests/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: dev/guide-unit-tests/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: dev/review-essential-code/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: dev/suggest-commit-messages/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: private/skills/distill-japanese-edits/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: private/skills/sync-bilingual-docs/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: thinking/challenge-completed-work/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: thinking/compare-distinct-approaches/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: thinking/coordinate-independent-reviews/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: thinking/refine-developing-reasoning/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: writing/edit-existing-document/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: writing/revise-english-writing/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: writing/revise-japanese-writing/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: writing/rewrite-final-plan/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+  - path: writing/summarize-discussion-coherently/LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
   name: bootstrap-repo-docs
   host: github.com
@@ -56,7 +146,11 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
-  content_hash: sha256:ca9485f85d08c70420580b3725a1d8437aca191a9df2f127a440bf71118cf69f
+  content_hash: sha256:6cb0e643ef8ebca21d067a82e91eb590baadc0d65f3afb3624f760965b1feabf
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
   name: guide-automated-tests
   host: github.com
@@ -67,7 +161,11 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: hybrid
-  content_hash: sha256:b8c67f17a29643d4dce4a5e09122a3237475b7fe0f2802c243f57cfbca977d57
+  content_hash: sha256:29a0271a721899c7eea5f7a955dd832628fbeccf578031e47c37ec59a8623104
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
   name: review-essential-code
   host: github.com
@@ -78,8 +176,12 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: hybrid
-  content_hash: sha256:688d787b99ccf6e31d582c800e11d79aea47ae2cdb43ce7634a8d824a61f7864
+  content_hash: sha256:7bbffc36d49e925143d0648d7f7b7278ee1aa803c77f23fb4e0b6d448e7b7b25
   declared_license: MIT
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
   name: suggest-commit-messages
   host: github.com
@@ -90,7 +192,11 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
-  content_hash: sha256:b932278b2f6da4da4af0bbfcc70cfc4236785872072e03cd928517b36f4c62ff
+  content_hash: sha256:b6faaa96c99229096c50205c2782d922b174c1bb475587e9fabafd6b971956b5
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
   name: challenge-completed-work
   host: github.com
@@ -101,7 +207,11 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
-  content_hash: sha256:3e28729787f38e73fc62493afec93222705fcf9fa631c6d549079ba3675cd127
+  content_hash: sha256:4c5e7299df36e6db4724bc82b2258fd5c19c824c887ae8d2a8497d70136de48e
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
   name: compare-distinct-approaches
   host: github.com
@@ -112,7 +222,11 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
-  content_hash: sha256:82fc08dcf5fd49c79bed22636f3a5e0dc8fe2cded523151eb7263f85b0064e05
+  content_hash: sha256:9a0545c3658423c43bf8430606a7d42506477f9e5b86a989f71dbeefe426aaab
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
   name: coordinate-independent-reviews
   host: github.com
@@ -123,7 +237,11 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
-  content_hash: sha256:29d340c7856a4a4403cd6dc341c7111add4131da76847b6383d1b933cb83a868
+  content_hash: sha256:0d03ed3f75b7c8a99e17e5ce4fb1826d690958ef00eb4a7ee23ada86b06d881d
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
   name: refine-developing-reasoning
   host: github.com
@@ -134,7 +252,11 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
-  content_hash: sha256:712f639023d90422a6a4a554add9bca9a72bad2f5f3cdc2c77e4615626c86686
+  content_hash: sha256:fbc4538ae7a42c2ce2d4839201b1007840fdd703e85617d1f0ec40f4b22d4fe3
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
   name: edit-existing-document
   host: github.com
@@ -145,7 +267,11 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: hybrid
-  content_hash: sha256:e2b7eb2046defe1f8b01a75adeb06b7385af75f6ce8516ff736e629d106f6e13
+  content_hash: sha256:4f5cae1dbea5374004e1d1b844d1902016cf4cce6466551cb18f60fdd45abe6a
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
   name: japanese-writing-lint
   host: github.com
@@ -182,7 +308,10 @@ dependencies:
     .codex/hooks/japanese-writing-lint/runtime/setup.ts: sha256:c95f521c19100599835af32034d5ae201c7194313682009bfb4cf915bdb3a021
     .codex/hooks/japanese-writing-lint/runtime/textlint/.textlintrc.json: sha256:6c9360da465e67960132ad7bc4ec9a094d2092ccb3c54ff932ce48fd0f2f62ff
     .codex/hooks/japanese-writing-lint/runtime/tsconfig.json: sha256:09f55aca71e9b97382185cf2f535a7fda1f2d179d9efa3707ab358ae9187ca79
-  content_hash: sha256:600a0b6ee5bb889a5185cdb9bd44d4eaaf9589123a0d166862cf4ce60a64405c
+  content_hash: sha256:ea33fa2fcd4ccc4f9bafbde9177db3a829a01a4b4ebc2de1dfd8f07048520626
+  package_targets:
+  - claude
+  - codex
   declared_license: MIT
 - repo_url: zawa-kyo/skills
   name: revise-english-writing
@@ -194,7 +323,11 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: hybrid
-  content_hash: sha256:3c24d3297267cd636c2791cfa1cfc7d082515811fa582ecfa0cd7ca7ca67fb63
+  content_hash: sha256:2090e4519f0c88f9a98b8c801e715445a1096c705ffe4f557951f64d931dd5ee
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
   name: revise-japanese-writing
   host: github.com
@@ -205,7 +338,11 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
-  content_hash: sha256:11cbbce0e67cdd23bfe2d8f49e4131dc11bdfddaa154cad6bcb30d2c802e3da8
+  content_hash: sha256:c3a2d53a8e14f6929cc9499f374f7d901e5e6ec054931d5491f7bbaa03a43b85
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
   name: rewrite-final-plan
   host: github.com
@@ -216,7 +353,11 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
-  content_hash: sha256:7c801a77a62ad52ffdf5361e2ca4f2a44487d83b86a03c8ecb4970cb87f00949
+  content_hash: sha256:9a32c6aa7c23ca6a67cdba21b7bb3e2983030a44a945f67bb14da70352f417c2
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
   name: summarize-discussion-coherently
   host: github.com
@@ -227,7 +368,11 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
-  content_hash: sha256:f26ba9b2c2f047282248b0303d610cc9e36fd5895e4438940f2a4dda2be82a26
+  content_hash: sha256:706b20735f2d2c280a0492ab8006e4dee712f693ab4e70a24ddbf1bde4f00c8e
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: hardikpandya/stop-slop
   name: stop-slop
   host: github.com
@@ -236,7 +381,39 @@ dependencies:
   depth: 3
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
-  content_hash: sha256:2e93df9fc59dbc268f98b75b51be8751f8db4e8c3943bb7f4beafa244a05785a
+  deployed_files:
+  - .agents/skills/stop-slop
+  - .agents/skills/stop-slop/CHANGELOG.md
+  - .agents/skills/stop-slop/LICENSE
+  - .agents/skills/stop-slop/README.md
+  - .agents/skills/stop-slop/SKILL.md
+  - .agents/skills/stop-slop/references/examples.md
+  - .agents/skills/stop-slop/references/phrases.md
+  - .agents/skills/stop-slop/references/structures.md
+  - .claude/skills/stop-slop
+  - .claude/skills/stop-slop/CHANGELOG.md
+  - .claude/skills/stop-slop/LICENSE
+  - .claude/skills/stop-slop/README.md
+  - .claude/skills/stop-slop/SKILL.md
+  - .claude/skills/stop-slop/references/examples.md
+  - .claude/skills/stop-slop/references/phrases.md
+  - .claude/skills/stop-slop/references/structures.md
+  deployed_file_hashes:
+    .agents/skills/stop-slop/CHANGELOG.md: sha256:fe2f1484ef02abf22efc09def89bac186a2235831fd0da13d4895edb19cc6dd0
+    .agents/skills/stop-slop/LICENSE: sha256:2e2b2beaf41cc0ce28485455a62aed81777cdcdf68702e142427aef1cd720f2c
+    .agents/skills/stop-slop/README.md: sha256:d5c699e712e62d286aa4314e6b4ba02cde7a9da36ce56102660f98d1a8ceebba
+    .agents/skills/stop-slop/SKILL.md: sha256:7432a1d9ebdd42b27666da8458af252edf549f723fb14bcd4791425103930310
+    .agents/skills/stop-slop/references/examples.md: sha256:49c592899eb4457f95d0767e15e3143569e2cef50f2927c3174e62432984cd3d
+    .agents/skills/stop-slop/references/phrases.md: sha256:4ca1b7e97123b5c67eff3dc97e5e977332e0b24021265c1553888a93ec33fa93
+    .agents/skills/stop-slop/references/structures.md: sha256:ffbf1316c7fb5aaf552de005609a64a9639b546ecd76bfb0e482864d5bbe6f58
+    .claude/skills/stop-slop/CHANGELOG.md: sha256:fe2f1484ef02abf22efc09def89bac186a2235831fd0da13d4895edb19cc6dd0
+    .claude/skills/stop-slop/LICENSE: sha256:2e2b2beaf41cc0ce28485455a62aed81777cdcdf68702e142427aef1cd720f2c
+    .claude/skills/stop-slop/README.md: sha256:d5c699e712e62d286aa4314e6b4ba02cde7a9da36ce56102660f98d1a8ceebba
+    .claude/skills/stop-slop/SKILL.md: sha256:7432a1d9ebdd42b27666da8458af252edf549f723fb14bcd4791425103930310
+    .claude/skills/stop-slop/references/examples.md: sha256:49c592899eb4457f95d0767e15e3143569e2cef50f2927c3174e62432984cd3d
+    .claude/skills/stop-slop/references/phrases.md: sha256:4ca1b7e97123b5c67eff3dc97e5e977332e0b24021265c1553888a93ec33fa93
+    .claude/skills/stop-slop/references/structures.md: sha256:ffbf1316c7fb5aaf552de005609a64a9639b546ecd76bfb0e482864d5bbe6f58
+  content_hash: sha256:2dbfc72fcbf4ae9d11e1ee3448df3e107a5dc2cc7d8022329db0c1cc1660c0be
 - repo_url: zawa-kyo/skills
   name: guide-e2e-tests
   host: github.com
@@ -247,7 +424,11 @@ dependencies:
   depth: 3
   resolved_by: zawa-kyo/skills
   package_type: hybrid
-  content_hash: sha256:d77b7aaa70da377cb8131bc87ce8b92ab55a845bb5b3cde653ba8b5e4b2ac40b
+  content_hash: sha256:d15c710ab923c709b34b9be0c97436394bdcce2bfd98d79be34876d0ccc9bc60
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
   name: guide-integration-tests
   host: github.com
@@ -258,7 +439,11 @@ dependencies:
   depth: 3
   resolved_by: zawa-kyo/skills
   package_type: hybrid
-  content_hash: sha256:606d06da52015d063dfed45655240cd4033c0c32e6add0405ebc1095c0e87e7c
+  content_hash: sha256:0e0d9100a274e36ae7e0914d5c283991ff4fe9779461d01f39f5de582767b371
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
   name: guide-unit-tests
   host: github.com
@@ -303,13 +488,17 @@ dependencies:
     .agents/skills/guide-unit-tests/references/04-test-design.md: sha256:ff8b6ea0d1fbc903d48b3d4156858f9defe368c5d9585c7329cd82fb8dd0ae4f
     .agents/skills/guide-unit-tests/references/05-implementation.md: sha256:af3ba88930ff7aedcbe64ff4f2c7c53cded3e4f72c2ba7e820db6e76a6badcab
     .agents/skills/guide-unit-tests/references/06-self-review.md: sha256:93597c3e941ad615ee6c22e12d90f38dae841b3c0c756eb2ef530123a17326ab
-  content_hash: sha256:717db701fca9180a173c2b4a9be63ffbfbbbaf31f0d0cf1d3d35eafa6c571974
+  content_hash: sha256:0480e9f9b9a82ec91713501099243d4db0e9069c77d8eb5ca12c47d91d74d2c5
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 deployments:
 - kind: project-relative
   target: agents
   value: .agents/skills/guide-unit-tests/maintenance-ja/design.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -318,7 +507,7 @@ deployments:
   target: agents
   value: .agents/skills/guide-unit-tests/maintenance-ja/rule-index.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -327,7 +516,7 @@ deployments:
   target: agents
   value: .agents/skills/guide-unit-tests/maintenance/design.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -336,7 +525,7 @@ deployments:
   target: agents
   value: .agents/skills/guide-unit-tests/maintenance/rule-index.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -345,7 +534,7 @@ deployments:
   target: agents
   value: .agents/skills/guide-unit-tests/references-ja/01-purpose.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -354,7 +543,7 @@ deployments:
   target: agents
   value: .agents/skills/guide-unit-tests/references-ja/02-context.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -363,7 +552,7 @@ deployments:
   target: agents
   value: .agents/skills/guide-unit-tests/references-ja/03-test-strategy.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -372,7 +561,7 @@ deployments:
   target: agents
   value: .agents/skills/guide-unit-tests/references-ja/04-test-design.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -381,7 +570,7 @@ deployments:
   target: agents
   value: .agents/skills/guide-unit-tests/references-ja/05-implementation.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -390,7 +579,7 @@ deployments:
   target: agents
   value: .agents/skills/guide-unit-tests/references-ja/06-self-review.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -399,7 +588,7 @@ deployments:
   target: agents
   value: .agents/skills/guide-unit-tests/references/01-purpose.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -408,7 +597,7 @@ deployments:
   target: agents
   value: .agents/skills/guide-unit-tests/references/02-context.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -417,7 +606,7 @@ deployments:
   target: agents
   value: .agents/skills/guide-unit-tests/references/03-test-strategy.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -426,7 +615,7 @@ deployments:
   target: agents
   value: .agents/skills/guide-unit-tests/references/04-test-design.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -435,7 +624,7 @@ deployments:
   target: agents
   value: .agents/skills/guide-unit-tests/references/05-implementation.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -444,7 +633,7 @@ deployments:
   target: agents
   value: .agents/skills/guide-unit-tests/references/06-self-review.md
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/dev/guide-unit-tests
   active_owner: zawa-kyo/skills/dev/guide-unit-tests
@@ -453,7 +642,7 @@ deployments:
   target: claude
   value: .claude/hooks/japanese-writing-lint/runtime/japanese-markdown-lint.ts
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/writing/japanese-writing-lint
   active_owner: zawa-kyo/skills/writing/japanese-writing-lint
@@ -462,7 +651,7 @@ deployments:
   target: claude
   value: .claude/hooks/japanese-writing-lint/runtime/package-lock.json
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/writing/japanese-writing-lint
   active_owner: zawa-kyo/skills/writing/japanese-writing-lint
@@ -471,7 +660,7 @@ deployments:
   target: claude
   value: .claude/hooks/japanese-writing-lint/runtime/package.json
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/writing/japanese-writing-lint
   active_owner: zawa-kyo/skills/writing/japanese-writing-lint
@@ -480,7 +669,7 @@ deployments:
   target: claude
   value: .claude/hooks/japanese-writing-lint/runtime/setup.ts
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/writing/japanese-writing-lint
   active_owner: zawa-kyo/skills/writing/japanese-writing-lint
@@ -489,7 +678,7 @@ deployments:
   target: claude
   value: .claude/hooks/japanese-writing-lint/runtime/textlint/.textlintrc.json
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/writing/japanese-writing-lint
   active_owner: zawa-kyo/skills/writing/japanese-writing-lint
@@ -498,16 +687,268 @@ deployments:
   target: claude
   value: .claude/hooks/japanese-writing-lint/runtime/tsconfig.json
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/writing/japanese-writing-lint
   active_owner: zawa-kyo/skills/writing/japanese-writing-lint
   content_hash: sha256:09f55aca71e9b97382185cf2f535a7fda1f2d179d9efa3707ab358ae9187ca79
 - kind: project-relative
+  target: claude
+  value: .claude/skills/eli5
+  runtime: null
+  scope: user
+  owners:
+  - dreambigou/eli5/skills/eli5
+  active_owner: dreambigou/eli5/skills/eli5
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/eli5/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - dreambigou/eli5/skills/eli5
+  active_owner: dreambigou/eli5/skills/eli5
+  content_hash: sha256:a671efd44a818aee7dbe4ea2ec634079401c3f578c08cb634c2b6181ced2dbe9
+- kind: project-relative
+  target: claude
+  value: .claude/skills/empirical-prompt-tuning
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/skills/empirical-prompt-tuning
+  active_owner: mizchi/skills/empirical-prompt-tuning
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/empirical-prompt-tuning/README.md
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/skills/empirical-prompt-tuning
+  active_owner: mizchi/skills/empirical-prompt-tuning
+  content_hash: sha256:0381b09cb59997829e8d2241585c2f9056c4cd9b0adc12bc09572d949d266bcd
+- kind: project-relative
+  target: claude
+  value: .claude/skills/empirical-prompt-tuning/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/skills/empirical-prompt-tuning
+  active_owner: mizchi/skills/empirical-prompt-tuning
+  content_hash: sha256:d61f3d60f5e5e64d8112bbec609fc4552619fdeee9bb685d5a2786910c0e2a2e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/empirical-prompt-tuning/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/skills/empirical-prompt-tuning
+  active_owner: mizchi/skills/empirical-prompt-tuning
+  content_hash: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/stop-slop
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/stop-slop/CHANGELOG.md
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: sha256:fe2f1484ef02abf22efc09def89bac186a2235831fd0da13d4895edb19cc6dd0
+- kind: project-relative
+  target: claude
+  value: .claude/skills/stop-slop/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: sha256:2e2b2beaf41cc0ce28485455a62aed81777cdcdf68702e142427aef1cd720f2c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/stop-slop/README.md
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: sha256:d5c699e712e62d286aa4314e6b4ba02cde7a9da36ce56102660f98d1a8ceebba
+- kind: project-relative
+  target: claude
+  value: .claude/skills/stop-slop/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: sha256:7432a1d9ebdd42b27666da8458af252edf549f723fb14bcd4791425103930310
+- kind: project-relative
+  target: claude
+  value: .claude/skills/stop-slop/references/examples.md
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: sha256:49c592899eb4457f95d0767e15e3143569e2cef50f2927c3174e62432984cd3d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/stop-slop/references/phrases.md
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: sha256:4ca1b7e97123b5c67eff3dc97e5e977332e0b24021265c1553888a93ec33fa93
+- kind: project-relative
+  target: claude
+  value: .claude/skills/stop-slop/references/structures.md
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: sha256:ffbf1316c7fb5aaf552de005609a64a9639b546ecd76bfb0e482864d5bbe6f58
+- kind: project-relative
+  target: codex
+  value: .agents/skills/eli5
+  runtime: null
+  scope: user
+  owners:
+  - dreambigou/eli5/skills/eli5
+  active_owner: dreambigou/eli5/skills/eli5
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/eli5/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - dreambigou/eli5/skills/eli5
+  active_owner: dreambigou/eli5/skills/eli5
+  content_hash: sha256:a671efd44a818aee7dbe4ea2ec634079401c3f578c08cb634c2b6181ced2dbe9
+- kind: project-relative
+  target: codex
+  value: .agents/skills/empirical-prompt-tuning
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/skills/empirical-prompt-tuning
+  active_owner: mizchi/skills/empirical-prompt-tuning
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/empirical-prompt-tuning/README.md
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/skills/empirical-prompt-tuning
+  active_owner: mizchi/skills/empirical-prompt-tuning
+  content_hash: sha256:0381b09cb59997829e8d2241585c2f9056c4cd9b0adc12bc09572d949d266bcd
+- kind: project-relative
+  target: codex
+  value: .agents/skills/empirical-prompt-tuning/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/skills/empirical-prompt-tuning
+  active_owner: mizchi/skills/empirical-prompt-tuning
+  content_hash: sha256:d61f3d60f5e5e64d8112bbec609fc4552619fdeee9bb685d5a2786910c0e2a2e
+- kind: project-relative
+  target: codex
+  value: .agents/skills/empirical-prompt-tuning/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mizchi/skills/empirical-prompt-tuning
+  active_owner: mizchi/skills/empirical-prompt-tuning
+  content_hash: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
+- kind: project-relative
+  target: codex
+  value: .agents/skills/stop-slop
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/stop-slop/CHANGELOG.md
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: sha256:fe2f1484ef02abf22efc09def89bac186a2235831fd0da13d4895edb19cc6dd0
+- kind: project-relative
+  target: codex
+  value: .agents/skills/stop-slop/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: sha256:2e2b2beaf41cc0ce28485455a62aed81777cdcdf68702e142427aef1cd720f2c
+- kind: project-relative
+  target: codex
+  value: .agents/skills/stop-slop/README.md
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: sha256:d5c699e712e62d286aa4314e6b4ba02cde7a9da36ce56102660f98d1a8ceebba
+- kind: project-relative
+  target: codex
+  value: .agents/skills/stop-slop/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: sha256:7432a1d9ebdd42b27666da8458af252edf549f723fb14bcd4791425103930310
+- kind: project-relative
+  target: codex
+  value: .agents/skills/stop-slop/references/examples.md
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: sha256:49c592899eb4457f95d0767e15e3143569e2cef50f2927c3174e62432984cd3d
+- kind: project-relative
+  target: codex
+  value: .agents/skills/stop-slop/references/phrases.md
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: sha256:4ca1b7e97123b5c67eff3dc97e5e977332e0b24021265c1553888a93ec33fa93
+- kind: project-relative
+  target: codex
+  value: .agents/skills/stop-slop/references/structures.md
+  runtime: null
+  scope: user
+  owners:
+  - hardikpandya/stop-slop
+  active_owner: hardikpandya/stop-slop
+  content_hash: sha256:ffbf1316c7fb5aaf552de005609a64a9639b546ecd76bfb0e482864d5bbe6f58
+- kind: project-relative
   target: codex
   value: .codex/hooks/japanese-writing-lint/runtime/japanese-markdown-lint.ts
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/writing/japanese-writing-lint
   active_owner: zawa-kyo/skills/writing/japanese-writing-lint
@@ -516,7 +957,7 @@ deployments:
   target: codex
   value: .codex/hooks/japanese-writing-lint/runtime/package-lock.json
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/writing/japanese-writing-lint
   active_owner: zawa-kyo/skills/writing/japanese-writing-lint
@@ -525,7 +966,7 @@ deployments:
   target: codex
   value: .codex/hooks/japanese-writing-lint/runtime/package.json
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/writing/japanese-writing-lint
   active_owner: zawa-kyo/skills/writing/japanese-writing-lint
@@ -534,7 +975,7 @@ deployments:
   target: codex
   value: .codex/hooks/japanese-writing-lint/runtime/setup.ts
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/writing/japanese-writing-lint
   active_owner: zawa-kyo/skills/writing/japanese-writing-lint
@@ -543,7 +984,7 @@ deployments:
   target: codex
   value: .codex/hooks/japanese-writing-lint/runtime/textlint/.textlintrc.json
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/writing/japanese-writing-lint
   active_owner: zawa-kyo/skills/writing/japanese-writing-lint
@@ -552,7 +993,7 @@ deployments:
   target: codex
   value: .codex/hooks/japanese-writing-lint/runtime/tsconfig.json
   runtime: null
-  scope: project
+  scope: user
   owners:
   - zawa-kyo/skills/writing/japanese-writing-lint
   active_owner: zawa-kyo/skills/writing/japanese-writing-lint
