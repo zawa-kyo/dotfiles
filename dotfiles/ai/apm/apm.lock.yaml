@@ -1,17 +1,37 @@
 lockfile_version: '4'
-generated_at: '2026-12-03T02:02:57.336471+00:00'
-apm_version: 0.39.0
+generated_at: '2026-12-11T02:57:31.279101+00:00'
+apm_version: 0.39.4
 manifest_targets: []
 dependencies:
 - repo_url: ayghri/i-have-adhd
   name: i-have-adhd
   host: github.com
-  resolved_commit: 08ef2113990e2578f5f3097763211f0d53dc0f87
+  resolved_commit: 658a9d0ff51e087300d864d8fa3569426337f997
   version: unknown
   virtual_path: skills/i-have-adhd
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:cdec75e9122909b8a2787f011d192820d3daaccd655173c624cf81d90e4f1b65
+  deployed_files:
+  - .agents/skills/i-have-adhd
+  - .agents/skills/i-have-adhd/LICENSE
+  - .agents/skills/i-have-adhd/SKILL.md
+  - .agents/skills/i-have-adhd/agents/gemini.toml
+  - .agents/skills/i-have-adhd/agents/openai.yaml
+  - .claude/skills/i-have-adhd
+  - .claude/skills/i-have-adhd/LICENSE
+  - .claude/skills/i-have-adhd/SKILL.md
+  - .claude/skills/i-have-adhd/agents/gemini.toml
+  - .claude/skills/i-have-adhd/agents/openai.yaml
+  deployed_file_hashes:
+    .agents/skills/i-have-adhd/LICENSE: sha256:8acbb618089b738404f76ac60fca1aaa995d9a87995eddf95f0b777acd7f7d2c
+    .agents/skills/i-have-adhd/SKILL.md: sha256:88955c019bbb1419ff4b49dbb1f80a867467de6233d7865af2e06a7d7b76c7d3
+    .agents/skills/i-have-adhd/agents/gemini.toml: sha256:e1a26c1b9f5772f8321f914407a0b1dfee47c20aa32fbb8c76e7b1d72a05f449
+    .agents/skills/i-have-adhd/agents/openai.yaml: sha256:2c51291283dcefdca43ca6b0c08172f225c7c26a9783ec444d6bdfa51ca96f8f
+    .claude/skills/i-have-adhd/LICENSE: sha256:8acbb618089b738404f76ac60fca1aaa995d9a87995eddf95f0b777acd7f7d2c
+    .claude/skills/i-have-adhd/SKILL.md: sha256:88955c019bbb1419ff4b49dbb1f80a867467de6233d7865af2e06a7d7b76c7d3
+    .claude/skills/i-have-adhd/agents/gemini.toml: sha256:e1a26c1b9f5772f8321f914407a0b1dfee47c20aa32fbb8c76e7b1d72a05f449
+    .claude/skills/i-have-adhd/agents/openai.yaml: sha256:2c51291283dcefdca43ca6b0c08172f225c7c26a9783ec444d6bdfa51ca96f8f
+  content_hash: sha256:94c73538f4b4a09afee6554b52874c71f6a9a9bc640607893d04c5076f3e904b
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -37,12 +57,28 @@ dependencies:
 - repo_url: mattpocock/skills
   name: grilling
   host: github.com
-  resolved_commit: fe3b143d813e0d9f0b22531e4e4c5f239745d643
+  resolved_commit: de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e
   version: unknown
   virtual_path: skills/productivity/grilling
   is_virtual: true
   package_type: claude_skill
-  content_hash: sha256:e0e4918ef2675bf3bc0e48fa83c40446cd961c107afdf435cbc2daa774cb0efe
+  deployed_files:
+  - .agents/skills/grilling
+  - .agents/skills/grilling/LICENSE
+  - .agents/skills/grilling/SKILL.md
+  - .agents/skills/grilling/agents/openai.yaml
+  - .claude/skills/grilling
+  - .claude/skills/grilling/LICENSE
+  - .claude/skills/grilling/SKILL.md
+  - .claude/skills/grilling/agents/openai.yaml
+  deployed_file_hashes:
+    .agents/skills/grilling/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+    .agents/skills/grilling/SKILL.md: sha256:f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb
+    .agents/skills/grilling/agents/openai.yaml: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
+    .claude/skills/grilling/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+    .claude/skills/grilling/SKILL.md: sha256:f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb
+    .claude/skills/grilling/agents/openai.yaml: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
+  content_hash: sha256:43b3777ad7387576f40fdc696bf3f0b8728a8e5cfb3c2e81c446b104060510ee
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -50,7 +86,7 @@ dependencies:
 - repo_url: mizchi/skills
   name: empirical-prompt-tuning
   host: github.com
-  resolved_commit: f9a3069b86a7813c9f39a878667fc811c65b93f1
+  resolved_commit: fd8811144363a5c6d970fa0334fd48f51c60e0b7
   version: unknown
   virtual_path: empirical-prompt-tuning
   is_virtual: true
@@ -140,6 +176,7 @@ dependencies:
   name: bootstrap-repo-docs
   host: github.com
   resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
   version: unknown
   virtual_path: dev/bootstrap-repo-docs
   is_virtual: true
@@ -155,6 +192,7 @@ dependencies:
   name: guide-automated-tests
   host: github.com
   resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
   version: 0.1.0
   virtual_path: dev/guide-automated-tests
   is_virtual: true
@@ -170,6 +208,7 @@ dependencies:
   name: review-essential-code
   host: github.com
   resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
   version: 0.1.0
   virtual_path: dev/review-essential-code
   is_virtual: true
@@ -186,6 +225,7 @@ dependencies:
   name: suggest-commit-messages
   host: github.com
   resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
   version: unknown
   virtual_path: dev/suggest-commit-messages
   is_virtual: true
@@ -201,6 +241,7 @@ dependencies:
   name: challenge-completed-work
   host: github.com
   resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
   version: unknown
   virtual_path: thinking/challenge-completed-work
   is_virtual: true
@@ -216,6 +257,7 @@ dependencies:
   name: compare-distinct-approaches
   host: github.com
   resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
   version: unknown
   virtual_path: thinking/compare-distinct-approaches
   is_virtual: true
@@ -231,6 +273,7 @@ dependencies:
   name: coordinate-independent-reviews
   host: github.com
   resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
   version: unknown
   virtual_path: thinking/coordinate-independent-reviews
   is_virtual: true
@@ -246,6 +289,7 @@ dependencies:
   name: refine-developing-reasoning
   host: github.com
   resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
   version: unknown
   virtual_path: thinking/refine-developing-reasoning
   is_virtual: true
@@ -261,6 +305,7 @@ dependencies:
   name: edit-existing-document
   host: github.com
   resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
   version: 0.1.0
   virtual_path: writing/edit-existing-document
   is_virtual: true
@@ -276,6 +321,7 @@ dependencies:
   name: japanese-writing-lint
   host: github.com
   resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
   version: 0.1.0
   virtual_path: writing/japanese-writing-lint
   is_virtual: true
@@ -317,6 +363,7 @@ dependencies:
   name: revise-english-writing
   host: github.com
   resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
   version: 0.1.0
   virtual_path: writing/revise-english-writing
   is_virtual: true
@@ -332,6 +379,7 @@ dependencies:
   name: revise-japanese-writing
   host: github.com
   resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
   version: unknown
   virtual_path: writing/revise-japanese-writing
   is_virtual: true
@@ -347,6 +395,7 @@ dependencies:
   name: rewrite-final-plan
   host: github.com
   resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
   version: unknown
   virtual_path: writing/rewrite-final-plan
   is_virtual: true
@@ -362,6 +411,7 @@ dependencies:
   name: summarize-discussion-coherently
   host: github.com
   resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
   version: unknown
   virtual_path: writing/summarize-discussion-coherently
   is_virtual: true
@@ -748,6 +798,87 @@ deployments:
   content_hash: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
 - kind: project-relative
   target: claude
+  value: .claude/skills/grilling
+  runtime: null
+  scope: user
+  owners:
+  - mattpocock/skills/skills/productivity/grilling
+  active_owner: mattpocock/skills/skills/productivity/grilling
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/grilling/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mattpocock/skills/skills/productivity/grilling
+  active_owner: mattpocock/skills/skills/productivity/grilling
+  content_hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/grilling/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mattpocock/skills/skills/productivity/grilling
+  active_owner: mattpocock/skills/skills/productivity/grilling
+  content_hash: sha256:f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/grilling/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - mattpocock/skills/skills/productivity/grilling
+  active_owner: mattpocock/skills/skills/productivity/grilling
+  content_hash: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/i-have-adhd
+  runtime: null
+  scope: user
+  owners:
+  - ayghri/i-have-adhd/skills/i-have-adhd
+  active_owner: ayghri/i-have-adhd/skills/i-have-adhd
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/i-have-adhd/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - ayghri/i-have-adhd/skills/i-have-adhd
+  active_owner: ayghri/i-have-adhd/skills/i-have-adhd
+  content_hash: sha256:8acbb618089b738404f76ac60fca1aaa995d9a87995eddf95f0b777acd7f7d2c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/i-have-adhd/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - ayghri/i-have-adhd/skills/i-have-adhd
+  active_owner: ayghri/i-have-adhd/skills/i-have-adhd
+  content_hash: sha256:88955c019bbb1419ff4b49dbb1f80a867467de6233d7865af2e06a7d7b76c7d3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/i-have-adhd/agents/gemini.toml
+  runtime: null
+  scope: user
+  owners:
+  - ayghri/i-have-adhd/skills/i-have-adhd
+  active_owner: ayghri/i-have-adhd/skills/i-have-adhd
+  content_hash: sha256:e1a26c1b9f5772f8321f914407a0b1dfee47c20aa32fbb8c76e7b1d72a05f449
+- kind: project-relative
+  target: claude
+  value: .claude/skills/i-have-adhd/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - ayghri/i-have-adhd/skills/i-have-adhd
+  active_owner: ayghri/i-have-adhd/skills/i-have-adhd
+  content_hash: sha256:2c51291283dcefdca43ca6b0c08172f225c7c26a9783ec444d6bdfa51ca96f8f
+- kind: project-relative
+  target: claude
   value: .claude/skills/stop-slop
   runtime: null
   scope: user
@@ -872,6 +1003,87 @@ deployments:
   - mizchi/skills/empirical-prompt-tuning
   active_owner: mizchi/skills/empirical-prompt-tuning
   content_hash: sha256:f8d50b699e5c3029152c362a2936cdedb6167c2d69bdfb68a77d959ce4d78fe2
+- kind: project-relative
+  target: codex
+  value: .agents/skills/grilling
+  runtime: null
+  scope: user
+  owners:
+  - mattpocock/skills/skills/productivity/grilling
+  active_owner: mattpocock/skills/skills/productivity/grilling
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/grilling/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - mattpocock/skills/skills/productivity/grilling
+  active_owner: mattpocock/skills/skills/productivity/grilling
+  content_hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- kind: project-relative
+  target: codex
+  value: .agents/skills/grilling/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - mattpocock/skills/skills/productivity/grilling
+  active_owner: mattpocock/skills/skills/productivity/grilling
+  content_hash: sha256:f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb
+- kind: project-relative
+  target: codex
+  value: .agents/skills/grilling/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - mattpocock/skills/skills/productivity/grilling
+  active_owner: mattpocock/skills/skills/productivity/grilling
+  content_hash: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
+- kind: project-relative
+  target: codex
+  value: .agents/skills/i-have-adhd
+  runtime: null
+  scope: user
+  owners:
+  - ayghri/i-have-adhd/skills/i-have-adhd
+  active_owner: ayghri/i-have-adhd/skills/i-have-adhd
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/i-have-adhd/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - ayghri/i-have-adhd/skills/i-have-adhd
+  active_owner: ayghri/i-have-adhd/skills/i-have-adhd
+  content_hash: sha256:8acbb618089b738404f76ac60fca1aaa995d9a87995eddf95f0b777acd7f7d2c
+- kind: project-relative
+  target: codex
+  value: .agents/skills/i-have-adhd/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - ayghri/i-have-adhd/skills/i-have-adhd
+  active_owner: ayghri/i-have-adhd/skills/i-have-adhd
+  content_hash: sha256:88955c019bbb1419ff4b49dbb1f80a867467de6233d7865af2e06a7d7b76c7d3
+- kind: project-relative
+  target: codex
+  value: .agents/skills/i-have-adhd/agents/gemini.toml
+  runtime: null
+  scope: user
+  owners:
+  - ayghri/i-have-adhd/skills/i-have-adhd
+  active_owner: ayghri/i-have-adhd/skills/i-have-adhd
+  content_hash: sha256:e1a26c1b9f5772f8321f914407a0b1dfee47c20aa32fbb8c76e7b1d72a05f449
+- kind: project-relative
+  target: codex
+  value: .agents/skills/i-have-adhd/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - ayghri/i-have-adhd/skills/i-have-adhd
+  active_owner: ayghri/i-have-adhd/skills/i-have-adhd
+  content_hash: sha256:2c51291283dcefdca43ca6b0c08172f225c7c26a9783ec444d6bdfa51ca96f8f
 - kind: project-relative
   target: codex
   value: .agents/skills/stop-slop
