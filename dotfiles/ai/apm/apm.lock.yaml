@@ -1,6 +1,6 @@
 lockfile_version: '4'
-generated_at: '2026-12-11T02:57:31.279101+00:00'
-apm_version: 0.39.4
+generated_at: '2026-12-19T10:25:45.451722+00:00'
+apm_version: 0.40.1
 manifest_targets: []
 dependencies:
 - repo_url: ayghri/i-have-adhd
@@ -57,7 +57,7 @@ dependencies:
 - repo_url: mattpocock/skills
   name: grilling
   host: github.com
-  resolved_commit: de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e
+  resolved_commit: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
   version: unknown
   virtual_path: skills/productivity/grilling
   is_virtual: true
@@ -86,7 +86,7 @@ dependencies:
 - repo_url: mizchi/skills
   name: empirical-prompt-tuning
   host: github.com
-  resolved_commit: fd8811144363a5c6d970fa0334fd48f51c60e0b7
+  resolved_commit: e9f00764fa965001288992c5100916cd9361072a
   version: unknown
   virtual_path: empirical-prompt-tuning
   is_virtual: true
