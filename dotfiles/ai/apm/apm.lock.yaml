@@ -1,6 +1,6 @@
 lockfile_version: '4'
-generated_at: '2026-12-19T10:25:45.451722+00:00'
-apm_version: 0.40.1
+generated_at: '2026-12-27T08:29:26.830365+00:00'
+apm_version: 1.0.0
 manifest_targets: []
 dependencies:
 - repo_url: ayghri/i-have-adhd
@@ -47,17 +47,25 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/eli5
+  - .agents/skills/eli5/LICENSE
   - .agents/skills/eli5/SKILL.md
   - .claude/skills/eli5
+  - .claude/skills/eli5/LICENSE
   - .claude/skills/eli5/SKILL.md
   deployed_file_hashes:
+    .agents/skills/eli5/LICENSE: sha256:1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685
     .agents/skills/eli5/SKILL.md: sha256:a671efd44a818aee7dbe4ea2ec634079401c3f578c08cb634c2b6181ced2dbe9
+    .claude/skills/eli5/LICENSE: sha256:1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685
     .claude/skills/eli5/SKILL.md: sha256:a671efd44a818aee7dbe4ea2ec634079401c3f578c08cb634c2b6181ced2dbe9
   content_hash: sha256:736b95aeaab8ec58f03beb4a23797824b682b93d24de5c182c88c49e7214ba3a
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685
 - repo_url: mattpocock/skills
   name: grilling
   host: github.com
-  resolved_commit: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
+  resolved_commit: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
   version: unknown
   virtual_path: skills/productivity/grilling
   is_virtual: true
@@ -86,7 +94,7 @@ dependencies:
 - repo_url: mizchi/skills
   name: empirical-prompt-tuning
   host: github.com
-  resolved_commit: e9f00764fa965001288992c5100916cd9361072a
+  resolved_commit: 333f64154b9466d3f91cc5676c1f63e2d170f4a4
   version: unknown
   virtual_path: empirical-prompt-tuning
   is_virtual: true
@@ -111,10 +119,10 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: zawa-kyo-skills
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: 0.1.0
   package_type: apm_package
-  content_hash: sha256:604ac2fb5622b620b22af9f943c540482719e64c294fda880a243c047b76165c
+  content_hash: sha256:344db89ed5eaca332df81c0d41714c6a9b56461727b77ed2a4deed0ea1c6f51c
   package_targets:
   - agent-skills
   carried_licenses:
@@ -175,8 +183,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: bootstrap-repo-docs
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
-  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: unknown
   virtual_path: dev/bootstrap-repo-docs
   is_virtual: true
@@ -191,8 +199,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: guide-automated-tests
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
-  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: 0.1.0
   virtual_path: dev/guide-automated-tests
   is_virtual: true
@@ -207,8 +215,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: review-essential-code
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
-  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: 0.1.0
   virtual_path: dev/review-essential-code
   is_virtual: true
@@ -224,8 +232,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: suggest-commit-messages
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
-  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: unknown
   virtual_path: dev/suggest-commit-messages
   is_virtual: true
@@ -240,8 +248,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: challenge-completed-work
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
-  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: unknown
   virtual_path: thinking/challenge-completed-work
   is_virtual: true
@@ -256,8 +264,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: compare-distinct-approaches
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
-  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: unknown
   virtual_path: thinking/compare-distinct-approaches
   is_virtual: true
@@ -272,8 +280,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: coordinate-independent-reviews
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
-  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: unknown
   virtual_path: thinking/coordinate-independent-reviews
   is_virtual: true
@@ -288,8 +296,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: refine-developing-reasoning
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
-  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: unknown
   virtual_path: thinking/refine-developing-reasoning
   is_virtual: true
@@ -304,8 +312,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: edit-existing-document
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
-  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: 0.1.0
   virtual_path: writing/edit-existing-document
   is_virtual: true
@@ -318,52 +326,10 @@ dependencies:
     source: LICENSE
     hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - repo_url: zawa-kyo/skills
-  name: japanese-writing-lint
-  host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
-  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
-  version: 0.1.0
-  virtual_path: writing/japanese-writing-lint
-  is_virtual: true
-  depth: 2
-  resolved_by: zawa-kyo/skills
-  package_type: apm_package
-  deployed_files:
-  - .claude/hooks/japanese-writing-lint/runtime/japanese-markdown-lint.ts
-  - .claude/hooks/japanese-writing-lint/runtime/package-lock.json
-  - .claude/hooks/japanese-writing-lint/runtime/package.json
-  - .claude/hooks/japanese-writing-lint/runtime/setup.ts
-  - .claude/hooks/japanese-writing-lint/runtime/textlint/.textlintrc.json
-  - .claude/hooks/japanese-writing-lint/runtime/tsconfig.json
-  - .codex/hooks/japanese-writing-lint/runtime/japanese-markdown-lint.ts
-  - .codex/hooks/japanese-writing-lint/runtime/package-lock.json
-  - .codex/hooks/japanese-writing-lint/runtime/package.json
-  - .codex/hooks/japanese-writing-lint/runtime/setup.ts
-  - .codex/hooks/japanese-writing-lint/runtime/textlint/.textlintrc.json
-  - .codex/hooks/japanese-writing-lint/runtime/tsconfig.json
-  deployed_file_hashes:
-    .claude/hooks/japanese-writing-lint/runtime/japanese-markdown-lint.ts: sha256:54933bf72e3bcd8b6f78cf5978a4fb39823556b5faf3d8a50d1d1adf94d9bdb9
-    .claude/hooks/japanese-writing-lint/runtime/package-lock.json: sha256:b083c8cae97ec91955e44fc324e476e88a2d3ec2345afa2e43eeb9ca9f460674
-    .claude/hooks/japanese-writing-lint/runtime/package.json: sha256:3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a
-    .claude/hooks/japanese-writing-lint/runtime/setup.ts: sha256:c95f521c19100599835af32034d5ae201c7194313682009bfb4cf915bdb3a021
-    .claude/hooks/japanese-writing-lint/runtime/textlint/.textlintrc.json: sha256:6c9360da465e67960132ad7bc4ec9a094d2092ccb3c54ff932ce48fd0f2f62ff
-    .claude/hooks/japanese-writing-lint/runtime/tsconfig.json: sha256:09f55aca71e9b97382185cf2f535a7fda1f2d179d9efa3707ab358ae9187ca79
-    .codex/hooks/japanese-writing-lint/runtime/japanese-markdown-lint.ts: sha256:54933bf72e3bcd8b6f78cf5978a4fb39823556b5faf3d8a50d1d1adf94d9bdb9
-    .codex/hooks/japanese-writing-lint/runtime/package-lock.json: sha256:b083c8cae97ec91955e44fc324e476e88a2d3ec2345afa2e43eeb9ca9f460674
-    .codex/hooks/japanese-writing-lint/runtime/package.json: sha256:3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a
-    .codex/hooks/japanese-writing-lint/runtime/setup.ts: sha256:c95f521c19100599835af32034d5ae201c7194313682009bfb4cf915bdb3a021
-    .codex/hooks/japanese-writing-lint/runtime/textlint/.textlintrc.json: sha256:6c9360da465e67960132ad7bc4ec9a094d2092ccb3c54ff932ce48fd0f2f62ff
-    .codex/hooks/japanese-writing-lint/runtime/tsconfig.json: sha256:09f55aca71e9b97382185cf2f535a7fda1f2d179d9efa3707ab358ae9187ca79
-  content_hash: sha256:ea33fa2fcd4ccc4f9bafbde9177db3a829a01a4b4ebc2de1dfd8f07048520626
-  package_targets:
-  - claude
-  - codex
-  declared_license: MIT
-- repo_url: zawa-kyo/skills
   name: revise-english-writing
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
-  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: 0.1.0
   virtual_path: writing/revise-english-writing
   is_virtual: true
@@ -378,8 +344,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: revise-japanese-writing
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
-  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: unknown
   virtual_path: writing/revise-japanese-writing
   is_virtual: true
@@ -394,8 +360,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: rewrite-final-plan
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
-  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: unknown
   virtual_path: writing/rewrite-final-plan
   is_virtual: true
@@ -410,15 +376,35 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: summarize-discussion-coherently
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
-  resolved_ref: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: unknown
   virtual_path: writing/summarize-discussion-coherently
   is_virtual: true
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
-  content_hash: sha256:706b20735f2d2c280a0492ab8006e4dee712f693ab4e70a24ddbf1bde4f00c8e
+  deployed_files:
+  - .agents/skills/summarize-discussion-coherently
+  - .agents/skills/summarize-discussion-coherently/LICENSE
+  - .agents/skills/summarize-discussion-coherently/SKILL-ja.md
+  - .agents/skills/summarize-discussion-coherently/SKILL.md
+  - .agents/skills/summarize-discussion-coherently/agents/openai.yaml
+  - .claude/skills/summarize-discussion-coherently
+  - .claude/skills/summarize-discussion-coherently/LICENSE
+  - .claude/skills/summarize-discussion-coherently/SKILL-ja.md
+  - .claude/skills/summarize-discussion-coherently/SKILL.md
+  - .claude/skills/summarize-discussion-coherently/agents/openai.yaml
+  deployed_file_hashes:
+    .agents/skills/summarize-discussion-coherently/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/summarize-discussion-coherently/SKILL-ja.md: sha256:f5c8fd2f24ae92e8f6db78d429b0124dc3db7eaa839ceaadfdb34fdc6401e7da
+    .agents/skills/summarize-discussion-coherently/SKILL.md: sha256:f17865cdd9025160273239302064756681bbd1842dfdf844a8c04f2f39ce0712
+    .agents/skills/summarize-discussion-coherently/agents/openai.yaml: sha256:d8b4fa573c0d10634b26093f2b292a9fa3577ed0d372ca15eecfa01f4e670989
+    .claude/skills/summarize-discussion-coherently/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/summarize-discussion-coherently/SKILL-ja.md: sha256:f5c8fd2f24ae92e8f6db78d429b0124dc3db7eaa839ceaadfdb34fdc6401e7da
+    .claude/skills/summarize-discussion-coherently/SKILL.md: sha256:f17865cdd9025160273239302064756681bbd1842dfdf844a8c04f2f39ce0712
+    .claude/skills/summarize-discussion-coherently/agents/openai.yaml: sha256:d8b4fa573c0d10634b26093f2b292a9fa3577ed0d372ca15eecfa01f4e670989
+  content_hash: sha256:49e13fadad374a757b0360d4da43a7faf49c93586fe0b872820eebcfec86d8be
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -467,7 +453,7 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: guide-e2e-tests
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: 0.1.0
   virtual_path: dev/guide-e2e-tests
   is_virtual: true
@@ -482,7 +468,7 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: guide-integration-tests
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: 0.1.0
   virtual_path: dev/guide-integration-tests
   is_virtual: true
@@ -497,7 +483,7 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: guide-unit-tests
   host: github.com
-  resolved_commit: 11d5399290cb824e36b38e3edd9b1482403ba5dd
+  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
   version: 0.1.0
   virtual_path: dev/guide-unit-tests
   is_virtual: true
@@ -690,60 +676,6 @@ deployments:
   content_hash: sha256:93597c3e941ad615ee6c22e12d90f38dae841b3c0c756eb2ef530123a17326ab
 - kind: project-relative
   target: claude
-  value: .claude/hooks/japanese-writing-lint/runtime/japanese-markdown-lint.ts
-  runtime: null
-  scope: user
-  owners:
-  - zawa-kyo/skills/writing/japanese-writing-lint
-  active_owner: zawa-kyo/skills/writing/japanese-writing-lint
-  content_hash: sha256:54933bf72e3bcd8b6f78cf5978a4fb39823556b5faf3d8a50d1d1adf94d9bdb9
-- kind: project-relative
-  target: claude
-  value: .claude/hooks/japanese-writing-lint/runtime/package-lock.json
-  runtime: null
-  scope: user
-  owners:
-  - zawa-kyo/skills/writing/japanese-writing-lint
-  active_owner: zawa-kyo/skills/writing/japanese-writing-lint
-  content_hash: sha256:b083c8cae97ec91955e44fc324e476e88a2d3ec2345afa2e43eeb9ca9f460674
-- kind: project-relative
-  target: claude
-  value: .claude/hooks/japanese-writing-lint/runtime/package.json
-  runtime: null
-  scope: user
-  owners:
-  - zawa-kyo/skills/writing/japanese-writing-lint
-  active_owner: zawa-kyo/skills/writing/japanese-writing-lint
-  content_hash: sha256:3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a
-- kind: project-relative
-  target: claude
-  value: .claude/hooks/japanese-writing-lint/runtime/setup.ts
-  runtime: null
-  scope: user
-  owners:
-  - zawa-kyo/skills/writing/japanese-writing-lint
-  active_owner: zawa-kyo/skills/writing/japanese-writing-lint
-  content_hash: sha256:c95f521c19100599835af32034d5ae201c7194313682009bfb4cf915bdb3a021
-- kind: project-relative
-  target: claude
-  value: .claude/hooks/japanese-writing-lint/runtime/textlint/.textlintrc.json
-  runtime: null
-  scope: user
-  owners:
-  - zawa-kyo/skills/writing/japanese-writing-lint
-  active_owner: zawa-kyo/skills/writing/japanese-writing-lint
-  content_hash: sha256:6c9360da465e67960132ad7bc4ec9a094d2092ccb3c54ff932ce48fd0f2f62ff
-- kind: project-relative
-  target: claude
-  value: .claude/hooks/japanese-writing-lint/runtime/tsconfig.json
-  runtime: null
-  scope: user
-  owners:
-  - zawa-kyo/skills/writing/japanese-writing-lint
-  active_owner: zawa-kyo/skills/writing/japanese-writing-lint
-  content_hash: sha256:09f55aca71e9b97382185cf2f535a7fda1f2d179d9efa3707ab358ae9187ca79
-- kind: project-relative
-  target: claude
   value: .claude/skills/eli5
   runtime: null
   scope: user
@@ -751,6 +683,15 @@ deployments:
   - dreambigou/eli5/skills/eli5
   active_owner: dreambigou/eli5/skills/eli5
   content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/eli5/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - dreambigou/eli5/skills/eli5
+  active_owner: dreambigou/eli5/skills/eli5
+  content_hash: sha256:1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685
 - kind: project-relative
   target: claude
   value: .claude/skills/eli5/SKILL.md
@@ -950,6 +891,51 @@ deployments:
   active_owner: hardikpandya/stop-slop
   content_hash: sha256:ffbf1316c7fb5aaf552de005609a64a9639b546ecd76bfb0e482864d5bbe6f58
 - kind: project-relative
+  target: claude
+  value: .claude/skills/summarize-discussion-coherently
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/summarize-discussion-coherently
+  active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/summarize-discussion-coherently/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/summarize-discussion-coherently
+  active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/summarize-discussion-coherently/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/summarize-discussion-coherently
+  active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
+  content_hash: sha256:f5c8fd2f24ae92e8f6db78d429b0124dc3db7eaa839ceaadfdb34fdc6401e7da
+- kind: project-relative
+  target: claude
+  value: .claude/skills/summarize-discussion-coherently/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/summarize-discussion-coherently
+  active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
+  content_hash: sha256:f17865cdd9025160273239302064756681bbd1842dfdf844a8c04f2f39ce0712
+- kind: project-relative
+  target: claude
+  value: .claude/skills/summarize-discussion-coherently/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/summarize-discussion-coherently
+  active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
+  content_hash: sha256:d8b4fa573c0d10634b26093f2b292a9fa3577ed0d372ca15eecfa01f4e670989
+- kind: project-relative
   target: codex
   value: .agents/skills/eli5
   runtime: null
@@ -958,6 +944,15 @@ deployments:
   - dreambigou/eli5/skills/eli5
   active_owner: dreambigou/eli5/skills/eli5
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/eli5/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - dreambigou/eli5/skills/eli5
+  active_owner: dreambigou/eli5/skills/eli5
+  content_hash: sha256:1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685
 - kind: project-relative
   target: codex
   value: .agents/skills/eli5/SKILL.md
@@ -1158,55 +1153,46 @@ deployments:
   content_hash: sha256:ffbf1316c7fb5aaf552de005609a64a9639b546ecd76bfb0e482864d5bbe6f58
 - kind: project-relative
   target: codex
-  value: .codex/hooks/japanese-writing-lint/runtime/japanese-markdown-lint.ts
+  value: .agents/skills/summarize-discussion-coherently
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/writing/japanese-writing-lint
-  active_owner: zawa-kyo/skills/writing/japanese-writing-lint
-  content_hash: sha256:54933bf72e3bcd8b6f78cf5978a4fb39823556b5faf3d8a50d1d1adf94d9bdb9
+  - zawa-kyo/skills/writing/summarize-discussion-coherently
+  active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
+  content_hash: null
 - kind: project-relative
   target: codex
-  value: .codex/hooks/japanese-writing-lint/runtime/package-lock.json
+  value: .agents/skills/summarize-discussion-coherently/LICENSE
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/writing/japanese-writing-lint
-  active_owner: zawa-kyo/skills/writing/japanese-writing-lint
-  content_hash: sha256:b083c8cae97ec91955e44fc324e476e88a2d3ec2345afa2e43eeb9ca9f460674
+  - zawa-kyo/skills/writing/summarize-discussion-coherently
+  active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - kind: project-relative
   target: codex
-  value: .codex/hooks/japanese-writing-lint/runtime/package.json
+  value: .agents/skills/summarize-discussion-coherently/SKILL-ja.md
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/writing/japanese-writing-lint
-  active_owner: zawa-kyo/skills/writing/japanese-writing-lint
-  content_hash: sha256:3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a
+  - zawa-kyo/skills/writing/summarize-discussion-coherently
+  active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
+  content_hash: sha256:f5c8fd2f24ae92e8f6db78d429b0124dc3db7eaa839ceaadfdb34fdc6401e7da
 - kind: project-relative
   target: codex
-  value: .codex/hooks/japanese-writing-lint/runtime/setup.ts
+  value: .agents/skills/summarize-discussion-coherently/SKILL.md
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/writing/japanese-writing-lint
-  active_owner: zawa-kyo/skills/writing/japanese-writing-lint
-  content_hash: sha256:c95f521c19100599835af32034d5ae201c7194313682009bfb4cf915bdb3a021
+  - zawa-kyo/skills/writing/summarize-discussion-coherently
+  active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
+  content_hash: sha256:f17865cdd9025160273239302064756681bbd1842dfdf844a8c04f2f39ce0712
 - kind: project-relative
   target: codex
-  value: .codex/hooks/japanese-writing-lint/runtime/textlint/.textlintrc.json
+  value: .agents/skills/summarize-discussion-coherently/agents/openai.yaml
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/writing/japanese-writing-lint
-  active_owner: zawa-kyo/skills/writing/japanese-writing-lint
-  content_hash: sha256:6c9360da465e67960132ad7bc4ec9a094d2092ccb3c54ff932ce48fd0f2f62ff
-- kind: project-relative
-  target: codex
-  value: .codex/hooks/japanese-writing-lint/runtime/tsconfig.json
-  runtime: null
-  scope: user
-  owners:
-  - zawa-kyo/skills/writing/japanese-writing-lint
-  active_owner: zawa-kyo/skills/writing/japanese-writing-lint
-  content_hash: sha256:09f55aca71e9b97382185cf2f535a7fda1f2d179d9efa3707ab358ae9187ca79
+  - zawa-kyo/skills/writing/summarize-discussion-coherently
+  active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
+  content_hash: sha256:d8b4fa573c0d10634b26093f2b292a9fa3577ed0d372ca15eecfa01f4e670989

@@ -41,6 +41,8 @@ brew "sevenzip"
 brew "tree"
 # Command-line tool for sharing terminal over the web
 brew "ttyd"
+# Fast, keyboard-driven terminal UI for todo.txt
+brew "tuxedo"
 # A window border system for macOS
 brew "felixkratz/formulae/borders"
 # Custom macOS statusbar with shell plugin, interaction and graph support
@@ -98,6 +100,10 @@ cask "postman"
 cask "raycast"
 # Email client
 cask "readdle-spark"
+# Terminal multiplexer with persistent sessions
+cask "rex-app"
+# Code editor
+cask "rscode"
 # Tool that provides consistent, highly configurable symbols for apps
 cask "sf-symbols"
 # Team communication and collaboration software
@@ -142,6 +148,7 @@ vscode "esbenp.prettier-vscode"
 vscode "firsttris.vscode-jest-runner"
 vscode "foxundermoon.shell-format"
 vscode "github.remotehub"
+vscode "github.vscode-pull-request-github"
 vscode "golang.go"
 vscode "google.gemini-cli-vscode-ide-companion"
 vscode "hverlin.mise-vscode"
