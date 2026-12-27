@@ -2,7 +2,7 @@
 # Languages
 bun = "1"
 go = "1"
-node = "24"
+node = "26"
 rust = "1"
 
 # Repository checks

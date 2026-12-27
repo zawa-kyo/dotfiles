@@ -1,6 +1,6 @@
 [tools]
 # Languages
-node = "24"
+node = "26"
 
 # Editors / dev tools
 neovim = "0"
