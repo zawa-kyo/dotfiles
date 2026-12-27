@@ -14,25 +14,10 @@ hide = true
 description = "Install tools declared in the linked global mise configuration"
 run = "mise -C ~ install"
 
-[bootstrap-common]
-hide = true
-description = "Finish cross-platform setup not covered by declarative bootstrap steps"
-run = [
-  { task = "install-global-tools" },
-  { task = "init-fnox" },
-  { task = "install-apm" },
-  { task = "install-bun" },
-]
-
 [bootstrap]
 hide = true
-description = "Finish setup not covered by declarative bootstrap steps"
-run = """
-case "$(uname -s)" in
-  Darwin) mise run bootstrap-common ;;
-  Linux) mise run install-global-tools ;;
-esac
-"""
+description = "Install shared global tools"
+run = [{ task = "install-global-tools" }]
 
 [install-bun]
 description = "Install Bun globals outside the repository"

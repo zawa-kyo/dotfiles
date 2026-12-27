@@ -1,3 +1,19 @@
+[tools]
+# Languages
+bun = "1"
+go = "1"
+node = "24"
+rust = "1"
+
+# Repository checks
+gitleaks = "latest"
+hk = "latest"
+prettier = "latest"
+shellcheck = "latest"
+shfmt = "latest"
+stylua = "latest"
+taplo = "latest"
+
 [dotfiles]
 "~/.config/wezterm" = "dotfiles/terminal-apps/wezterm"
 "~/.config/tinycast/settings.json" = "dotfiles/tools/tinycast/settings.json"
@@ -9,6 +25,17 @@
 "~/.config/borders/bordersrc" = "dotfiles/tools/borders/bordersrc"
 "~/.config/karabiner/karabiner.json" = "dotfiles/tools/karabiner/karabiner.json"
 "~/.config/mise/config.macos.toml" = "dotfiles/tools/mise/config.macos.toml"
+"~/.config/mise/mise.macos.lock" = "dotfiles/tools/mise/mise.macos.lock"
+
+[tasks.bootstrap]
+hide = true
+description = "Install global tools and prepare macOS development tools"
+run = [
+  { task = "install-global-tools" },
+  { task = "init-fnox" },
+  { task = "install-apm" },
+  { task = "install-bun" },
+]
 
 [tasks.upgrade]
 description = "Upgrade mise-managed tools, Bun globals, and Homebrew packages"

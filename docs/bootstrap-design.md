@@ -19,6 +19,8 @@ dotfiles の通常のリンク配備には mise の標準機能を採用しま�
 
 初回セットアップには `mise bootstrap` を使用します (`mise run install` は同一の処理を呼び出す互換エイリアスです)。mise とは別に独自の一覧ファイルやリンク管理テーブルを保持せず、`apply`、`status`、`unapply` などの操作も独自実装せずに mise の標準機能に委ねます。
 
+共通ツールはグローバル設定の `conf.d/tools.toml` に置きます。macOS 固有のツールは、リポジトリ用を `mise.macos.toml`、グローバル用を `config.macos.toml` に記述します。`.miserc.toml` の `auto_env` が OS 別設定を選択し、それぞれ同じディレクトリの `mise.macos.lock` を参照します。詳細は [mise の設定環境](https://mise.jdx.dev/configuration/environments.html)を参照してください。
+
 ## 配備モード
 
 単独のファイルや、ディレクトリ全体をまとめて管理する設定は通常のシンボリックリンクにします。

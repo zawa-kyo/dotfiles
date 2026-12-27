@@ -1,74 +1,29 @@
 [tools]
 # Languages
-bun = { version = "1", os = ["macos"] }
-deno = { version = "2", os = ["macos"] }
-go = { version = "1", os = ["macos"] }
-java = { version = "26", os = ["macos"] }
-lua = { version = "5", os = ["macos"] }
 node = "24"
-python = { version = "3", os = ["macos"] }
-ruby = { version = "3", os = ["macos"] }
-rust = { version = "1", os = ["macos"] }
 
 # Editors / dev tools
 neovim = "0"
 tree-sitter = "0"
 zellij = "0"
 
-# Frameworks / SDKs
-flutter = { version = "3.41.9-stable", os = ["macos"] }
-fvm = { version = "latest", os = ["macos"] }
-maestro = { version = "cli-2", os = ["macos"] }
-uv = { version = "0", os = ["macos"] }
-
 # CLI tools
-age = { version = "latest", os = ["macos"] }
-antigravity-cli = { version = "latest", os = ["macos"] }
-actionlint = { version = "latest", os = ["macos"] }
-apm = { version = "latest", os = ["macos"] }
-ast-grep = { version = "latest", os = ["macos"] }
 atuin = "latest"
-aws-cli = { version = "latest", symlink_bins = "true", os = ["macos"] }
 bat = "latest"
-ccsession = { version = "latest", os = ["macos"] }
-copilot = { version = "latest", os = ["macos"] }
-container = { version = "latest", os = ["macos"] }
 delta = "latest"
 eza = "0.23.4"
-fastfetch = { version = "latest", os = ["macos"] }
 fd = "latest"
-ffmpeg = { version = "latest", os = ["macos"] }
 fzf = "latest"
-fnox = { version = "latest", os = ["macos"] }
-gat = { version = "latest", os = ["macos"] }
 gh = "latest"
 ghq = "latest"
 hk = "latest"
-gitleaks = { version = "latest", os = ["macos"] }
 git-lfs = "latest"
-gping = { version = "latest", os = ["macos"] }
-gws = { version = "latest", os = ["macos"] }
 jq = "latest"
 lazygit = "latest"
-procs = { version = "latest", os = ["macos"] }
-pouch = { version = "latest", minimum_release_age = "0d", os = ["macos"] }
 ripgrep = "latest"
 sheldon = "latest"
-shellcheck = { version = "latest", os = ["macos"] }
 starship = "latest"
-vhs = { version = "latest", os = ["macos"] }
 tmux = "latest"
 worktrunk = "latest"
 yazi = "latest"
 zoxide = "latest"
-
-[tool_alias]
-apm = "github:microsoft/apm"
-ccsession = "github:sorafujitani/ccsession"
-fvm = "aqua:leoafarias/fvm"
-gat = "github:koki-develop/gat"
-gws = "github:googleworkspace/cli"
-procs = "aqua:dalance/procs"
-pouch = "github:zawa-kyo/pouch"
-ttyd = "github:tsl0922/ttyd"
-vhs = "github:charmbracelet/vhs"
