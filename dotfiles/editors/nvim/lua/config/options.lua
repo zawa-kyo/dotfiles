@@ -1,3 +1,5 @@
+local is_linux_ssh = vim.fn.has("linux") == 1 and vim.env.SSH_CONNECTION ~= nil
+
 local options = {
   -- Use a dark colorscheme background
   background = "dark",
@@ -6,7 +8,7 @@ local options = {
   -- Do not create backups for temp directories
   backupskip = { "/tmp/*", "/private/tmp/*" },
   -- Keep yanks in Neovim when an SSH session has no local clipboard.
-  clipboard = vim.fn.has("linux") == 1 and vim.env.SSH_CONNECTION and "" or "unnamedplus",
+  clipboard = is_linux_ssh and "" or "unnamedplus",
   -- Hide the command line when not in use
   cmdheight = 0,
   -- Completion UI should show menu even with one match

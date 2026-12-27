@@ -11,8 +11,9 @@ return {
     },
 
     config = function()
+      local is_linux = vim.fn.has("linux") == 1
       require("mason-null-ls").setup({
-        ensure_installed = vim.fn.has("linux") == 1 and {} or { "prettierd" },
+        ensure_installed = is_linux and {} or { "prettierd" },
         automatic_installation = false,
       })
 
