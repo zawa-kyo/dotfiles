@@ -27,7 +27,7 @@ cd [cloned_repository_path]
 公式インストーラを使って standalone 版 `mise` の最新バイナリを導入します。バイナリは `~/.local/bin/mise` に配置されます。
 
 ```sh
-curl https://mise.run | sh
+curl -fsSL https://mise.run | sh
 ```
 
 Homebrew 版から移行する場合は、standalone 版を導入したあとにシェルを再起動します。現在のシェル環境に `/opt/homebrew/bin/mise` を参照する設定が残っている場合があるためです。
@@ -71,23 +71,37 @@ mise implode --dry-run
 mise implode
 ```
 
+### Linux で SSH 接続して使う場合
+
+先にディストリビューションのパッケージマネージャーで Git、Bash、Zsh、curl、C コンパイラ、make を用意します。初回用スクリプトを取得し、内容を確認してから実行します。
+
+```sh
+curl -fsSLo bootstrap-linux.sh https://raw.githubusercontent.com/zawa-kyo/dotfiles/HEAD/setup/bootstrap-linux.sh
+less bootstrap-linux.sh
+bash bootstrap-linux.sh
+```
+
+スクリプトは `~/.local/bin/mise` に standalone 版 mise がなければ導入します。`ghq get` で `~/git/ghq/github.com/zawa-kyo/dotfiles` にクローンし、配備のプレビューを表示してから `mise bootstrap` を実行するか確認します。`~/.zshrc` や `~/.config/nvim` などがすでにある場合は、適用前にプレビューを確認してください。完了後は `zsh -l` で設定済みのシェルを起動できます。
+
+Linux の bootstrap では共通のシェルとエディタに必要なツールを導入します。Neovim の言語サーバーやフォーマッタは必要なものを個別に導入します。SSH 接続中のヤンクは通常の Neovim レジスタを使います。既定のログインシェルは端末側で設定します。
+
 ## よく使うコマンド
 
-| コマンド                                    | 用途                                                                 |
-| ------------------------------------------- | -------------------------------------------------------------------- |
-| `mise bootstrap`                            | 標準のローカルセットアップを実行する                                 |
-| `mise bootstrap dotfiles status`            | ファイルを変更せずに、宣言された配備先の状態を確認する               |
-| `mise bootstrap dotfiles apply --dry-run`   | dotfiles の変更内容と競合を事前に確認する                            |
-| `mise bootstrap dotfiles apply --yes`       | 宣言された dotfiles のリンクを反映する                               |
-| `mise bootstrap dotfiles unapply --dry-run` | dotfiles の配備解除を事前に確認する                                  |
-| `mise bootstrap dotfiles unapply --yes`     | mise が管理中と判定できる dotfiles の配備を解除する                  |
-| `mise self-update`                          | standalone 版の mise を最新版に更新する                              |
-| `mise run format`                           | Git の追跡対象ファイルを整形する                                     |
-| `mise run check`                            | リポジトリ全体の検査を実行する                                       |
-| `mise run install-brew`                     | macOS で Brewfile の不足分をインストールする                         |
-| `mise run test-deployment`                  | 一時的なホームディレクトリで bootstrap の動作を検証する              |
-| `mise run --continue-on-error upgrade`      | mise 管理ツール、apm、Neovim、Bun と、macOS では Homebrew を更新する |
-| `mise tasks`                                | 利用可能な mise タスクを一覧表示する                                 |
+| コマンド                                    | 用途                                                                          |
+| ------------------------------------------- | ----------------------------------------------------------------------------- |
+| `mise bootstrap`                            | 標準のローカルセットアップを実行する                                          |
+| `mise bootstrap dotfiles status`            | ファイルを変更せずに、宣言された配備先の状態を確認する                        |
+| `mise bootstrap dotfiles apply --dry-run`   | dotfiles の変更内容と競合を事前に確認する                                     |
+| `mise bootstrap dotfiles apply --yes`       | 宣言された dotfiles のリンクを反映する                                        |
+| `mise bootstrap dotfiles unapply --dry-run` | dotfiles の配備解除を事前に確認する                                           |
+| `mise bootstrap dotfiles unapply --yes`     | mise が管理中と判定できる dotfiles の配備を解除する                           |
+| `mise self-update`                          | standalone 版の mise を最新版に更新する                                       |
+| `mise run format`                           | Git の追跡対象ファイルを整形する                                              |
+| `mise run check`                            | リポジトリ全体の検査を実行する                                                |
+| `mise run install-brew`                     | macOS で Brewfile の不足分をインストールする                                  |
+| `mise run test-deployment`                  | 一時的なホームディレクトリで bootstrap の動作を検証する                       |
+| `mise run --continue-on-error upgrade`      | mise 管理ツールと Neovim を更新する。macOS では apm、Bun、Homebrew も更新する |
+| `mise tasks`                                | 利用可能な mise タスクを一覧表示する                                          |
 
 `bin/` 配下のコマンドは、セットアップ時にグローバルへリンクされます。
 ここには、Git 操作やタスク検索など、日常の作業で直接使う軽量な CLI ツールを配置しています。

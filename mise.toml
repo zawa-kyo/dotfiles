@@ -1,21 +1,5 @@
 min_version = "2026.8.4"
 
-[tools]
-# Languages
-bun = "1"
-go = "1"
-node = "24"
-rust = "1"
-
-# Repository checks
-gitleaks = "latest"
-hk = "latest"
-prettier = "latest"
-shellcheck = "latest"
-shfmt = "latest"
-stylua = "latest"
-taplo = "latest"
-
 [settings]
 lockfile = true
 lockfile_platforms = ["macos-arm64", "linux-arm64", "linux-x64"]
@@ -30,7 +14,6 @@ minimum_release_age = "7d"
 "~/.claude/settings.json" = "dotfiles/ai/claude/settings.json"
 "~/.codex/AGENTS.md" = "dotfiles/ai/instructions/AGENTS.md"
 "~/.codex/rules/default.rules" = "dotfiles/ai/codex/rules/default.rules"
-"~/.config/ghostty/config.ghostty" = "dotfiles/terminal-apps/ghostty/config.ghostty"
 "~/.config/mise/miserc.toml" = ".miserc.toml"
 "~/.config/mise/conf.d" = "dotfiles/tools/mise/conf.d"
 "~/.config/mise/mise.lock" = "dotfiles/tools/mise/mise.lock"
@@ -38,8 +21,6 @@ minimum_release_age = "7d"
 "~/.config/nvim" = "dotfiles/editors/nvim"
 "~/.config/sheldon/plugins.toml" = "dotfiles/shell/sheldon/plugins.toml"
 "~/.config/starship" = "dotfiles/shell/starship"
-"~/.config/tinycast/settings.json" = "dotfiles/tools/tinycast/settings.json"
-"~/.config/wezterm" = "dotfiles/terminal-apps/wezterm"
 "~/.config/worktrunk/config.toml" = "dotfiles/tools/worktrunk/config.toml"
 "~/.config/zellij/config.kdl" = "dotfiles/terminal-apps/zellij/config.kdl"
 "~/.config/zsh-abbr/user-abbreviations" = "dotfiles/shell/sheldon/abbreviations"

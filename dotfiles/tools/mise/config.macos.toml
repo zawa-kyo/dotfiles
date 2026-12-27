@@ -1,3 +1,53 @@
+[tools]
+# Languages
+bun = "1"
+deno = "2"
+go = "1"
+java = "26"
+lua = "5"
+python = "3"
+ruby = "3"
+rust = "1"
+
+# Frameworks / SDKs
+flutter = "3.41.9-stable"
+fvm = "latest"
+maestro = "cli-2"
+uv = "0"
+
+# CLI tools
+age = "latest"
+antigravity-cli = "latest"
+actionlint = "latest"
+apm = "latest"
+ast-grep = "latest"
+aws-cli = { version = "latest", symlink_bins = "true" }
+ccsession = "latest"
+copilot = "latest"
+container = "latest"
+fastfetch = "latest"
+ffmpeg = "latest"
+fnox = "latest"
+gat = "latest"
+gitleaks = "latest"
+gping = "latest"
+gws = "latest"
+procs = "latest"
+pouch = { version = "latest", minimum_release_age = "0d" }
+shellcheck = "latest"
+vhs = "latest"
+
+[tool_alias]
+apm = "github:microsoft/apm"
+ccsession = "github:sorafujitani/ccsession"
+fvm = "aqua:leoafarias/fvm"
+gat = "github:koki-develop/gat"
+gws = "github:googleworkspace/cli"
+procs = "aqua:dalance/procs"
+pouch = "github:zawa-kyo/pouch"
+ttyd = "github:tsl0922/ttyd"
+vhs = "github:charmbracelet/vhs"
+
 [env]
 
 # ===========================

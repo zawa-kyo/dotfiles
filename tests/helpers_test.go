@@ -143,7 +143,7 @@ func mustSymlink(t *testing.T, source, target string) {
 	}
 }
 
-// Compare a symlink with its exact source.
+// Compare a symlink with its source after normalizing path components.
 func assertLink(t *testing.T, path, expected string) {
 	t.Helper()
 
@@ -152,7 +152,7 @@ func assertLink(t *testing.T, path, expected string) {
 		t.Fatalf("read symlink %s: %v", path, err)
 	}
 
-	if actual != expected {
+	if filepath.Clean(actual) != filepath.Clean(expected) {
 		t.Fatalf("%s points to %s, want %s", path, actual, expected)
 	}
 }

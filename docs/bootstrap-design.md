@@ -6,18 +6,20 @@ dotfiles の通常のリンク配備には mise の標準機能を採用しま�
 
 ## 役割分担
 
-| 役割                             | 管理場所                                         |
-| -------------------------------- | ------------------------------------------------ |
-| 共通の dotfiles 宣言             | `mise.toml` の `[dotfiles]`                      |
-| macOS 固有の dotfiles 宣言       | `mise.macos.toml` の `[dotfiles]`                |
-| 共通のグローバル mise 設定       | `dotfiles/tools/mise/` の共通設定                |
-| macOS 固有のグローバル mise 設定 | `dotfiles/tools/mise/config.macos.toml`          |
-| 配備前に必要なデータ移行         | `setup/migrations/`                              |
-| 配備後のツールや依存関係の導入   | `mise.toml` の bootstrap タスク                  |
-| Homebrew 依存関係の導入と更新    | `mise.macos.toml` の `install-brew` と `upgrade` |
-| 配備と移行の結合テスト           | `tests/` の Go テスト                            |
+| 役割                             | 管理場所                                                                      |
+| -------------------------------- | ----------------------------------------------------------------------------- |
+| 共通の dotfiles 宣言             | `mise.toml` の `[dotfiles]`                                                   |
+| macOS 固有の dotfiles 宣言       | `.mise/config.macos.toml` の `[dotfiles]`                                     |
+| 共通のグローバル mise 設定       | `dotfiles/tools/mise/` の共通設定                                             |
+| macOS 固有のグローバル mise 設定 | `dotfiles/tools/mise/config.macos.toml`                                       |
+| 配備前に必要なデータ移行         | `setup/migrations/`                                                           |
+| 配備後のツールや依存関係の導入   | `.mise/tasks/bootstrap.toml` と `.mise/config.macos.toml` の bootstrap タスク |
+| Homebrew 依存関係の導入と更新    | `.mise/config.macos.toml` の `install-brew` と `upgrade`                      |
+| 配備と移行の結合テスト           | `tests/` の Go テスト                                                         |
 
 初回セットアップには `mise bootstrap` を使用します (`mise run install` は同一の処理を呼び出す互換エイリアスです)。mise とは別に独自の一覧ファイルやリンク管理テーブルを保持せず、`apply`、`status`、`unapply` などの操作も独自実装せずに mise の標準機能に委ねます。
+
+共通ツールはグローバル設定の `conf.d/tools.toml` に置きます。macOS 固有のツールは、リポジトリ用を `.mise/config.macos.toml`、グローバル用を `config.macos.toml` に記述します。`.miserc.toml` の `auto_env` が OS 別設定を選択し、それぞれ同じディレクトリの `mise.macos.lock` を参照します。`.mise/config.macos.toml` から配備する dotfiles の参照元は `../dotfiles/` で始めます。詳細は [mise の設定環境](https://mise.jdx.dev/configuration/environments.html)を参照してください。
 
 ## 配備モード
 
@@ -65,7 +67,9 @@ flowchart TD
 2. mise が `[dotfiles]` の宣言に従ってリンクを配備する
 3. post-dotfiles hook で、配備されたグローバル mise 設定のみを信頼する
 4. mise がリポジトリで定義されたツールをインストールする
-5. 共通の bootstrap タスクを実行し、グローバル mise ツール、apm、Bun を準備する
+5. bootstrap タスクでグローバル mise ツールを導入する。macOS では fnox、apm、Bun の初期設定も実行する
+
+Linux の標準構成は SSH 利用を想定し、Zsh と Neovim の設定および日常利用の CLI を導入します。開発用 SDK とリポジトリの検査ツールは macOS 向けの標準構成に含めます。
 
 各処理は冪等性 (何度実行しても同じ結果になること) を担保します。すでに移行が完了しているデータには手を加えず、本リポジトリが作成したと確認できないパスが存在する場合は安全のために移行を中断します。処理が途中で失敗した場合は、エラーメッセージを確認して原因を解消した後に `mise bootstrap` を再実行します。`--force` で競合を機械的に一括上書きする運用は、標準の手順とはしません。
 
@@ -91,4 +95,4 @@ Go の標準ライブラリを用い、実際の mise コマンドや移行ス�
 - 生成済みラッパーのみを削除し、ユーザー作成のファイルを保護すること
 - 公開コマンドのラッパーが、実在する拡張子なしのスクリプトを正しく参照していること
 
-テストでは mise の内部ロジックを再実装するのではなく、実際の CLI コマンドを実行してファイルシステム上の最終結果を検証します。Go はテスト用ツールとして `mise.toml` で管理されていますが、dotfiles の配備や通常利用自体は Go に依存しません。
+テストでは mise の内部ロジックを再実装するのではなく、実際の CLI コマンドを実行してファイルシステム上の最終結果を検証します。Go はテスト用ツールとして `.mise/config.macos.toml` で管理されていますが、dotfiles の配備や通常利用自体は Go に依存しません。

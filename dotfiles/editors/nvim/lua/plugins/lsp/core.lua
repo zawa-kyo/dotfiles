@@ -52,9 +52,10 @@ return {
       "williamboman/mason.nvim",
     },
     config = function()
+      local is_linux = vim.fn.has("linux") == 1
       local mason_lspconfig = require("mason-lspconfig")
       mason_lspconfig.setup({
-        ensure_installed = servers,
+        ensure_installed = is_linux and {} or servers,
         -- Keep a single startup path via vim.lsp.config handlers
         automatic_enable = false,
       })

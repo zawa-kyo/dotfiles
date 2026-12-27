@@ -1,0 +1,59 @@
+[tools]
+# Languages
+bun = "1"
+go = "1"
+node = "26"
+rust = "1"
+
+# Repository checks
+gitleaks = "latest"
+hk = "latest"
+prettier = "latest"
+shellcheck = "latest"
+shfmt = "latest"
+stylua = "latest"
+taplo = "latest"
+
+[dotfiles]
+"~/.config/wezterm" = "../dotfiles/terminal-apps/wezterm"
+"~/.config/tinycast/settings.json" = "../dotfiles/tools/tinycast/settings.json"
+"~/.config/ghostty/config.ghostty" = "../dotfiles/terminal-apps/ghostty/config.ghostty"
+"~/Library/Application Support/Code/User/keybindings.json" = "../dotfiles/editors/vscode/keybindings.jsonc"
+"~/Library/Application Support/Code/User/settings.json" = "../dotfiles/editors/vscode/settings.jsonc"
+"~/Library/Application Support/lazygit/config.yml" = "../dotfiles/tools/lazygit/config.yml"
+"~/Library/Preferences/com.github.dalance.procs/config.toml" = "../dotfiles/tools/procs/procs.toml"
+"~/.config/borders/bordersrc" = "../dotfiles/tools/borders/bordersrc"
+"~/.config/karabiner/karabiner.json" = "../dotfiles/tools/karabiner/karabiner.json"
+"~/.config/mise/config.macos.toml" = "../dotfiles/tools/mise/config.macos.toml"
+"~/.config/mise/mise.macos.lock" = "../dotfiles/tools/mise/mise.macos.lock"
+
+[tasks.bootstrap]
+hide = true
+description = "Install global tools and prepare macOS development tools"
+run = [
+  { task = "install-global-tools" },
+  { task = "init-fnox" },
+  { task = "install-apm" },
+  { task = "install-bun" },
+]
+
+[tasks.upgrade]
+description = "Upgrade mise-managed tools, Bun globals, and Homebrew packages"
+run = [
+  { task = "upgrade-mise-tools" },
+  { task = "upgrade-apm" },
+  { task = "upgrade-nvim-plugins" },
+  { task = "upgrade-bun" },
+  { task = "upgrade-brew" },
+]
+
+[tasks.upgrade-brew]
+description = "Upgrade Homebrew packages and sync the tracked Brewfile"
+run = [
+  "brew upgrade",
+  "brew bundle dump --file=setup/homebrew/Brewfile --force",
+]
+
+[tasks.install-brew]
+description = "Install missing Homebrew dependencies without upgrading existing packages"
+run = "brew bundle install --file=setup/homebrew/Brewfile --no-upgrade"
