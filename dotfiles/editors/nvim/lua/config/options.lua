@@ -5,8 +5,8 @@ local options = {
   backup = false,
   -- Do not create backups for temp directories
   backupskip = { "/tmp/*", "/private/tmp/*" },
-  -- Sync system clipboard with unnamed register
-  clipboard = "unnamedplus",
+  -- Keep yanks in Neovim when an SSH session has no local clipboard.
+  clipboard = vim.fn.has("linux") == 1 and vim.env.SSH_CONNECTION and "" or "unnamedplus",
   -- Hide the command line when not in use
   cmdheight = 0,
   -- Completion UI should show menu even with one match

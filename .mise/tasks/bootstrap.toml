@@ -27,7 +27,12 @@ run = [
 [bootstrap]
 hide = true
 description = "Finish setup not covered by declarative bootstrap steps"
-run = [{ task = "bootstrap-common" }]
+run = """
+case "$(uname -s)" in
+  Darwin) mise run bootstrap-common ;;
+  Linux) mise run install-global-tools ;;
+esac
+"""
 
 [install-bun]
 description = "Install Bun globals outside the repository"

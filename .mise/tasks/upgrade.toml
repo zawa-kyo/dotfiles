@@ -1,13 +1,8 @@
 #:schema https://mise.jdx.dev/schema/mise-task.json
 
 [upgrade]
-description = "Upgrade mise-managed tools and Bun globals"
-run = [
-  { task = "upgrade-mise-tools" },
-  { task = "upgrade-apm" },
-  { task = "upgrade-nvim-plugins" },
-  { task = "upgrade-bun" },
-]
+description = "Upgrade shared mise tools and Neovim plugins"
+run = [{ task = "upgrade-mise-tools" }, { task = "upgrade-nvim-plugins" }]
 
 [upgrade-apm]
 description = "Update apm-managed AI skills and lock file"

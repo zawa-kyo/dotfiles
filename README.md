@@ -71,23 +71,38 @@ mise implode --dry-run
 mise implode
 ```
 
+### Linux over SSH
+
+Before bootstrapping, install Git, Bash, Zsh, curl, a C compiler, and make using your distribution's package manager. Install standalone mise as shown above, then run the following from the clone:
+
+```sh
+~/.local/bin/mise trust
+~/.local/bin/mise bootstrap dotfiles apply --dry-run
+~/.local/bin/mise bootstrap --yes
+zsh -l
+```
+
+Review the preview before applying. If a target such as `~/.zshrc` or `~/.config/nvim` already exists, back it up and move it aside only if you want this repository to manage that path. Review existing symlinks too, since mise can retarget them.
+
+Linux bootstrap installs the shared shell and editor tools. Language servers and formatter packages are installed on demand in Neovim. Over SSH, ordinary yanks use Neovim registers. The login shell remains a machine-level choice.
+
 ## Common Commands
 
-| Command                                     | Purpose                                                                 |
-| ------------------------------------------- | ----------------------------------------------------------------------- |
-| `mise bootstrap`                            | Run the standard local setup                                            |
-| `mise bootstrap dotfiles status`            | Inspect declared dotfile targets without modifying them                 |
-| `mise bootstrap dotfiles apply --dry-run`   | Preview dotfile changes and conflicts                                   |
-| `mise bootstrap dotfiles apply --yes`       | Apply declared dotfile symlinks                                         |
-| `mise bootstrap dotfiles unapply --dry-run` | Preview removal of managed dotfiles                                     |
-| `mise bootstrap dotfiles unapply --yes`     | Remove managed dotfiles that remain unchanged                           |
-| `mise self-update`                          | Update the standalone mise binary immediately                           |
-| `mise run format`                           | Format tracked files                                                    |
-| `mise run check`                            | Run all repository checks                                               |
-| `mise run install-brew`                     | Install missing Brewfile dependencies on macOS                          |
-| `mise run test-deployment`                  | Test bootstrap behavior in isolated home directories                    |
-| `mise run --continue-on-error upgrade`      | Update mise-managed tools, apm, Neovim, and Bun; also Homebrew on macOS |
-| `mise tasks`                                | List available mise tasks                                               |
+| Command                                     | Purpose                                                                    |
+| ------------------------------------------- | -------------------------------------------------------------------------- |
+| `mise bootstrap`                            | Run the standard local setup                                               |
+| `mise bootstrap dotfiles status`            | Inspect declared dotfile targets without modifying them                    |
+| `mise bootstrap dotfiles apply --dry-run`   | Preview dotfile changes and conflicts                                      |
+| `mise bootstrap dotfiles apply --yes`       | Apply declared dotfile symlinks                                            |
+| `mise bootstrap dotfiles unapply --dry-run` | Preview removal of managed dotfiles                                        |
+| `mise bootstrap dotfiles unapply --yes`     | Remove managed dotfiles that remain unchanged                              |
+| `mise self-update`                          | Update the standalone mise binary immediately                              |
+| `mise run format`                           | Format tracked files                                                       |
+| `mise run check`                            | Run all repository checks                                                  |
+| `mise run install-brew`                     | Install missing Brewfile dependencies on macOS                             |
+| `mise run test-deployment`                  | Test bootstrap behavior in isolated home directories                       |
+| `mise run --continue-on-error upgrade`      | Update mise-managed tools and Neovim, plus apm, Bun, and Homebrew on macOS |
+| `mise tasks`                                | List available mise tasks                                                  |
 
 The setup links commands from `bin/` globally.
 That directory contains small CLI tools for daily workflows, such as Git operations and task searches.

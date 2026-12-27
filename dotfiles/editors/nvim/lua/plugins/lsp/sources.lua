@@ -12,7 +12,7 @@ return {
 
     config = function()
       require("mason-null-ls").setup({
-        ensure_installed = { "prettierd" },
+        ensure_installed = vim.fn.has("linux") == 1 and {} or { "prettierd" },
         automatic_installation = false,
       })
 

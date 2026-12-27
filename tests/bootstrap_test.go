@@ -27,6 +27,7 @@ func TestDotfilesApply(t *testing.T) {
 
 	runDotfiles(t, repo, home, nil, "apply", "--yes")
 
+	assertLink(t, filepath.Join(home, ".zshrc"), filepath.Join(repo, "dotfiles", "shell", "terminal", ".zshrc"))
 	assertLink(t, filepath.Join(home, ".gitconfig"), filepath.Join(repo, "dotfiles", "tools", "git", ".gitconfig"))
 	assertLink(t, filepath.Join(home, ".config", "nvim"), filepath.Join(repo, "dotfiles", "editors", "nvim"))
 	assertLink(t, filepath.Join(home, ".config", "mise", "miserc.toml"), filepath.Join(repo, ".miserc.toml"))
@@ -48,7 +49,7 @@ func TestDotfilesApply(t *testing.T) {
 	if err != nil {
 		t.Fatalf("load linked global mise configuration: %v\n%s", err, configOutputBytes)
 	}
-	configOutput := string(configOutputBytes)
+	configOutput := strings.ReplaceAll(string(configOutputBytes), "~/", home+"/")
 	if !strings.Contains(configOutput, filepath.Join(home, ".config", "mise", "conf.d", "tools.toml")) {
 		t.Fatalf("linked global mise configuration was not loaded:\n%s", configOutput)
 	}
@@ -332,12 +333,16 @@ func assertPlatformDotfiles(t *testing.T, repo, home, configOutput string) {
 	macOSConfig := filepath.Join(home, ".config", "mise", "config.macos.toml")
 	karabinerConfig := filepath.Join(home, ".config", "karabiner", "karabiner.json")
 
+	ghosttyConfig := filepath.Join(home, ".config", "ghostty", "config.ghostty")
+
 	if runtime.GOOS != "darwin" {
+		assertPathMissing(t, ghosttyConfig)
 		assertPathMissing(t, macOSConfig)
 		assertPathMissing(t, karabinerConfig)
 		return
 	}
 
+	assertLink(t, ghosttyConfig, filepath.Join(repo, "dotfiles", "terminal-apps", "ghostty", "config.ghostty"))
 	assertLink(t, macOSConfig, filepath.Join(repo, "dotfiles", "tools", "mise", "config.macos.toml"))
 	assertLink(t, karabinerConfig, filepath.Join(repo, "dotfiles", "tools", "karabiner", "karabiner.json"))
 	if !strings.Contains(configOutput, macOSConfig) {

@@ -1,4 +1,7 @@
 [dotfiles]
+"~/.config/wezterm" = "dotfiles/terminal-apps/wezterm"
+"~/.config/tinycast/settings.json" = "dotfiles/tools/tinycast/settings.json"
+"~/.config/ghostty/config.ghostty" = "dotfiles/terminal-apps/ghostty/config.ghostty"
 "~/Library/Application Support/Code/User/keybindings.json" = "dotfiles/editors/vscode/keybindings.jsonc"
 "~/Library/Application Support/Code/User/settings.json" = "dotfiles/editors/vscode/settings.jsonc"
 "~/Library/Application Support/lazygit/config.yml" = "dotfiles/tools/lazygit/config.yml"

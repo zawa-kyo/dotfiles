@@ -71,23 +71,38 @@ mise implode --dry-run
 mise implode
 ```
 
+### Linux で SSH 接続して使う場合
+
+先にディストリビューションのパッケージマネージャーで Git、Bash、Zsh、curl、C コンパイラ、make を用意します。上記の手順で standalone 版 mise を導入し、クローン先で次を実行します。
+
+```sh
+~/.local/bin/mise trust
+~/.local/bin/mise bootstrap dotfiles apply --dry-run
+~/.local/bin/mise bootstrap --yes
+zsh -l
+```
+
+適用前にプレビューを確認してください。たとえば `~/.zshrc` や `~/.config/nvim` がすでにある場合は、このリポジトリで管理するものだけ退避します。既存のシンボリックリンクは参照先が変わることがあるため、あわせて確認してください。
+
+Linux の bootstrap では共通のシェルとエディタに必要なツールを導入します。Neovim の言語サーバーやフォーマッタは必要なものを個別に導入します。SSH 接続中のヤンクは通常の Neovim レジスタを使います。既定のログインシェルは端末側で設定します。
+
 ## よく使うコマンド
 
-| コマンド                                    | 用途                                                                 |
-| ------------------------------------------- | -------------------------------------------------------------------- |
-| `mise bootstrap`                            | 標準のローカルセットアップを実行する                                 |
-| `mise bootstrap dotfiles status`            | ファイルを変更せずに、宣言された配備先の状態を確認する               |
-| `mise bootstrap dotfiles apply --dry-run`   | dotfiles の変更内容と競合を事前に確認する                            |
-| `mise bootstrap dotfiles apply --yes`       | 宣言された dotfiles のリンクを反映する                               |
-| `mise bootstrap dotfiles unapply --dry-run` | dotfiles の配備解除を事前に確認する                                  |
-| `mise bootstrap dotfiles unapply --yes`     | mise が管理中と判定できる dotfiles の配備を解除する                  |
-| `mise self-update`                          | standalone 版の mise を最新版に更新する                              |
-| `mise run format`                           | Git の追跡対象ファイルを整形する                                     |
-| `mise run check`                            | リポジトリ全体の検査を実行する                                       |
-| `mise run install-brew`                     | macOS で Brewfile の不足分をインストールする                         |
-| `mise run test-deployment`                  | 一時的なホームディレクトリで bootstrap の動作を検証する              |
-| `mise run --continue-on-error upgrade`      | mise 管理ツール、apm、Neovim、Bun と、macOS では Homebrew を更新する |
-| `mise tasks`                                | 利用可能な mise タスクを一覧表示する                                 |
+| コマンド                                    | 用途                                                                          |
+| ------------------------------------------- | ----------------------------------------------------------------------------- |
+| `mise bootstrap`                            | 標準のローカルセットアップを実行する                                          |
+| `mise bootstrap dotfiles status`            | ファイルを変更せずに、宣言された配備先の状態を確認する                        |
+| `mise bootstrap dotfiles apply --dry-run`   | dotfiles の変更内容と競合を事前に確認する                                     |
+| `mise bootstrap dotfiles apply --yes`       | 宣言された dotfiles のリンクを反映する                                        |
+| `mise bootstrap dotfiles unapply --dry-run` | dotfiles の配備解除を事前に確認する                                           |
+| `mise bootstrap dotfiles unapply --yes`     | mise が管理中と判定できる dotfiles の配備を解除する                           |
+| `mise self-update`                          | standalone 版の mise を最新版に更新する                                       |
+| `mise run format`                           | Git の追跡対象ファイルを整形する                                              |
+| `mise run check`                            | リポジトリ全体の検査を実行する                                                |
+| `mise run install-brew`                     | macOS で Brewfile の不足分をインストールする                                  |
+| `mise run test-deployment`                  | 一時的なホームディレクトリで bootstrap の動作を検証する                       |
+| `mise run --continue-on-error upgrade`      | mise 管理ツールと Neovim を更新する。macOS では apm、Bun、Homebrew も更新する |
+| `mise tasks`                                | 利用可能な mise タスクを一覧表示する                                          |
 
 `bin/` 配下のコマンドは、セットアップ時にグローバルへリンクされます。
 ここには、Git 操作やタスク検索など、日常の作業で直接使う軽量な CLI ツールを配置しています。
