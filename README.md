@@ -73,17 +73,15 @@ mise implode
 
 ### Linux over SSH
 
-Before bootstrapping, install Git, Bash, Zsh, curl, a C compiler, and make using your distribution's package manager. Use the [official installer](https://mise.jdx.dev/installing-mise.html) to put mise at `~/.local/bin/mise`, then run the remaining commands from the clone:
+Install Git, Bash, Zsh, curl, a C compiler, and make using your distribution's package manager. Download the installer and inspect it before running it:
 
 ```sh
-curl -fsSL https://mise.run | sh
-~/.local/bin/mise trust
-~/.local/bin/mise bootstrap dotfiles apply --dry-run
-~/.local/bin/mise bootstrap --yes
-zsh -l
+curl -fsSLo bootstrap-linux.sh https://raw.githubusercontent.com/zawa-kyo/dotfiles/HEAD/setup/bootstrap-linux.sh
+less bootstrap-linux.sh
+bash bootstrap-linux.sh
 ```
 
-Review the preview before applying. If a target such as `~/.zshrc` or `~/.config/nvim` already exists, back it up and move it aside only if you want this repository to manage that path. Review existing symlinks too, since mise can retarget them.
+The installer uses standalone mise at `~/.local/bin/mise`, installing it if needed. It clones the repository with `ghq get` into `~/git/ghq/github.com/zawa-kyo/dotfiles` and previews the deployment before asking whether to run `mise bootstrap`. If you already have files or links such as `~/.zshrc` or `~/.config/nvim`, review the preview before applying. After setup, run `zsh -l`.
 
 Linux bootstrap installs the shared shell and editor tools. Language servers and formatter packages are installed on demand in Neovim. Over SSH, ordinary yanks use Neovim registers. The login shell remains a machine-level choice.
 

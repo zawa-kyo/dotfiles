@@ -73,17 +73,15 @@ mise implode
 
 ### Linux で SSH 接続して使う場合
 
-先にディストリビューションのパッケージマネージャーで Git、Bash、Zsh、curl、C コンパイラ、make を用意します。[公式インストーラ](https://mise.jdx.dev/installing-mise.html)で `~/.local/bin/mise` に導入し、リポジトリをクローンしたディレクトリで残りのコマンドを実行します。
+先にディストリビューションのパッケージマネージャーで Git、Bash、Zsh、curl、C コンパイラ、make を用意します。初回用スクリプトを取得し、内容を確認してから実行します。
 
 ```sh
-curl -fsSL https://mise.run | sh
-~/.local/bin/mise trust
-~/.local/bin/mise bootstrap dotfiles apply --dry-run
-~/.local/bin/mise bootstrap --yes
-zsh -l
+curl -fsSLo bootstrap-linux.sh https://raw.githubusercontent.com/zawa-kyo/dotfiles/HEAD/setup/bootstrap-linux.sh
+less bootstrap-linux.sh
+bash bootstrap-linux.sh
 ```
 
-適用前にプレビューを確認してください。たとえば `~/.zshrc` や `~/.config/nvim` がすでにある場合は、このリポジトリで管理するものだけ退避します。既存のシンボリックリンクは参照先が変わることがあるため、あわせて確認してください。
+スクリプトは `~/.local/bin/mise` に standalone 版 mise がなければ導入します。`ghq get` で `~/git/ghq/github.com/zawa-kyo/dotfiles` にクローンし、配備のプレビューを表示してから `mise bootstrap` を実行するか確認します。`~/.zshrc` や `~/.config/nvim` などがすでにある場合は、適用前にプレビューを確認してください。完了後は `zsh -l` で設定済みのシェルを起動できます。
 
 Linux の bootstrap では共通のシェルとエディタに必要なツールを導入します。Neovim の言語サーバーやフォーマッタは必要なものを個別に導入します。SSH 接続中のヤンクは通常の Neovim レジスタを使います。既定のログインシェルは端末側で設定します。
 
