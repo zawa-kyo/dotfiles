@@ -100,8 +100,6 @@ cask "postman"
 cask "raycast"
 # Email client
 cask "readdle-spark"
-# Terminal multiplexer with persistent sessions
-cask "rex-app"
 # Code editor
 cask "rscode"
 # Tool that provides consistent, highly configurable symbols for apps
