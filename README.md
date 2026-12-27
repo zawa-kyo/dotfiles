@@ -27,7 +27,7 @@ cd [cloned_repository_path]
 Install the latest standalone `mise` binary using the official installer, which places it at `~/.local/bin/mise`:
 
 ```sh
-curl https://mise.run | sh
+curl -fsSL https://mise.run | sh
 ```
 
 If you are migrating from the Homebrew version, restart your shell after installing the standalone binary. The active shell environment may still contain an activation hook pointing to `/opt/homebrew/bin/mise`.
@@ -73,9 +73,10 @@ mise implode
 
 ### Linux over SSH
 
-Before bootstrapping, install Git, Bash, Zsh, curl, a C compiler, and make using your distribution's package manager. Install standalone mise as shown above, then run the following from the clone:
+Before bootstrapping, install Git, Bash, Zsh, curl, a C compiler, and make using your distribution's package manager. Use the [official installer](https://mise.jdx.dev/installing-mise.html) to put mise at `~/.local/bin/mise`, then run the remaining commands from the clone:
 
 ```sh
+curl -fsSL https://mise.run | sh
 ~/.local/bin/mise trust
 ~/.local/bin/mise bootstrap dotfiles apply --dry-run
 ~/.local/bin/mise bootstrap --yes

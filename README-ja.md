@@ -27,7 +27,7 @@ cd [cloned_repository_path]
 公式インストーラを使って standalone 版 `mise` の最新バイナリを導入します。バイナリは `~/.local/bin/mise` に配置されます。
 
 ```sh
-curl https://mise.run | sh
+curl -fsSL https://mise.run | sh
 ```
 
 Homebrew 版から移行する場合は、standalone 版を導入したあとにシェルを再起動します。現在のシェル環境に `/opt/homebrew/bin/mise` を参照する設定が残っている場合があるためです。
@@ -73,9 +73,10 @@ mise implode
 
 ### Linux で SSH 接続して使う場合
 
-先にディストリビューションのパッケージマネージャーで Git、Bash、Zsh、curl、C コンパイラ、make を用意します。上記の手順で standalone 版 mise を導入し、クローン先で次を実行します。
+先にディストリビューションのパッケージマネージャーで Git、Bash、Zsh、curl、C コンパイラ、make を用意します。[公式インストーラ](https://mise.jdx.dev/installing-mise.html)で `~/.local/bin/mise` に導入し、リポジトリをクローンしたディレクトリで残りのコマンドを実行します。
 
 ```sh
+curl -fsSL https://mise.run | sh
 ~/.local/bin/mise trust
 ~/.local/bin/mise bootstrap dotfiles apply --dry-run
 ~/.local/bin/mise bootstrap --yes
