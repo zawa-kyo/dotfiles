@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-27T08:29:26.830365+00:00'
+generated_at: '2026-12-27T14:05:29.737796+00:00'
 apm_version: 1.0.0
 manifest_targets: []
 dependencies:
@@ -191,6 +191,26 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
+  deployed_files:
+  - .agents/skills/bootstrap-repo-docs
+  - .agents/skills/bootstrap-repo-docs/LICENSE
+  - .agents/skills/bootstrap-repo-docs/SKILL-ja.md
+  - .agents/skills/bootstrap-repo-docs/SKILL.md
+  - .agents/skills/bootstrap-repo-docs/agents/openai.yaml
+  - .claude/skills/bootstrap-repo-docs
+  - .claude/skills/bootstrap-repo-docs/LICENSE
+  - .claude/skills/bootstrap-repo-docs/SKILL-ja.md
+  - .claude/skills/bootstrap-repo-docs/SKILL.md
+  - .claude/skills/bootstrap-repo-docs/agents/openai.yaml
+  deployed_file_hashes:
+    .agents/skills/bootstrap-repo-docs/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/bootstrap-repo-docs/SKILL-ja.md: sha256:e93c93327806445715a339132656fb07532e9e990fb4931f98b5272b4ef3c277
+    .agents/skills/bootstrap-repo-docs/SKILL.md: sha256:ad4789b47bdcd0ae63259607a4f0bd396a8bdd0fa15a0ce36e9a4869ea5c2fc9
+    .agents/skills/bootstrap-repo-docs/agents/openai.yaml: sha256:5a2c53ae45e0a8902d5767933b059c5a9fb8eb9c9a906b89fb353a3e8df9cbfe
+    .claude/skills/bootstrap-repo-docs/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/bootstrap-repo-docs/SKILL-ja.md: sha256:e93c93327806445715a339132656fb07532e9e990fb4931f98b5272b4ef3c277
+    .claude/skills/bootstrap-repo-docs/SKILL.md: sha256:ad4789b47bdcd0ae63259607a4f0bd396a8bdd0fa15a0ce36e9a4869ea5c2fc9
+    .claude/skills/bootstrap-repo-docs/agents/openai.yaml: sha256:5a2c53ae45e0a8902d5767933b059c5a9fb8eb9c9a906b89fb353a3e8df9cbfe
   content_hash: sha256:6cb0e643ef8ebca21d067a82e91eb590baadc0d65f3afb3624f760965b1feabf
   carried_licenses:
   - path: LICENSE
@@ -207,6 +227,62 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: hybrid
+  deployed_files:
+  - .agents/skills/guide-automated-tests
+  - .agents/skills/guide-automated-tests/LICENSE
+  - .agents/skills/guide-automated-tests/SKILL-ja.md
+  - .agents/skills/guide-automated-tests/SKILL.md
+  - .agents/skills/guide-automated-tests/agents/openai.yaml
+  - .agents/skills/guide-automated-tests/apm.yml
+  - .agents/skills/guide-automated-tests/evals/evals.json
+  - .agents/skills/guide-automated-tests/evals/fixtures/checkout-service.md
+  - .agents/skills/guide-automated-tests/maintenance-ja/architecture.md
+  - .agents/skills/guide-automated-tests/maintenance-ja/sources.md
+  - .agents/skills/guide-automated-tests/maintenance/architecture.md
+  - .agents/skills/guide-automated-tests/maintenance/sources.md
+  - .agents/skills/guide-automated-tests/references-ja/guidance.md
+  - .agents/skills/guide-automated-tests/references/guidance.md
+  - .claude/skills/guide-automated-tests
+  - .claude/skills/guide-automated-tests/LICENSE
+  - .claude/skills/guide-automated-tests/SKILL-ja.md
+  - .claude/skills/guide-automated-tests/SKILL.md
+  - .claude/skills/guide-automated-tests/agents/openai.yaml
+  - .claude/skills/guide-automated-tests/apm.yml
+  - .claude/skills/guide-automated-tests/evals/evals.json
+  - .claude/skills/guide-automated-tests/evals/fixtures/checkout-service.md
+  - .claude/skills/guide-automated-tests/maintenance-ja/architecture.md
+  - .claude/skills/guide-automated-tests/maintenance-ja/sources.md
+  - .claude/skills/guide-automated-tests/maintenance/architecture.md
+  - .claude/skills/guide-automated-tests/maintenance/sources.md
+  - .claude/skills/guide-automated-tests/references-ja/guidance.md
+  - .claude/skills/guide-automated-tests/references/guidance.md
+  deployed_file_hashes:
+    .agents/skills/guide-automated-tests/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/guide-automated-tests/SKILL-ja.md: sha256:f16cd98a7c0fa0bb3b3de25a43fc52b3bcbee3b8b8b3611032f221a34f80a39d
+    .agents/skills/guide-automated-tests/SKILL.md: sha256:80ace8ba02b7917c7876a1f3944152c1837879381c0171a0bb6761996898c9fd
+    .agents/skills/guide-automated-tests/agents/openai.yaml: sha256:67c9e114006ab290de574103742af38e53550cfb4f30dbdc3cf6dce85aa4da19
+    .agents/skills/guide-automated-tests/apm.yml: sha256:c834a9d04f74685748dde7fd3eb603a9d7283e7a05ea17e57cf215ae23f06090
+    .agents/skills/guide-automated-tests/evals/evals.json: sha256:2e5f371288bce9bf72c68ca3ecc338939adab4288ad9553811a76152e91dd09b
+    .agents/skills/guide-automated-tests/evals/fixtures/checkout-service.md: sha256:ee22e267415808bbec9df8c3460af13307f3ec3047c618b2a2747c3e223de07d
+    .agents/skills/guide-automated-tests/maintenance-ja/architecture.md: sha256:391633e969be12e38435d5a1bba8d5fd3add9f89c3d64c6eead2063479b4c2a9
+    .agents/skills/guide-automated-tests/maintenance-ja/sources.md: sha256:8b7adc6384f6542fe82731ff8c50cb9d9ea7910bf160c57e6c77a7555521fef0
+    .agents/skills/guide-automated-tests/maintenance/architecture.md: sha256:013a53768001c8791138402a1597de5553392b6bcbe534e30cc2a889d97e7699
+    .agents/skills/guide-automated-tests/maintenance/sources.md: sha256:82d23d059e6ee747e24fd46520c071bf5596338d0fcf248246edb178d247d4de
+    .agents/skills/guide-automated-tests/references-ja/guidance.md: sha256:4ad43ea753e50a2dca84a498d3c287daec68b626f25cdf91eb4e7889767f5d0b
+    .agents/skills/guide-automated-tests/references/guidance.md: sha256:79a6cc768c69939cc068261464b89c4c1edea18ce36dfdf4c8cfd9721013f12d
+    .claude/skills/guide-automated-tests/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/guide-automated-tests/SKILL-ja.md: sha256:f16cd98a7c0fa0bb3b3de25a43fc52b3bcbee3b8b8b3611032f221a34f80a39d
+    .claude/skills/guide-automated-tests/SKILL.md: sha256:80ace8ba02b7917c7876a1f3944152c1837879381c0171a0bb6761996898c9fd
+    .claude/skills/guide-automated-tests/agents/openai.yaml: sha256:67c9e114006ab290de574103742af38e53550cfb4f30dbdc3cf6dce85aa4da19
+    .claude/skills/guide-automated-tests/apm.yml: sha256:c834a9d04f74685748dde7fd3eb603a9d7283e7a05ea17e57cf215ae23f06090
+    .claude/skills/guide-automated-tests/evals/evals.json: sha256:2e5f371288bce9bf72c68ca3ecc338939adab4288ad9553811a76152e91dd09b
+    .claude/skills/guide-automated-tests/evals/fixtures/checkout-service.md: sha256:ee22e267415808bbec9df8c3460af13307f3ec3047c618b2a2747c3e223de07d
+    .claude/skills/guide-automated-tests/maintenance-ja/architecture.md: sha256:391633e969be12e38435d5a1bba8d5fd3add9f89c3d64c6eead2063479b4c2a9
+    .claude/skills/guide-automated-tests/maintenance-ja/sources.md: sha256:8b7adc6384f6542fe82731ff8c50cb9d9ea7910bf160c57e6c77a7555521fef0
+    .claude/skills/guide-automated-tests/maintenance/architecture.md: sha256:013a53768001c8791138402a1597de5553392b6bcbe534e30cc2a889d97e7699
+    .claude/skills/guide-automated-tests/maintenance/sources.md: sha256:82d23d059e6ee747e24fd46520c071bf5596338d0fcf248246edb178d247d4de
+    .claude/skills/guide-automated-tests/references-ja/guidance.md: sha256:4ad43ea753e50a2dca84a498d3c287daec68b626f25cdf91eb4e7889767f5d0b
+    .claude/skills/guide-automated-tests/references/guidance.md: sha256:79a6cc768c69939cc068261464b89c4c1edea18ce36dfdf4c8cfd9721013f12d
   content_hash: sha256:29a0271a721899c7eea5f7a955dd832628fbeccf578031e47c37ec59a8623104
   carried_licenses:
   - path: LICENSE
@@ -223,6 +299,30 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: hybrid
+  deployed_files:
+  - .agents/skills/review-essential-code
+  - .agents/skills/review-essential-code/LICENSE
+  - .agents/skills/review-essential-code/SKILL-ja.md
+  - .agents/skills/review-essential-code/SKILL.md
+  - .agents/skills/review-essential-code/agents/openai.yaml
+  - .agents/skills/review-essential-code/apm.yml
+  - .claude/skills/review-essential-code
+  - .claude/skills/review-essential-code/LICENSE
+  - .claude/skills/review-essential-code/SKILL-ja.md
+  - .claude/skills/review-essential-code/SKILL.md
+  - .claude/skills/review-essential-code/agents/openai.yaml
+  - .claude/skills/review-essential-code/apm.yml
+  deployed_file_hashes:
+    .agents/skills/review-essential-code/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/review-essential-code/SKILL-ja.md: sha256:3b3e4e3c00cb6f69b4a967f9ab91e97689641ccd5750d8dad1fd11afb03f6d2b
+    .agents/skills/review-essential-code/SKILL.md: sha256:a9bd42271616514ff5fc25583a50745b8ebb664d14c39a6e7a351a4ab414611b
+    .agents/skills/review-essential-code/agents/openai.yaml: sha256:8c0cf4997dbee36d0f082d48a01aa86a39afbbd7df896194ffb5bdf135bc7163
+    .agents/skills/review-essential-code/apm.yml: sha256:4eda6ba7ed6cdfe2a4afc165e7b1d26d91d986df71c1cb00b28c7b4237252ac6
+    .claude/skills/review-essential-code/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/review-essential-code/SKILL-ja.md: sha256:3b3e4e3c00cb6f69b4a967f9ab91e97689641ccd5750d8dad1fd11afb03f6d2b
+    .claude/skills/review-essential-code/SKILL.md: sha256:a9bd42271616514ff5fc25583a50745b8ebb664d14c39a6e7a351a4ab414611b
+    .claude/skills/review-essential-code/agents/openai.yaml: sha256:8c0cf4997dbee36d0f082d48a01aa86a39afbbd7df896194ffb5bdf135bc7163
+    .claude/skills/review-essential-code/apm.yml: sha256:4eda6ba7ed6cdfe2a4afc165e7b1d26d91d986df71c1cb00b28c7b4237252ac6
   content_hash: sha256:7bbffc36d49e925143d0648d7f7b7278ee1aa803c77f23fb4e0b6d448e7b7b25
   declared_license: MIT
   carried_licenses:
@@ -240,6 +340,26 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
+  deployed_files:
+  - .agents/skills/suggest-commit-messages
+  - .agents/skills/suggest-commit-messages/LICENSE
+  - .agents/skills/suggest-commit-messages/SKILL-ja.md
+  - .agents/skills/suggest-commit-messages/SKILL.md
+  - .agents/skills/suggest-commit-messages/agents/openai.yaml
+  - .claude/skills/suggest-commit-messages
+  - .claude/skills/suggest-commit-messages/LICENSE
+  - .claude/skills/suggest-commit-messages/SKILL-ja.md
+  - .claude/skills/suggest-commit-messages/SKILL.md
+  - .claude/skills/suggest-commit-messages/agents/openai.yaml
+  deployed_file_hashes:
+    .agents/skills/suggest-commit-messages/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/suggest-commit-messages/SKILL-ja.md: sha256:b118b19dbeabb44d861532f8b7519c6c14b0c5a7e2dbbc7a82e9ba059c00f86e
+    .agents/skills/suggest-commit-messages/SKILL.md: sha256:7869c65cef635e930127b2c165c375bd634462aaa2a6d747b3872215c020af51
+    .agents/skills/suggest-commit-messages/agents/openai.yaml: sha256:563387fbcbc5b827ffa36edc034be437a88b18f9e94713264fa29feca0d341be
+    .claude/skills/suggest-commit-messages/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/suggest-commit-messages/SKILL-ja.md: sha256:b118b19dbeabb44d861532f8b7519c6c14b0c5a7e2dbbc7a82e9ba059c00f86e
+    .claude/skills/suggest-commit-messages/SKILL.md: sha256:7869c65cef635e930127b2c165c375bd634462aaa2a6d747b3872215c020af51
+    .claude/skills/suggest-commit-messages/agents/openai.yaml: sha256:563387fbcbc5b827ffa36edc034be437a88b18f9e94713264fa29feca0d341be
   content_hash: sha256:b6faaa96c99229096c50205c2782d922b174c1bb475587e9fabafd6b971956b5
   carried_licenses:
   - path: LICENSE
@@ -256,6 +376,26 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
+  deployed_files:
+  - .agents/skills/challenge-completed-work
+  - .agents/skills/challenge-completed-work/LICENSE
+  - .agents/skills/challenge-completed-work/SKILL-ja.md
+  - .agents/skills/challenge-completed-work/SKILL.md
+  - .agents/skills/challenge-completed-work/agents/openai.yaml
+  - .claude/skills/challenge-completed-work
+  - .claude/skills/challenge-completed-work/LICENSE
+  - .claude/skills/challenge-completed-work/SKILL-ja.md
+  - .claude/skills/challenge-completed-work/SKILL.md
+  - .claude/skills/challenge-completed-work/agents/openai.yaml
+  deployed_file_hashes:
+    .agents/skills/challenge-completed-work/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/challenge-completed-work/SKILL-ja.md: sha256:7e5ff86fe318f47721710049436a53396e5c9c87d834947ed7513040b360127c
+    .agents/skills/challenge-completed-work/SKILL.md: sha256:265a8e40428c807061230b68c2e8dd6216d3e639ca1e3b0e020490762dcb36ef
+    .agents/skills/challenge-completed-work/agents/openai.yaml: sha256:2e8cc9bdbe482e5b1d165e0514b904a990df24e53d58d800bf7e8ef67a355d8b
+    .claude/skills/challenge-completed-work/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/challenge-completed-work/SKILL-ja.md: sha256:7e5ff86fe318f47721710049436a53396e5c9c87d834947ed7513040b360127c
+    .claude/skills/challenge-completed-work/SKILL.md: sha256:265a8e40428c807061230b68c2e8dd6216d3e639ca1e3b0e020490762dcb36ef
+    .claude/skills/challenge-completed-work/agents/openai.yaml: sha256:2e8cc9bdbe482e5b1d165e0514b904a990df24e53d58d800bf7e8ef67a355d8b
   content_hash: sha256:4c5e7299df36e6db4724bc82b2258fd5c19c824c887ae8d2a8497d70136de48e
   carried_licenses:
   - path: LICENSE
@@ -272,6 +412,26 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
+  deployed_files:
+  - .agents/skills/compare-distinct-approaches
+  - .agents/skills/compare-distinct-approaches/LICENSE
+  - .agents/skills/compare-distinct-approaches/SKILL-ja.md
+  - .agents/skills/compare-distinct-approaches/SKILL.md
+  - .agents/skills/compare-distinct-approaches/agents/openai.yaml
+  - .claude/skills/compare-distinct-approaches
+  - .claude/skills/compare-distinct-approaches/LICENSE
+  - .claude/skills/compare-distinct-approaches/SKILL-ja.md
+  - .claude/skills/compare-distinct-approaches/SKILL.md
+  - .claude/skills/compare-distinct-approaches/agents/openai.yaml
+  deployed_file_hashes:
+    .agents/skills/compare-distinct-approaches/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/compare-distinct-approaches/SKILL-ja.md: sha256:acf622b2a13ca30255b0b9b60d4637d6aba03d94752b0170ffc11e1dfeeaf67c
+    .agents/skills/compare-distinct-approaches/SKILL.md: sha256:7c8166c4568fc868fc80a27e46fb05a3b73405a4f3517ff09009e6908b2909b5
+    .agents/skills/compare-distinct-approaches/agents/openai.yaml: sha256:23c8a21e7a5893407913bc7663c3a0f4db001cf4da66691ef3a09bc5a573fbb0
+    .claude/skills/compare-distinct-approaches/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/compare-distinct-approaches/SKILL-ja.md: sha256:acf622b2a13ca30255b0b9b60d4637d6aba03d94752b0170ffc11e1dfeeaf67c
+    .claude/skills/compare-distinct-approaches/SKILL.md: sha256:7c8166c4568fc868fc80a27e46fb05a3b73405a4f3517ff09009e6908b2909b5
+    .claude/skills/compare-distinct-approaches/agents/openai.yaml: sha256:23c8a21e7a5893407913bc7663c3a0f4db001cf4da66691ef3a09bc5a573fbb0
   content_hash: sha256:9a0545c3658423c43bf8430606a7d42506477f9e5b86a989f71dbeefe426aaab
   carried_licenses:
   - path: LICENSE
@@ -288,6 +448,26 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
+  deployed_files:
+  - .agents/skills/coordinate-independent-reviews
+  - .agents/skills/coordinate-independent-reviews/LICENSE
+  - .agents/skills/coordinate-independent-reviews/SKILL-ja.md
+  - .agents/skills/coordinate-independent-reviews/SKILL.md
+  - .agents/skills/coordinate-independent-reviews/agents/openai.yaml
+  - .claude/skills/coordinate-independent-reviews
+  - .claude/skills/coordinate-independent-reviews/LICENSE
+  - .claude/skills/coordinate-independent-reviews/SKILL-ja.md
+  - .claude/skills/coordinate-independent-reviews/SKILL.md
+  - .claude/skills/coordinate-independent-reviews/agents/openai.yaml
+  deployed_file_hashes:
+    .agents/skills/coordinate-independent-reviews/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/coordinate-independent-reviews/SKILL-ja.md: sha256:8a2434e44a6e3a870ee8b01bb1f525f16059e0bb128d5264af09598709e65938
+    .agents/skills/coordinate-independent-reviews/SKILL.md: sha256:61d4a7e9414a4ce0f2c392bbd27dfbf94f30d823cab4ba55d29c7eebaa0717ba
+    .agents/skills/coordinate-independent-reviews/agents/openai.yaml: sha256:4bba0df9b0eed2e07896f5b329e28b697319b90774cd95b91f66448011edda5d
+    .claude/skills/coordinate-independent-reviews/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/coordinate-independent-reviews/SKILL-ja.md: sha256:8a2434e44a6e3a870ee8b01bb1f525f16059e0bb128d5264af09598709e65938
+    .claude/skills/coordinate-independent-reviews/SKILL.md: sha256:61d4a7e9414a4ce0f2c392bbd27dfbf94f30d823cab4ba55d29c7eebaa0717ba
+    .claude/skills/coordinate-independent-reviews/agents/openai.yaml: sha256:4bba0df9b0eed2e07896f5b329e28b697319b90774cd95b91f66448011edda5d
   content_hash: sha256:0d03ed3f75b7c8a99e17e5ce4fb1826d690958ef00eb4a7ee23ada86b06d881d
   carried_licenses:
   - path: LICENSE
@@ -304,6 +484,26 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
+  deployed_files:
+  - .agents/skills/refine-developing-reasoning
+  - .agents/skills/refine-developing-reasoning/LICENSE
+  - .agents/skills/refine-developing-reasoning/SKILL-ja.md
+  - .agents/skills/refine-developing-reasoning/SKILL.md
+  - .agents/skills/refine-developing-reasoning/agents/openai.yaml
+  - .claude/skills/refine-developing-reasoning
+  - .claude/skills/refine-developing-reasoning/LICENSE
+  - .claude/skills/refine-developing-reasoning/SKILL-ja.md
+  - .claude/skills/refine-developing-reasoning/SKILL.md
+  - .claude/skills/refine-developing-reasoning/agents/openai.yaml
+  deployed_file_hashes:
+    .agents/skills/refine-developing-reasoning/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/refine-developing-reasoning/SKILL-ja.md: sha256:562c15229e0b7ca018ef36dcc2f6be5bba317f6b23ee897572555b7ab75ab74a
+    .agents/skills/refine-developing-reasoning/SKILL.md: sha256:7862b03a4be6c69978bf9fa2a739c76cb095dbfd7c6b671857530cbf30844b7b
+    .agents/skills/refine-developing-reasoning/agents/openai.yaml: sha256:ee430521763ff4c0dbb0ddbe30ef2c2549e9949ab358a8b5d1bee25a092eeefa
+    .claude/skills/refine-developing-reasoning/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/refine-developing-reasoning/SKILL-ja.md: sha256:562c15229e0b7ca018ef36dcc2f6be5bba317f6b23ee897572555b7ab75ab74a
+    .claude/skills/refine-developing-reasoning/SKILL.md: sha256:7862b03a4be6c69978bf9fa2a739c76cb095dbfd7c6b671857530cbf30844b7b
+    .claude/skills/refine-developing-reasoning/agents/openai.yaml: sha256:ee430521763ff4c0dbb0ddbe30ef2c2549e9949ab358a8b5d1bee25a092eeefa
   content_hash: sha256:fbc4538ae7a42c2ce2d4839201b1007840fdd703e85617d1f0ec40f4b22d4fe3
   carried_licenses:
   - path: LICENSE
@@ -320,6 +520,30 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: hybrid
+  deployed_files:
+  - .agents/skills/edit-existing-document
+  - .agents/skills/edit-existing-document/LICENSE
+  - .agents/skills/edit-existing-document/SKILL-ja.md
+  - .agents/skills/edit-existing-document/SKILL.md
+  - .agents/skills/edit-existing-document/agents/openai.yaml
+  - .agents/skills/edit-existing-document/apm.yml
+  - .claude/skills/edit-existing-document
+  - .claude/skills/edit-existing-document/LICENSE
+  - .claude/skills/edit-existing-document/SKILL-ja.md
+  - .claude/skills/edit-existing-document/SKILL.md
+  - .claude/skills/edit-existing-document/agents/openai.yaml
+  - .claude/skills/edit-existing-document/apm.yml
+  deployed_file_hashes:
+    .agents/skills/edit-existing-document/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/edit-existing-document/SKILL-ja.md: sha256:b7853e6e94541426282802606a933663250315da523deb2c4d87060cb8512508
+    .agents/skills/edit-existing-document/SKILL.md: sha256:2227bb6f8c1a4c166687a3ff71e7d5748b6b82a1920dcf36444f3449d6e79161
+    .agents/skills/edit-existing-document/agents/openai.yaml: sha256:8092cbbfa847cc068b9437f1a5a60909ec3f711b662bed438673daf477381ebc
+    .agents/skills/edit-existing-document/apm.yml: sha256:cc46bd6f9fb10bd552a18952c387e927d419898e528bf4fe96f7bd0d369fc205
+    .claude/skills/edit-existing-document/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/edit-existing-document/SKILL-ja.md: sha256:b7853e6e94541426282802606a933663250315da523deb2c4d87060cb8512508
+    .claude/skills/edit-existing-document/SKILL.md: sha256:2227bb6f8c1a4c166687a3ff71e7d5748b6b82a1920dcf36444f3449d6e79161
+    .claude/skills/edit-existing-document/agents/openai.yaml: sha256:8092cbbfa847cc068b9437f1a5a60909ec3f711b662bed438673daf477381ebc
+    .claude/skills/edit-existing-document/apm.yml: sha256:cc46bd6f9fb10bd552a18952c387e927d419898e528bf4fe96f7bd0d369fc205
   content_hash: sha256:4f5cae1dbea5374004e1d1b844d1902016cf4cce6466551cb18f60fdd45abe6a
   carried_licenses:
   - path: LICENSE
@@ -336,6 +560,30 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: hybrid
+  deployed_files:
+  - .agents/skills/revise-english-writing
+  - .agents/skills/revise-english-writing/LICENSE
+  - .agents/skills/revise-english-writing/SKILL-ja.md
+  - .agents/skills/revise-english-writing/SKILL.md
+  - .agents/skills/revise-english-writing/agents/openai.yaml
+  - .agents/skills/revise-english-writing/apm.yml
+  - .claude/skills/revise-english-writing
+  - .claude/skills/revise-english-writing/LICENSE
+  - .claude/skills/revise-english-writing/SKILL-ja.md
+  - .claude/skills/revise-english-writing/SKILL.md
+  - .claude/skills/revise-english-writing/agents/openai.yaml
+  - .claude/skills/revise-english-writing/apm.yml
+  deployed_file_hashes:
+    .agents/skills/revise-english-writing/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/revise-english-writing/SKILL-ja.md: sha256:867ff54f0f6e91153c99910166f9ef4e2d3d579aac728cead29888030a8af173
+    .agents/skills/revise-english-writing/SKILL.md: sha256:2d0ae194f5be877aa35c8b6af036a2c14145a0a86a94de577bc5e1b366fb64fc
+    .agents/skills/revise-english-writing/agents/openai.yaml: sha256:c886479fec2bad3a4cd22f284e792d525b1f622e0d3496dbbf5db6ac4334c450
+    .agents/skills/revise-english-writing/apm.yml: sha256:28d312b8f337423739aa5498601118d564d13321685ac7053624b9dc5b266ffb
+    .claude/skills/revise-english-writing/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/revise-english-writing/SKILL-ja.md: sha256:867ff54f0f6e91153c99910166f9ef4e2d3d579aac728cead29888030a8af173
+    .claude/skills/revise-english-writing/SKILL.md: sha256:2d0ae194f5be877aa35c8b6af036a2c14145a0a86a94de577bc5e1b366fb64fc
+    .claude/skills/revise-english-writing/agents/openai.yaml: sha256:c886479fec2bad3a4cd22f284e792d525b1f622e0d3496dbbf5db6ac4334c450
+    .claude/skills/revise-english-writing/apm.yml: sha256:28d312b8f337423739aa5498601118d564d13321685ac7053624b9dc5b266ffb
   content_hash: sha256:2090e4519f0c88f9a98b8c801e715445a1096c705ffe4f557951f64d931dd5ee
   carried_licenses:
   - path: LICENSE
@@ -352,6 +600,30 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
+  deployed_files:
+  - .agents/skills/revise-japanese-writing
+  - .agents/skills/revise-japanese-writing/LICENSE
+  - .agents/skills/revise-japanese-writing/SKILL-ja.md
+  - .agents/skills/revise-japanese-writing/SKILL.md
+  - .agents/skills/revise-japanese-writing/agents/openai.yaml
+  - .agents/skills/revise-japanese-writing/references/idea.md
+  - .claude/skills/revise-japanese-writing
+  - .claude/skills/revise-japanese-writing/LICENSE
+  - .claude/skills/revise-japanese-writing/SKILL-ja.md
+  - .claude/skills/revise-japanese-writing/SKILL.md
+  - .claude/skills/revise-japanese-writing/agents/openai.yaml
+  - .claude/skills/revise-japanese-writing/references/idea.md
+  deployed_file_hashes:
+    .agents/skills/revise-japanese-writing/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/revise-japanese-writing/SKILL-ja.md: sha256:579b0718341afac3b4bef8752b2b0aed0689854adf9c7247d0b1c72e9369e5db
+    .agents/skills/revise-japanese-writing/SKILL.md: sha256:1ea872aa190fa1c8a8e795f0a46d02b6c999d11fe53db2df85c68598bf07d351
+    .agents/skills/revise-japanese-writing/agents/openai.yaml: sha256:9fb8551e2c4c25e3ffb25341614a263b9ac78fc78db208b92574cc0f89a4914d
+    .agents/skills/revise-japanese-writing/references/idea.md: sha256:7ad6a17514dbc3ba21c0483cf68af57e00256b26bf717a15e10108f66530f04a
+    .claude/skills/revise-japanese-writing/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/revise-japanese-writing/SKILL-ja.md: sha256:579b0718341afac3b4bef8752b2b0aed0689854adf9c7247d0b1c72e9369e5db
+    .claude/skills/revise-japanese-writing/SKILL.md: sha256:1ea872aa190fa1c8a8e795f0a46d02b6c999d11fe53db2df85c68598bf07d351
+    .claude/skills/revise-japanese-writing/agents/openai.yaml: sha256:9fb8551e2c4c25e3ffb25341614a263b9ac78fc78db208b92574cc0f89a4914d
+    .claude/skills/revise-japanese-writing/references/idea.md: sha256:7ad6a17514dbc3ba21c0483cf68af57e00256b26bf717a15e10108f66530f04a
   content_hash: sha256:c3a2d53a8e14f6929cc9499f374f7d901e5e6ec054931d5491f7bbaa03a43b85
   carried_licenses:
   - path: LICENSE
@@ -368,6 +640,26 @@ dependencies:
   depth: 2
   resolved_by: zawa-kyo/skills
   package_type: claude_skill
+  deployed_files:
+  - .agents/skills/rewrite-final-plan
+  - .agents/skills/rewrite-final-plan/LICENSE
+  - .agents/skills/rewrite-final-plan/SKILL-ja.md
+  - .agents/skills/rewrite-final-plan/SKILL.md
+  - .agents/skills/rewrite-final-plan/agents/openai.yaml
+  - .claude/skills/rewrite-final-plan
+  - .claude/skills/rewrite-final-plan/LICENSE
+  - .claude/skills/rewrite-final-plan/SKILL-ja.md
+  - .claude/skills/rewrite-final-plan/SKILL.md
+  - .claude/skills/rewrite-final-plan/agents/openai.yaml
+  deployed_file_hashes:
+    .agents/skills/rewrite-final-plan/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/rewrite-final-plan/SKILL-ja.md: sha256:e5b1e17fd1a3e4bd978c15a5007a5ae5f53d2697671373fa0dd4bec9fd585367
+    .agents/skills/rewrite-final-plan/SKILL.md: sha256:4fd42978bc03da2201270508a060c7f16f86011f8ddb833bfde20c97b6ea93d7
+    .agents/skills/rewrite-final-plan/agents/openai.yaml: sha256:92ebfb6f39846911506adf2c111a1b3d8a63c3baeb17d0771f518be490681d4a
+    .claude/skills/rewrite-final-plan/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/rewrite-final-plan/SKILL-ja.md: sha256:e5b1e17fd1a3e4bd978c15a5007a5ae5f53d2697671373fa0dd4bec9fd585367
+    .claude/skills/rewrite-final-plan/SKILL.md: sha256:4fd42978bc03da2201270508a060c7f16f86011f8ddb833bfde20c97b6ea93d7
+    .claude/skills/rewrite-final-plan/agents/openai.yaml: sha256:92ebfb6f39846911506adf2c111a1b3d8a63c3baeb17d0771f518be490681d4a
   content_hash: sha256:9a32c6aa7c23ca6a67cdba21b7bb3e2983030a44a945f67bb14da70352f417c2
   carried_licenses:
   - path: LICENSE
@@ -460,6 +752,54 @@ dependencies:
   depth: 3
   resolved_by: zawa-kyo/skills
   package_type: hybrid
+  deployed_files:
+  - .agents/skills/guide-e2e-tests
+  - .agents/skills/guide-e2e-tests/LICENSE
+  - .agents/skills/guide-e2e-tests/SKILL-ja.md
+  - .agents/skills/guide-e2e-tests/SKILL.md
+  - .agents/skills/guide-e2e-tests/agents/openai.yaml
+  - .agents/skills/guide-e2e-tests/apm.yml
+  - .agents/skills/guide-e2e-tests/evals/evals.json
+  - .agents/skills/guide-e2e-tests/evals/fixtures/local-e2e-boundary.md
+  - .agents/skills/guide-e2e-tests/maintenance-ja/sources.md
+  - .agents/skills/guide-e2e-tests/maintenance/sources.md
+  - .agents/skills/guide-e2e-tests/references-ja/guidance.md
+  - .agents/skills/guide-e2e-tests/references/guidance.md
+  - .claude/skills/guide-e2e-tests
+  - .claude/skills/guide-e2e-tests/LICENSE
+  - .claude/skills/guide-e2e-tests/SKILL-ja.md
+  - .claude/skills/guide-e2e-tests/SKILL.md
+  - .claude/skills/guide-e2e-tests/agents/openai.yaml
+  - .claude/skills/guide-e2e-tests/apm.yml
+  - .claude/skills/guide-e2e-tests/evals/evals.json
+  - .claude/skills/guide-e2e-tests/evals/fixtures/local-e2e-boundary.md
+  - .claude/skills/guide-e2e-tests/maintenance-ja/sources.md
+  - .claude/skills/guide-e2e-tests/maintenance/sources.md
+  - .claude/skills/guide-e2e-tests/references-ja/guidance.md
+  - .claude/skills/guide-e2e-tests/references/guidance.md
+  deployed_file_hashes:
+    .agents/skills/guide-e2e-tests/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/guide-e2e-tests/SKILL-ja.md: sha256:1c3524c2d5f6837fb83620de3ad3015a9139b06cbbecedd949aff741bcb7410c
+    .agents/skills/guide-e2e-tests/SKILL.md: sha256:7f4669ed4234c433b3e7029cccca206ef0cf967199764ac11277e85f14735383
+    .agents/skills/guide-e2e-tests/agents/openai.yaml: sha256:ee1907fca84cc84bb9cf36e40ec9c3ba79ece3cf785440cc098dba422e0cddec
+    .agents/skills/guide-e2e-tests/apm.yml: sha256:6ddc0935d87545b51bd592e709078c63c816c9fc60a7854f295af4a130f53bb4
+    .agents/skills/guide-e2e-tests/evals/evals.json: sha256:8772c7fe77e83fc60298effd73ecaa2e56655ba3fda4e2f1e7462e3e8b5bcfbd
+    .agents/skills/guide-e2e-tests/evals/fixtures/local-e2e-boundary.md: sha256:37da50a9b32d036a405ec1d7841cf8880c4ca7b7bedaec11f7a5ebba76642a96
+    .agents/skills/guide-e2e-tests/maintenance-ja/sources.md: sha256:b073cfdbfbc11b26c2281d886b18679bfee1b658578a34a22b454f987c0483fe
+    .agents/skills/guide-e2e-tests/maintenance/sources.md: sha256:93f62fbbec96d2a9f80ae031263cdcf6f04452405f8405b8ab17006302bc6a0d
+    .agents/skills/guide-e2e-tests/references-ja/guidance.md: sha256:477e324aea1dedac117aeaf5a0f342f183dcbd172888051db42a632ef1d205c7
+    .agents/skills/guide-e2e-tests/references/guidance.md: sha256:dd7ad27366b5cefa6b7bc68e493a2549fae83d6a9ccf7755f2edf62f4ac4182b
+    .claude/skills/guide-e2e-tests/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/guide-e2e-tests/SKILL-ja.md: sha256:1c3524c2d5f6837fb83620de3ad3015a9139b06cbbecedd949aff741bcb7410c
+    .claude/skills/guide-e2e-tests/SKILL.md: sha256:7f4669ed4234c433b3e7029cccca206ef0cf967199764ac11277e85f14735383
+    .claude/skills/guide-e2e-tests/agents/openai.yaml: sha256:ee1907fca84cc84bb9cf36e40ec9c3ba79ece3cf785440cc098dba422e0cddec
+    .claude/skills/guide-e2e-tests/apm.yml: sha256:6ddc0935d87545b51bd592e709078c63c816c9fc60a7854f295af4a130f53bb4
+    .claude/skills/guide-e2e-tests/evals/evals.json: sha256:8772c7fe77e83fc60298effd73ecaa2e56655ba3fda4e2f1e7462e3e8b5bcfbd
+    .claude/skills/guide-e2e-tests/evals/fixtures/local-e2e-boundary.md: sha256:37da50a9b32d036a405ec1d7841cf8880c4ca7b7bedaec11f7a5ebba76642a96
+    .claude/skills/guide-e2e-tests/maintenance-ja/sources.md: sha256:b073cfdbfbc11b26c2281d886b18679bfee1b658578a34a22b454f987c0483fe
+    .claude/skills/guide-e2e-tests/maintenance/sources.md: sha256:93f62fbbec96d2a9f80ae031263cdcf6f04452405f8405b8ab17006302bc6a0d
+    .claude/skills/guide-e2e-tests/references-ja/guidance.md: sha256:477e324aea1dedac117aeaf5a0f342f183dcbd172888051db42a632ef1d205c7
+    .claude/skills/guide-e2e-tests/references/guidance.md: sha256:dd7ad27366b5cefa6b7bc68e493a2549fae83d6a9ccf7755f2edf62f4ac4182b
   content_hash: sha256:d15c710ab923c709b34b9be0c97436394bdcce2bfd98d79be34876d0ccc9bc60
   carried_licenses:
   - path: LICENSE
@@ -475,6 +815,54 @@ dependencies:
   depth: 3
   resolved_by: zawa-kyo/skills
   package_type: hybrid
+  deployed_files:
+  - .agents/skills/guide-integration-tests
+  - .agents/skills/guide-integration-tests/LICENSE
+  - .agents/skills/guide-integration-tests/SKILL-ja.md
+  - .agents/skills/guide-integration-tests/SKILL.md
+  - .agents/skills/guide-integration-tests/agents/openai.yaml
+  - .agents/skills/guide-integration-tests/apm.yml
+  - .agents/skills/guide-integration-tests/evals/evals.json
+  - .agents/skills/guide-integration-tests/evals/fixtures/user-repository.md
+  - .agents/skills/guide-integration-tests/maintenance-ja/sources.md
+  - .agents/skills/guide-integration-tests/maintenance/sources.md
+  - .agents/skills/guide-integration-tests/references-ja/guidance.md
+  - .agents/skills/guide-integration-tests/references/guidance.md
+  - .claude/skills/guide-integration-tests
+  - .claude/skills/guide-integration-tests/LICENSE
+  - .claude/skills/guide-integration-tests/SKILL-ja.md
+  - .claude/skills/guide-integration-tests/SKILL.md
+  - .claude/skills/guide-integration-tests/agents/openai.yaml
+  - .claude/skills/guide-integration-tests/apm.yml
+  - .claude/skills/guide-integration-tests/evals/evals.json
+  - .claude/skills/guide-integration-tests/evals/fixtures/user-repository.md
+  - .claude/skills/guide-integration-tests/maintenance-ja/sources.md
+  - .claude/skills/guide-integration-tests/maintenance/sources.md
+  - .claude/skills/guide-integration-tests/references-ja/guidance.md
+  - .claude/skills/guide-integration-tests/references/guidance.md
+  deployed_file_hashes:
+    .agents/skills/guide-integration-tests/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/guide-integration-tests/SKILL-ja.md: sha256:617d2381f49a97896b05a531b324757134da470714171b93086b41f10c8fd96d
+    .agents/skills/guide-integration-tests/SKILL.md: sha256:f192076e0573414f4517f664abb45ffd18590f8e900b80f600287df25d293411
+    .agents/skills/guide-integration-tests/agents/openai.yaml: sha256:6e780b5ad8c0709adca4cca906175eb33b2b9a8a8a6a6ea6e2539ca5dbece06b
+    .agents/skills/guide-integration-tests/apm.yml: sha256:f879c263f500b9433f7111ab69cb82b4e4b6163782189b5b2da8d179f3eb5008
+    .agents/skills/guide-integration-tests/evals/evals.json: sha256:5639a41d075bce5f6a275372d93b9a33bc354caf74ce0fd2ab2391ce8cc4ad84
+    .agents/skills/guide-integration-tests/evals/fixtures/user-repository.md: sha256:bf07301fb263c7d02b2e54f2b52bdefcde21e33ba4971a523b0368d34194eb7e
+    .agents/skills/guide-integration-tests/maintenance-ja/sources.md: sha256:20c65e5f4a9b45807f5888519a9d59029cb87cb9f6845caa24ba48f6bc896145
+    .agents/skills/guide-integration-tests/maintenance/sources.md: sha256:5440abf1dbef93e1b4fc07acdbaf30956d4d30b71cccf91fd80c43f93c4e3ff7
+    .agents/skills/guide-integration-tests/references-ja/guidance.md: sha256:f47df9542d0d9c1145d690a976781f07a7f0c129fcaa6f580f80c49672ed8c32
+    .agents/skills/guide-integration-tests/references/guidance.md: sha256:9f03c2cde8d8cc40fea50752cf2a2ab3036560df101444b633bb62483c8585e6
+    .claude/skills/guide-integration-tests/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/guide-integration-tests/SKILL-ja.md: sha256:617d2381f49a97896b05a531b324757134da470714171b93086b41f10c8fd96d
+    .claude/skills/guide-integration-tests/SKILL.md: sha256:f192076e0573414f4517f664abb45ffd18590f8e900b80f600287df25d293411
+    .claude/skills/guide-integration-tests/agents/openai.yaml: sha256:6e780b5ad8c0709adca4cca906175eb33b2b9a8a8a6a6ea6e2539ca5dbece06b
+    .claude/skills/guide-integration-tests/apm.yml: sha256:f879c263f500b9433f7111ab69cb82b4e4b6163782189b5b2da8d179f3eb5008
+    .claude/skills/guide-integration-tests/evals/evals.json: sha256:5639a41d075bce5f6a275372d93b9a33bc354caf74ce0fd2ab2391ce8cc4ad84
+    .claude/skills/guide-integration-tests/evals/fixtures/user-repository.md: sha256:bf07301fb263c7d02b2e54f2b52bdefcde21e33ba4971a523b0368d34194eb7e
+    .claude/skills/guide-integration-tests/maintenance-ja/sources.md: sha256:20c65e5f4a9b45807f5888519a9d59029cb87cb9f6845caa24ba48f6bc896145
+    .claude/skills/guide-integration-tests/maintenance/sources.md: sha256:5440abf1dbef93e1b4fc07acdbaf30956d4d30b71cccf91fd80c43f93c4e3ff7
+    .claude/skills/guide-integration-tests/references-ja/guidance.md: sha256:f47df9542d0d9c1145d690a976781f07a7f0c129fcaa6f580f80c49672ed8c32
+    .claude/skills/guide-integration-tests/references/guidance.md: sha256:9f03c2cde8d8cc40fea50752cf2a2ab3036560df101444b633bb62483c8585e6
   content_hash: sha256:0e0d9100a274e36ae7e0914d5c283991ff4fe9779461d01f39f5de582767b371
   carried_licenses:
   - path: LICENSE
@@ -491,39 +879,53 @@ dependencies:
   resolved_by: zawa-kyo/skills
   package_type: hybrid
   deployed_files:
-  - .agents/skills/guide-unit-tests/maintenance-ja/design.md
-  - .agents/skills/guide-unit-tests/maintenance-ja/rule-index.md
-  - .agents/skills/guide-unit-tests/maintenance/design.md
-  - .agents/skills/guide-unit-tests/maintenance/rule-index.md
-  - .agents/skills/guide-unit-tests/references-ja/01-purpose.md
-  - .agents/skills/guide-unit-tests/references-ja/02-context.md
-  - .agents/skills/guide-unit-tests/references-ja/03-test-strategy.md
-  - .agents/skills/guide-unit-tests/references-ja/04-test-design.md
-  - .agents/skills/guide-unit-tests/references-ja/05-implementation.md
-  - .agents/skills/guide-unit-tests/references-ja/06-self-review.md
-  - .agents/skills/guide-unit-tests/references/01-purpose.md
-  - .agents/skills/guide-unit-tests/references/02-context.md
-  - .agents/skills/guide-unit-tests/references/03-test-strategy.md
-  - .agents/skills/guide-unit-tests/references/04-test-design.md
-  - .agents/skills/guide-unit-tests/references/05-implementation.md
-  - .agents/skills/guide-unit-tests/references/06-self-review.md
+  - .agents/skills/guide-unit-tests
+  - .agents/skills/guide-unit-tests/LICENSE
+  - .agents/skills/guide-unit-tests/SKILL-ja.md
+  - .agents/skills/guide-unit-tests/SKILL.md
+  - .agents/skills/guide-unit-tests/agents/openai.yaml
+  - .agents/skills/guide-unit-tests/apm.yml
+  - .agents/skills/guide-unit-tests/evals/evals.json
+  - .agents/skills/guide-unit-tests/evals/fixtures/subscription-service.md
+  - .agents/skills/guide-unit-tests/maintenance-ja/sources.md
+  - .agents/skills/guide-unit-tests/maintenance/sources.md
+  - .agents/skills/guide-unit-tests/references-ja/guidance.md
+  - .agents/skills/guide-unit-tests/references/guidance.md
+  - .claude/skills/guide-unit-tests
+  - .claude/skills/guide-unit-tests/LICENSE
+  - .claude/skills/guide-unit-tests/SKILL-ja.md
+  - .claude/skills/guide-unit-tests/SKILL.md
+  - .claude/skills/guide-unit-tests/agents/openai.yaml
+  - .claude/skills/guide-unit-tests/apm.yml
+  - .claude/skills/guide-unit-tests/evals/evals.json
+  - .claude/skills/guide-unit-tests/evals/fixtures/subscription-service.md
+  - .claude/skills/guide-unit-tests/maintenance-ja/sources.md
+  - .claude/skills/guide-unit-tests/maintenance/sources.md
+  - .claude/skills/guide-unit-tests/references-ja/guidance.md
+  - .claude/skills/guide-unit-tests/references/guidance.md
   deployed_file_hashes:
-    .agents/skills/guide-unit-tests/maintenance-ja/design.md: sha256:4e8d0ec2ecb7290702022ef75166043a5de5e263f015d7a9df936926e1a45cdb
-    .agents/skills/guide-unit-tests/maintenance-ja/rule-index.md: sha256:ae087d04514a37ccf33f07970422ee282a20dafea689892cc8badb6d2a7a46e2
-    .agents/skills/guide-unit-tests/maintenance/design.md: sha256:c039c67739d2999817017a2eea6f78820dd2c1ecedcde5be35b67dbea0c98ecd
-    .agents/skills/guide-unit-tests/maintenance/rule-index.md: sha256:26acfda6ff7952cac1a3f849b7ed6f795838d8616b74901f187564c360e21ea0
-    .agents/skills/guide-unit-tests/references-ja/01-purpose.md: sha256:27ede96085d3fe0d8d9a7a5982ec782fcbadc50bed9004ca8c3ce71a321fa5bd
-    .agents/skills/guide-unit-tests/references-ja/02-context.md: sha256:142010e60f0cb23fe6c75d4bda909d2cc7bf00d9a59ecf8f936f37641b1a1810
-    .agents/skills/guide-unit-tests/references-ja/03-test-strategy.md: sha256:7a6d959f74972762d65b95cc9b88d4a0897e5533acf434c89da0f4bf31f56d05
-    .agents/skills/guide-unit-tests/references-ja/04-test-design.md: sha256:57752907065f7ff391fc589e0b5ead612c45caed1eb438157ea564b3723efa4f
-    .agents/skills/guide-unit-tests/references-ja/05-implementation.md: sha256:ca33dac5495c7dc49103f4e545de56560d0d2b294e6d652c7072dab8c54340cd
-    .agents/skills/guide-unit-tests/references-ja/06-self-review.md: sha256:266b698346817a2dd2febbefdbc06ebc413469190377851c0140976e03afffc4
-    .agents/skills/guide-unit-tests/references/01-purpose.md: sha256:fe5404f92564818954911c6d103adabc26f30fab310a9e598c5830d0e21a8f80
-    .agents/skills/guide-unit-tests/references/02-context.md: sha256:e16954c98bd3ce2fbcd2d1036bce76d9f968ef3c51be66e24b073c16e923ebe4
-    .agents/skills/guide-unit-tests/references/03-test-strategy.md: sha256:60aff121a6d1eac0f0fc38bfe79060737fb9dc88d38e75db912441c6cdfe4c08
-    .agents/skills/guide-unit-tests/references/04-test-design.md: sha256:ff8b6ea0d1fbc903d48b3d4156858f9defe368c5d9585c7329cd82fb8dd0ae4f
-    .agents/skills/guide-unit-tests/references/05-implementation.md: sha256:af3ba88930ff7aedcbe64ff4f2c7c53cded3e4f72c2ba7e820db6e76a6badcab
-    .agents/skills/guide-unit-tests/references/06-self-review.md: sha256:93597c3e941ad615ee6c22e12d90f38dae841b3c0c756eb2ef530123a17326ab
+    .agents/skills/guide-unit-tests/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .agents/skills/guide-unit-tests/SKILL-ja.md: sha256:4cf250ae05cd13c5f1da26f1bf6245720139381bd5255174bf1d407281f88ab8
+    .agents/skills/guide-unit-tests/SKILL.md: sha256:2374f0bebcce298bd805dcd23a3fc97d862270bfc59a8889db5db9a08801bb28
+    .agents/skills/guide-unit-tests/agents/openai.yaml: sha256:f70e5d65684f26816b451b20292317b897ebed3a4987ea086bba3191fcd23fe2
+    .agents/skills/guide-unit-tests/apm.yml: sha256:f1ee2b73d2e8f1f4ed430742d261d14dfc99741a689410e52309b70143d7d258
+    .agents/skills/guide-unit-tests/evals/evals.json: sha256:bcea86703280eab0efb6b6ae14af71e704ff5a7af3ff09b97f86b871e8831961
+    .agents/skills/guide-unit-tests/evals/fixtures/subscription-service.md: sha256:c7021aed479d6756bec7f810615e3966930864e09867ab85d201a42505d52ddd
+    .agents/skills/guide-unit-tests/maintenance-ja/sources.md: sha256:32033e2481f2be61916733dd917b1d8455de1fbbfa98c0c4c7f516bdb0aaa375
+    .agents/skills/guide-unit-tests/maintenance/sources.md: sha256:21e5c0cb87a1c315f88198ee7e62c16f7a5c00d808f4a5f9d08086b558d58570
+    .agents/skills/guide-unit-tests/references-ja/guidance.md: sha256:91232188587cec08faa35cd66c2f0da46429750def6a67244a255b705c3fba43
+    .agents/skills/guide-unit-tests/references/guidance.md: sha256:4192b02d188ab4d0a18be2cd1e2cf83ffc672326a3e55d2b29304d181baf634d
+    .claude/skills/guide-unit-tests/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+    .claude/skills/guide-unit-tests/SKILL-ja.md: sha256:4cf250ae05cd13c5f1da26f1bf6245720139381bd5255174bf1d407281f88ab8
+    .claude/skills/guide-unit-tests/SKILL.md: sha256:2374f0bebcce298bd805dcd23a3fc97d862270bfc59a8889db5db9a08801bb28
+    .claude/skills/guide-unit-tests/agents/openai.yaml: sha256:f70e5d65684f26816b451b20292317b897ebed3a4987ea086bba3191fcd23fe2
+    .claude/skills/guide-unit-tests/apm.yml: sha256:f1ee2b73d2e8f1f4ed430742d261d14dfc99741a689410e52309b70143d7d258
+    .claude/skills/guide-unit-tests/evals/evals.json: sha256:bcea86703280eab0efb6b6ae14af71e704ff5a7af3ff09b97f86b871e8831961
+    .claude/skills/guide-unit-tests/evals/fixtures/subscription-service.md: sha256:c7021aed479d6756bec7f810615e3966930864e09867ab85d201a42505d52ddd
+    .claude/skills/guide-unit-tests/maintenance-ja/sources.md: sha256:32033e2481f2be61916733dd917b1d8455de1fbbfa98c0c4c7f516bdb0aaa375
+    .claude/skills/guide-unit-tests/maintenance/sources.md: sha256:21e5c0cb87a1c315f88198ee7e62c16f7a5c00d808f4a5f9d08086b558d58570
+    .claude/skills/guide-unit-tests/references-ja/guidance.md: sha256:91232188587cec08faa35cd66c2f0da46429750def6a67244a255b705c3fba43
+    .claude/skills/guide-unit-tests/references/guidance.md: sha256:4192b02d188ab4d0a18be2cd1e2cf83ffc672326a3e55d2b29304d181baf634d
   content_hash: sha256:0480e9f9b9a82ec91713501099243d4db0e9069c77d8eb5ca12c47d91d74d2c5
   carried_licenses:
   - path: LICENSE
@@ -531,149 +933,239 @@ dependencies:
     hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 deployments:
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/maintenance-ja/design.md
+  target: claude
+  value: .claude/skills/bootstrap-repo-docs
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:4e8d0ec2ecb7290702022ef75166043a5de5e263f015d7a9df936926e1a45cdb
+  - zawa-kyo/skills/dev/bootstrap-repo-docs
+  active_owner: zawa-kyo/skills/dev/bootstrap-repo-docs
+  content_hash: null
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/maintenance-ja/rule-index.md
+  target: claude
+  value: .claude/skills/bootstrap-repo-docs/LICENSE
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:ae087d04514a37ccf33f07970422ee282a20dafea689892cc8badb6d2a7a46e2
+  - zawa-kyo/skills/dev/bootstrap-repo-docs
+  active_owner: zawa-kyo/skills/dev/bootstrap-repo-docs
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/maintenance/design.md
+  target: claude
+  value: .claude/skills/bootstrap-repo-docs/SKILL-ja.md
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:c039c67739d2999817017a2eea6f78820dd2c1ecedcde5be35b67dbea0c98ecd
+  - zawa-kyo/skills/dev/bootstrap-repo-docs
+  active_owner: zawa-kyo/skills/dev/bootstrap-repo-docs
+  content_hash: sha256:e93c93327806445715a339132656fb07532e9e990fb4931f98b5272b4ef3c277
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/maintenance/rule-index.md
+  target: claude
+  value: .claude/skills/bootstrap-repo-docs/SKILL.md
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:26acfda6ff7952cac1a3f849b7ed6f795838d8616b74901f187564c360e21ea0
+  - zawa-kyo/skills/dev/bootstrap-repo-docs
+  active_owner: zawa-kyo/skills/dev/bootstrap-repo-docs
+  content_hash: sha256:ad4789b47bdcd0ae63259607a4f0bd396a8bdd0fa15a0ce36e9a4869ea5c2fc9
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/references-ja/01-purpose.md
+  target: claude
+  value: .claude/skills/bootstrap-repo-docs/agents/openai.yaml
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:27ede96085d3fe0d8d9a7a5982ec782fcbadc50bed9004ca8c3ce71a321fa5bd
+  - zawa-kyo/skills/dev/bootstrap-repo-docs
+  active_owner: zawa-kyo/skills/dev/bootstrap-repo-docs
+  content_hash: sha256:5a2c53ae45e0a8902d5767933b059c5a9fb8eb9c9a906b89fb353a3e8df9cbfe
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/references-ja/02-context.md
+  target: claude
+  value: .claude/skills/challenge-completed-work
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:142010e60f0cb23fe6c75d4bda909d2cc7bf00d9a59ecf8f936f37641b1a1810
+  - zawa-kyo/skills/thinking/challenge-completed-work
+  active_owner: zawa-kyo/skills/thinking/challenge-completed-work
+  content_hash: null
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/references-ja/03-test-strategy.md
+  target: claude
+  value: .claude/skills/challenge-completed-work/LICENSE
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:7a6d959f74972762d65b95cc9b88d4a0897e5533acf434c89da0f4bf31f56d05
+  - zawa-kyo/skills/thinking/challenge-completed-work
+  active_owner: zawa-kyo/skills/thinking/challenge-completed-work
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/references-ja/04-test-design.md
+  target: claude
+  value: .claude/skills/challenge-completed-work/SKILL-ja.md
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:57752907065f7ff391fc589e0b5ead612c45caed1eb438157ea564b3723efa4f
+  - zawa-kyo/skills/thinking/challenge-completed-work
+  active_owner: zawa-kyo/skills/thinking/challenge-completed-work
+  content_hash: sha256:7e5ff86fe318f47721710049436a53396e5c9c87d834947ed7513040b360127c
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/references-ja/05-implementation.md
+  target: claude
+  value: .claude/skills/challenge-completed-work/SKILL.md
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:ca33dac5495c7dc49103f4e545de56560d0d2b294e6d652c7072dab8c54340cd
+  - zawa-kyo/skills/thinking/challenge-completed-work
+  active_owner: zawa-kyo/skills/thinking/challenge-completed-work
+  content_hash: sha256:265a8e40428c807061230b68c2e8dd6216d3e639ca1e3b0e020490762dcb36ef
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/references-ja/06-self-review.md
+  target: claude
+  value: .claude/skills/challenge-completed-work/agents/openai.yaml
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:266b698346817a2dd2febbefdbc06ebc413469190377851c0140976e03afffc4
+  - zawa-kyo/skills/thinking/challenge-completed-work
+  active_owner: zawa-kyo/skills/thinking/challenge-completed-work
+  content_hash: sha256:2e8cc9bdbe482e5b1d165e0514b904a990df24e53d58d800bf7e8ef67a355d8b
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/references/01-purpose.md
+  target: claude
+  value: .claude/skills/compare-distinct-approaches
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:fe5404f92564818954911c6d103adabc26f30fab310a9e598c5830d0e21a8f80
+  - zawa-kyo/skills/thinking/compare-distinct-approaches
+  active_owner: zawa-kyo/skills/thinking/compare-distinct-approaches
+  content_hash: null
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/references/02-context.md
+  target: claude
+  value: .claude/skills/compare-distinct-approaches/LICENSE
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:e16954c98bd3ce2fbcd2d1036bce76d9f968ef3c51be66e24b073c16e923ebe4
+  - zawa-kyo/skills/thinking/compare-distinct-approaches
+  active_owner: zawa-kyo/skills/thinking/compare-distinct-approaches
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/references/03-test-strategy.md
+  target: claude
+  value: .claude/skills/compare-distinct-approaches/SKILL-ja.md
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:60aff121a6d1eac0f0fc38bfe79060737fb9dc88d38e75db912441c6cdfe4c08
+  - zawa-kyo/skills/thinking/compare-distinct-approaches
+  active_owner: zawa-kyo/skills/thinking/compare-distinct-approaches
+  content_hash: sha256:acf622b2a13ca30255b0b9b60d4637d6aba03d94752b0170ffc11e1dfeeaf67c
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/references/04-test-design.md
+  target: claude
+  value: .claude/skills/compare-distinct-approaches/SKILL.md
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:ff8b6ea0d1fbc903d48b3d4156858f9defe368c5d9585c7329cd82fb8dd0ae4f
+  - zawa-kyo/skills/thinking/compare-distinct-approaches
+  active_owner: zawa-kyo/skills/thinking/compare-distinct-approaches
+  content_hash: sha256:7c8166c4568fc868fc80a27e46fb05a3b73405a4f3517ff09009e6908b2909b5
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/references/05-implementation.md
+  target: claude
+  value: .claude/skills/compare-distinct-approaches/agents/openai.yaml
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:af3ba88930ff7aedcbe64ff4f2c7c53cded3e4f72c2ba7e820db6e76a6badcab
+  - zawa-kyo/skills/thinking/compare-distinct-approaches
+  active_owner: zawa-kyo/skills/thinking/compare-distinct-approaches
+  content_hash: sha256:23c8a21e7a5893407913bc7663c3a0f4db001cf4da66691ef3a09bc5a573fbb0
 - kind: project-relative
-  target: agents
-  value: .agents/skills/guide-unit-tests/references/06-self-review.md
+  target: claude
+  value: .claude/skills/coordinate-independent-reviews
   runtime: null
   scope: user
   owners:
-  - zawa-kyo/skills/dev/guide-unit-tests
-  active_owner: zawa-kyo/skills/dev/guide-unit-tests
-  content_hash: sha256:93597c3e941ad615ee6c22e12d90f38dae841b3c0c756eb2ef530123a17326ab
+  - zawa-kyo/skills/thinking/coordinate-independent-reviews
+  active_owner: zawa-kyo/skills/thinking/coordinate-independent-reviews
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/coordinate-independent-reviews/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/coordinate-independent-reviews
+  active_owner: zawa-kyo/skills/thinking/coordinate-independent-reviews
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/coordinate-independent-reviews/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/coordinate-independent-reviews
+  active_owner: zawa-kyo/skills/thinking/coordinate-independent-reviews
+  content_hash: sha256:8a2434e44a6e3a870ee8b01bb1f525f16059e0bb128d5264af09598709e65938
+- kind: project-relative
+  target: claude
+  value: .claude/skills/coordinate-independent-reviews/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/coordinate-independent-reviews
+  active_owner: zawa-kyo/skills/thinking/coordinate-independent-reviews
+  content_hash: sha256:61d4a7e9414a4ce0f2c392bbd27dfbf94f30d823cab4ba55d29c7eebaa0717ba
+- kind: project-relative
+  target: claude
+  value: .claude/skills/coordinate-independent-reviews/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/coordinate-independent-reviews
+  active_owner: zawa-kyo/skills/thinking/coordinate-independent-reviews
+  content_hash: sha256:4bba0df9b0eed2e07896f5b329e28b697319b90774cd95b91f66448011edda5d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/edit-existing-document
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/edit-existing-document
+  active_owner: zawa-kyo/skills/writing/edit-existing-document
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/edit-existing-document/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/edit-existing-document
+  active_owner: zawa-kyo/skills/writing/edit-existing-document
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/edit-existing-document/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/edit-existing-document
+  active_owner: zawa-kyo/skills/writing/edit-existing-document
+  content_hash: sha256:b7853e6e94541426282802606a933663250315da523deb2c4d87060cb8512508
+- kind: project-relative
+  target: claude
+  value: .claude/skills/edit-existing-document/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/edit-existing-document
+  active_owner: zawa-kyo/skills/writing/edit-existing-document
+  content_hash: sha256:2227bb6f8c1a4c166687a3ff71e7d5748b6b82a1920dcf36444f3449d6e79161
+- kind: project-relative
+  target: claude
+  value: .claude/skills/edit-existing-document/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/edit-existing-document
+  active_owner: zawa-kyo/skills/writing/edit-existing-document
+  content_hash: sha256:8092cbbfa847cc068b9437f1a5a60909ec3f711b662bed438673daf477381ebc
+- kind: project-relative
+  target: claude
+  value: .claude/skills/edit-existing-document/apm.yml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/edit-existing-document
+  active_owner: zawa-kyo/skills/writing/edit-existing-document
+  content_hash: sha256:cc46bd6f9fb10bd552a18952c387e927d419898e528bf4fe96f7bd0d369fc205
 - kind: project-relative
   target: claude
   value: .claude/skills/eli5
@@ -775,6 +1267,456 @@ deployments:
   content_hash: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
 - kind: project-relative
   target: claude
+  value: .claude/skills/guide-automated-tests
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-automated-tests/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-automated-tests/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:f16cd98a7c0fa0bb3b3de25a43fc52b3bcbee3b8b8b3611032f221a34f80a39d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-automated-tests/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:80ace8ba02b7917c7876a1f3944152c1837879381c0171a0bb6761996898c9fd
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-automated-tests/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:67c9e114006ab290de574103742af38e53550cfb4f30dbdc3cf6dce85aa4da19
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-automated-tests/apm.yml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:c834a9d04f74685748dde7fd3eb603a9d7283e7a05ea17e57cf215ae23f06090
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-automated-tests/evals/evals.json
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:2e5f371288bce9bf72c68ca3ecc338939adab4288ad9553811a76152e91dd09b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-automated-tests/evals/fixtures/checkout-service.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:ee22e267415808bbec9df8c3460af13307f3ec3047c618b2a2747c3e223de07d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-automated-tests/maintenance-ja/architecture.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:391633e969be12e38435d5a1bba8d5fd3add9f89c3d64c6eead2063479b4c2a9
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-automated-tests/maintenance-ja/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:8b7adc6384f6542fe82731ff8c50cb9d9ea7910bf160c57e6c77a7555521fef0
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-automated-tests/maintenance/architecture.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:013a53768001c8791138402a1597de5553392b6bcbe534e30cc2a889d97e7699
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-automated-tests/maintenance/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:82d23d059e6ee747e24fd46520c071bf5596338d0fcf248246edb178d247d4de
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-automated-tests/references-ja/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:4ad43ea753e50a2dca84a498d3c287daec68b626f25cdf91eb4e7889767f5d0b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-automated-tests/references/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:79a6cc768c69939cc068261464b89c4c1edea18ce36dfdf4c8cfd9721013f12d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-e2e-tests
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-e2e-tests/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-e2e-tests/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:1c3524c2d5f6837fb83620de3ad3015a9139b06cbbecedd949aff741bcb7410c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-e2e-tests/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:7f4669ed4234c433b3e7029cccca206ef0cf967199764ac11277e85f14735383
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-e2e-tests/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:ee1907fca84cc84bb9cf36e40ec9c3ba79ece3cf785440cc098dba422e0cddec
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-e2e-tests/apm.yml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:6ddc0935d87545b51bd592e709078c63c816c9fc60a7854f295af4a130f53bb4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-e2e-tests/evals/evals.json
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:8772c7fe77e83fc60298effd73ecaa2e56655ba3fda4e2f1e7462e3e8b5bcfbd
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-e2e-tests/evals/fixtures/local-e2e-boundary.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:37da50a9b32d036a405ec1d7841cf8880c4ca7b7bedaec11f7a5ebba76642a96
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-e2e-tests/maintenance-ja/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:b073cfdbfbc11b26c2281d886b18679bfee1b658578a34a22b454f987c0483fe
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-e2e-tests/maintenance/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:93f62fbbec96d2a9f80ae031263cdcf6f04452405f8405b8ab17006302bc6a0d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-e2e-tests/references-ja/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:477e324aea1dedac117aeaf5a0f342f183dcbd172888051db42a632ef1d205c7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-e2e-tests/references/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:dd7ad27366b5cefa6b7bc68e493a2549fae83d6a9ccf7755f2edf62f4ac4182b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-integration-tests
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-integration-tests/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-integration-tests/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:617d2381f49a97896b05a531b324757134da470714171b93086b41f10c8fd96d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-integration-tests/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:f192076e0573414f4517f664abb45ffd18590f8e900b80f600287df25d293411
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-integration-tests/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:6e780b5ad8c0709adca4cca906175eb33b2b9a8a8a6a6ea6e2539ca5dbece06b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-integration-tests/apm.yml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:f879c263f500b9433f7111ab69cb82b4e4b6163782189b5b2da8d179f3eb5008
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-integration-tests/evals/evals.json
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:5639a41d075bce5f6a275372d93b9a33bc354caf74ce0fd2ab2391ce8cc4ad84
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-integration-tests/evals/fixtures/user-repository.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:bf07301fb263c7d02b2e54f2b52bdefcde21e33ba4971a523b0368d34194eb7e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-integration-tests/maintenance-ja/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:20c65e5f4a9b45807f5888519a9d59029cb87cb9f6845caa24ba48f6bc896145
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-integration-tests/maintenance/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:5440abf1dbef93e1b4fc07acdbaf30956d4d30b71cccf91fd80c43f93c4e3ff7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-integration-tests/references-ja/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:f47df9542d0d9c1145d690a976781f07a7f0c129fcaa6f580f80c49672ed8c32
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-integration-tests/references/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:9f03c2cde8d8cc40fea50752cf2a2ab3036560df101444b633bb62483c8585e6
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-unit-tests
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-unit-tests/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-unit-tests/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:4cf250ae05cd13c5f1da26f1bf6245720139381bd5255174bf1d407281f88ab8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-unit-tests/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:2374f0bebcce298bd805dcd23a3fc97d862270bfc59a8889db5db9a08801bb28
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-unit-tests/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:f70e5d65684f26816b451b20292317b897ebed3a4987ea086bba3191fcd23fe2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-unit-tests/apm.yml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:f1ee2b73d2e8f1f4ed430742d261d14dfc99741a689410e52309b70143d7d258
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-unit-tests/evals/evals.json
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:bcea86703280eab0efb6b6ae14af71e704ff5a7af3ff09b97f86b871e8831961
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-unit-tests/evals/fixtures/subscription-service.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:c7021aed479d6756bec7f810615e3966930864e09867ab85d201a42505d52ddd
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-unit-tests/maintenance-ja/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:32033e2481f2be61916733dd917b1d8455de1fbbfa98c0c4c7f516bdb0aaa375
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-unit-tests/maintenance/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:21e5c0cb87a1c315f88198ee7e62c16f7a5c00d808f4a5f9d08086b558d58570
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-unit-tests/references-ja/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:91232188587cec08faa35cd66c2f0da46429750def6a67244a255b705c3fba43
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guide-unit-tests/references/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:4192b02d188ab4d0a18be2cd1e2cf83ffc672326a3e55d2b29304d181baf634d
+- kind: project-relative
+  target: claude
   value: .claude/skills/i-have-adhd
   runtime: null
   scope: user
@@ -818,6 +1760,258 @@ deployments:
   - ayghri/i-have-adhd/skills/i-have-adhd
   active_owner: ayghri/i-have-adhd/skills/i-have-adhd
   content_hash: sha256:2c51291283dcefdca43ca6b0c08172f225c7c26a9783ec444d6bdfa51ca96f8f
+- kind: project-relative
+  target: claude
+  value: .claude/skills/refine-developing-reasoning
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/refine-developing-reasoning
+  active_owner: zawa-kyo/skills/thinking/refine-developing-reasoning
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/refine-developing-reasoning/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/refine-developing-reasoning
+  active_owner: zawa-kyo/skills/thinking/refine-developing-reasoning
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/refine-developing-reasoning/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/refine-developing-reasoning
+  active_owner: zawa-kyo/skills/thinking/refine-developing-reasoning
+  content_hash: sha256:562c15229e0b7ca018ef36dcc2f6be5bba317f6b23ee897572555b7ab75ab74a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/refine-developing-reasoning/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/refine-developing-reasoning
+  active_owner: zawa-kyo/skills/thinking/refine-developing-reasoning
+  content_hash: sha256:7862b03a4be6c69978bf9fa2a739c76cb095dbfd7c6b671857530cbf30844b7b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/refine-developing-reasoning/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/refine-developing-reasoning
+  active_owner: zawa-kyo/skills/thinking/refine-developing-reasoning
+  content_hash: sha256:ee430521763ff4c0dbb0ddbe30ef2c2549e9949ab358a8b5d1bee25a092eeefa
+- kind: project-relative
+  target: claude
+  value: .claude/skills/review-essential-code
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/review-essential-code
+  active_owner: zawa-kyo/skills/dev/review-essential-code
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/review-essential-code/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/review-essential-code
+  active_owner: zawa-kyo/skills/dev/review-essential-code
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/review-essential-code/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/review-essential-code
+  active_owner: zawa-kyo/skills/dev/review-essential-code
+  content_hash: sha256:3b3e4e3c00cb6f69b4a967f9ab91e97689641ccd5750d8dad1fd11afb03f6d2b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/review-essential-code/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/review-essential-code
+  active_owner: zawa-kyo/skills/dev/review-essential-code
+  content_hash: sha256:a9bd42271616514ff5fc25583a50745b8ebb664d14c39a6e7a351a4ab414611b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/review-essential-code/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/review-essential-code
+  active_owner: zawa-kyo/skills/dev/review-essential-code
+  content_hash: sha256:8c0cf4997dbee36d0f082d48a01aa86a39afbbd7df896194ffb5bdf135bc7163
+- kind: project-relative
+  target: claude
+  value: .claude/skills/review-essential-code/apm.yml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/review-essential-code
+  active_owner: zawa-kyo/skills/dev/review-essential-code
+  content_hash: sha256:4eda6ba7ed6cdfe2a4afc165e7b1d26d91d986df71c1cb00b28c7b4237252ac6
+- kind: project-relative
+  target: claude
+  value: .claude/skills/revise-english-writing
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-english-writing
+  active_owner: zawa-kyo/skills/writing/revise-english-writing
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/revise-english-writing/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-english-writing
+  active_owner: zawa-kyo/skills/writing/revise-english-writing
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/revise-english-writing/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-english-writing
+  active_owner: zawa-kyo/skills/writing/revise-english-writing
+  content_hash: sha256:867ff54f0f6e91153c99910166f9ef4e2d3d579aac728cead29888030a8af173
+- kind: project-relative
+  target: claude
+  value: .claude/skills/revise-english-writing/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-english-writing
+  active_owner: zawa-kyo/skills/writing/revise-english-writing
+  content_hash: sha256:2d0ae194f5be877aa35c8b6af036a2c14145a0a86a94de577bc5e1b366fb64fc
+- kind: project-relative
+  target: claude
+  value: .claude/skills/revise-english-writing/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-english-writing
+  active_owner: zawa-kyo/skills/writing/revise-english-writing
+  content_hash: sha256:c886479fec2bad3a4cd22f284e792d525b1f622e0d3496dbbf5db6ac4334c450
+- kind: project-relative
+  target: claude
+  value: .claude/skills/revise-english-writing/apm.yml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-english-writing
+  active_owner: zawa-kyo/skills/writing/revise-english-writing
+  content_hash: sha256:28d312b8f337423739aa5498601118d564d13321685ac7053624b9dc5b266ffb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/revise-japanese-writing
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-japanese-writing
+  active_owner: zawa-kyo/skills/writing/revise-japanese-writing
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/revise-japanese-writing/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-japanese-writing
+  active_owner: zawa-kyo/skills/writing/revise-japanese-writing
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/revise-japanese-writing/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-japanese-writing
+  active_owner: zawa-kyo/skills/writing/revise-japanese-writing
+  content_hash: sha256:579b0718341afac3b4bef8752b2b0aed0689854adf9c7247d0b1c72e9369e5db
+- kind: project-relative
+  target: claude
+  value: .claude/skills/revise-japanese-writing/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-japanese-writing
+  active_owner: zawa-kyo/skills/writing/revise-japanese-writing
+  content_hash: sha256:1ea872aa190fa1c8a8e795f0a46d02b6c999d11fe53db2df85c68598bf07d351
+- kind: project-relative
+  target: claude
+  value: .claude/skills/revise-japanese-writing/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-japanese-writing
+  active_owner: zawa-kyo/skills/writing/revise-japanese-writing
+  content_hash: sha256:9fb8551e2c4c25e3ffb25341614a263b9ac78fc78db208b92574cc0f89a4914d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/revise-japanese-writing/references/idea.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-japanese-writing
+  active_owner: zawa-kyo/skills/writing/revise-japanese-writing
+  content_hash: sha256:7ad6a17514dbc3ba21c0483cf68af57e00256b26bf717a15e10108f66530f04a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/rewrite-final-plan
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/rewrite-final-plan
+  active_owner: zawa-kyo/skills/writing/rewrite-final-plan
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/rewrite-final-plan/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/rewrite-final-plan
+  active_owner: zawa-kyo/skills/writing/rewrite-final-plan
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/rewrite-final-plan/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/rewrite-final-plan
+  active_owner: zawa-kyo/skills/writing/rewrite-final-plan
+  content_hash: sha256:e5b1e17fd1a3e4bd978c15a5007a5ae5f53d2697671373fa0dd4bec9fd585367
+- kind: project-relative
+  target: claude
+  value: .claude/skills/rewrite-final-plan/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/rewrite-final-plan
+  active_owner: zawa-kyo/skills/writing/rewrite-final-plan
+  content_hash: sha256:4fd42978bc03da2201270508a060c7f16f86011f8ddb833bfde20c97b6ea93d7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/rewrite-final-plan/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/rewrite-final-plan
+  active_owner: zawa-kyo/skills/writing/rewrite-final-plan
+  content_hash: sha256:92ebfb6f39846911506adf2c111a1b3d8a63c3baeb17d0771f518be490681d4a
 - kind: project-relative
   target: claude
   value: .claude/skills/stop-slop
@@ -892,6 +2086,51 @@ deployments:
   content_hash: sha256:ffbf1316c7fb5aaf552de005609a64a9639b546ecd76bfb0e482864d5bbe6f58
 - kind: project-relative
   target: claude
+  value: .claude/skills/suggest-commit-messages
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/suggest-commit-messages
+  active_owner: zawa-kyo/skills/dev/suggest-commit-messages
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/suggest-commit-messages/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/suggest-commit-messages
+  active_owner: zawa-kyo/skills/dev/suggest-commit-messages
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/suggest-commit-messages/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/suggest-commit-messages
+  active_owner: zawa-kyo/skills/dev/suggest-commit-messages
+  content_hash: sha256:b118b19dbeabb44d861532f8b7519c6c14b0c5a7e2dbbc7a82e9ba059c00f86e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/suggest-commit-messages/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/suggest-commit-messages
+  active_owner: zawa-kyo/skills/dev/suggest-commit-messages
+  content_hash: sha256:7869c65cef635e930127b2c165c375bd634462aaa2a6d747b3872215c020af51
+- kind: project-relative
+  target: claude
+  value: .claude/skills/suggest-commit-messages/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/suggest-commit-messages
+  active_owner: zawa-kyo/skills/dev/suggest-commit-messages
+  content_hash: sha256:563387fbcbc5b827ffa36edc034be437a88b18f9e94713264fa29feca0d341be
+- kind: project-relative
+  target: claude
   value: .claude/skills/summarize-discussion-coherently
   runtime: null
   scope: user
@@ -935,6 +2174,240 @@ deployments:
   - zawa-kyo/skills/writing/summarize-discussion-coherently
   active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
   content_hash: sha256:d8b4fa573c0d10634b26093f2b292a9fa3577ed0d372ca15eecfa01f4e670989
+- kind: project-relative
+  target: codex
+  value: .agents/skills/bootstrap-repo-docs
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/bootstrap-repo-docs
+  active_owner: zawa-kyo/skills/dev/bootstrap-repo-docs
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/bootstrap-repo-docs/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/bootstrap-repo-docs
+  active_owner: zawa-kyo/skills/dev/bootstrap-repo-docs
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/bootstrap-repo-docs/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/bootstrap-repo-docs
+  active_owner: zawa-kyo/skills/dev/bootstrap-repo-docs
+  content_hash: sha256:e93c93327806445715a339132656fb07532e9e990fb4931f98b5272b4ef3c277
+- kind: project-relative
+  target: codex
+  value: .agents/skills/bootstrap-repo-docs/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/bootstrap-repo-docs
+  active_owner: zawa-kyo/skills/dev/bootstrap-repo-docs
+  content_hash: sha256:ad4789b47bdcd0ae63259607a4f0bd396a8bdd0fa15a0ce36e9a4869ea5c2fc9
+- kind: project-relative
+  target: codex
+  value: .agents/skills/bootstrap-repo-docs/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/bootstrap-repo-docs
+  active_owner: zawa-kyo/skills/dev/bootstrap-repo-docs
+  content_hash: sha256:5a2c53ae45e0a8902d5767933b059c5a9fb8eb9c9a906b89fb353a3e8df9cbfe
+- kind: project-relative
+  target: codex
+  value: .agents/skills/challenge-completed-work
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/challenge-completed-work
+  active_owner: zawa-kyo/skills/thinking/challenge-completed-work
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/challenge-completed-work/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/challenge-completed-work
+  active_owner: zawa-kyo/skills/thinking/challenge-completed-work
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/challenge-completed-work/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/challenge-completed-work
+  active_owner: zawa-kyo/skills/thinking/challenge-completed-work
+  content_hash: sha256:7e5ff86fe318f47721710049436a53396e5c9c87d834947ed7513040b360127c
+- kind: project-relative
+  target: codex
+  value: .agents/skills/challenge-completed-work/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/challenge-completed-work
+  active_owner: zawa-kyo/skills/thinking/challenge-completed-work
+  content_hash: sha256:265a8e40428c807061230b68c2e8dd6216d3e639ca1e3b0e020490762dcb36ef
+- kind: project-relative
+  target: codex
+  value: .agents/skills/challenge-completed-work/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/challenge-completed-work
+  active_owner: zawa-kyo/skills/thinking/challenge-completed-work
+  content_hash: sha256:2e8cc9bdbe482e5b1d165e0514b904a990df24e53d58d800bf7e8ef67a355d8b
+- kind: project-relative
+  target: codex
+  value: .agents/skills/compare-distinct-approaches
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/compare-distinct-approaches
+  active_owner: zawa-kyo/skills/thinking/compare-distinct-approaches
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/compare-distinct-approaches/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/compare-distinct-approaches
+  active_owner: zawa-kyo/skills/thinking/compare-distinct-approaches
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/compare-distinct-approaches/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/compare-distinct-approaches
+  active_owner: zawa-kyo/skills/thinking/compare-distinct-approaches
+  content_hash: sha256:acf622b2a13ca30255b0b9b60d4637d6aba03d94752b0170ffc11e1dfeeaf67c
+- kind: project-relative
+  target: codex
+  value: .agents/skills/compare-distinct-approaches/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/compare-distinct-approaches
+  active_owner: zawa-kyo/skills/thinking/compare-distinct-approaches
+  content_hash: sha256:7c8166c4568fc868fc80a27e46fb05a3b73405a4f3517ff09009e6908b2909b5
+- kind: project-relative
+  target: codex
+  value: .agents/skills/compare-distinct-approaches/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/compare-distinct-approaches
+  active_owner: zawa-kyo/skills/thinking/compare-distinct-approaches
+  content_hash: sha256:23c8a21e7a5893407913bc7663c3a0f4db001cf4da66691ef3a09bc5a573fbb0
+- kind: project-relative
+  target: codex
+  value: .agents/skills/coordinate-independent-reviews
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/coordinate-independent-reviews
+  active_owner: zawa-kyo/skills/thinking/coordinate-independent-reviews
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/coordinate-independent-reviews/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/coordinate-independent-reviews
+  active_owner: zawa-kyo/skills/thinking/coordinate-independent-reviews
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/coordinate-independent-reviews/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/coordinate-independent-reviews
+  active_owner: zawa-kyo/skills/thinking/coordinate-independent-reviews
+  content_hash: sha256:8a2434e44a6e3a870ee8b01bb1f525f16059e0bb128d5264af09598709e65938
+- kind: project-relative
+  target: codex
+  value: .agents/skills/coordinate-independent-reviews/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/coordinate-independent-reviews
+  active_owner: zawa-kyo/skills/thinking/coordinate-independent-reviews
+  content_hash: sha256:61d4a7e9414a4ce0f2c392bbd27dfbf94f30d823cab4ba55d29c7eebaa0717ba
+- kind: project-relative
+  target: codex
+  value: .agents/skills/coordinate-independent-reviews/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/coordinate-independent-reviews
+  active_owner: zawa-kyo/skills/thinking/coordinate-independent-reviews
+  content_hash: sha256:4bba0df9b0eed2e07896f5b329e28b697319b90774cd95b91f66448011edda5d
+- kind: project-relative
+  target: codex
+  value: .agents/skills/edit-existing-document
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/edit-existing-document
+  active_owner: zawa-kyo/skills/writing/edit-existing-document
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/edit-existing-document/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/edit-existing-document
+  active_owner: zawa-kyo/skills/writing/edit-existing-document
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/edit-existing-document/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/edit-existing-document
+  active_owner: zawa-kyo/skills/writing/edit-existing-document
+  content_hash: sha256:b7853e6e94541426282802606a933663250315da523deb2c4d87060cb8512508
+- kind: project-relative
+  target: codex
+  value: .agents/skills/edit-existing-document/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/edit-existing-document
+  active_owner: zawa-kyo/skills/writing/edit-existing-document
+  content_hash: sha256:2227bb6f8c1a4c166687a3ff71e7d5748b6b82a1920dcf36444f3449d6e79161
+- kind: project-relative
+  target: codex
+  value: .agents/skills/edit-existing-document/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/edit-existing-document
+  active_owner: zawa-kyo/skills/writing/edit-existing-document
+  content_hash: sha256:8092cbbfa847cc068b9437f1a5a60909ec3f711b662bed438673daf477381ebc
+- kind: project-relative
+  target: codex
+  value: .agents/skills/edit-existing-document/apm.yml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/edit-existing-document
+  active_owner: zawa-kyo/skills/writing/edit-existing-document
+  content_hash: sha256:cc46bd6f9fb10bd552a18952c387e927d419898e528bf4fe96f7bd0d369fc205
 - kind: project-relative
   target: codex
   value: .agents/skills/eli5
@@ -1036,6 +2509,456 @@ deployments:
   content_hash: sha256:1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b
 - kind: project-relative
   target: codex
+  value: .agents/skills/guide-automated-tests
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-automated-tests/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-automated-tests/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:f16cd98a7c0fa0bb3b3de25a43fc52b3bcbee3b8b8b3611032f221a34f80a39d
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-automated-tests/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:80ace8ba02b7917c7876a1f3944152c1837879381c0171a0bb6761996898c9fd
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-automated-tests/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:67c9e114006ab290de574103742af38e53550cfb4f30dbdc3cf6dce85aa4da19
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-automated-tests/apm.yml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:c834a9d04f74685748dde7fd3eb603a9d7283e7a05ea17e57cf215ae23f06090
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-automated-tests/evals/evals.json
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:2e5f371288bce9bf72c68ca3ecc338939adab4288ad9553811a76152e91dd09b
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-automated-tests/evals/fixtures/checkout-service.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:ee22e267415808bbec9df8c3460af13307f3ec3047c618b2a2747c3e223de07d
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-automated-tests/maintenance-ja/architecture.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:391633e969be12e38435d5a1bba8d5fd3add9f89c3d64c6eead2063479b4c2a9
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-automated-tests/maintenance-ja/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:8b7adc6384f6542fe82731ff8c50cb9d9ea7910bf160c57e6c77a7555521fef0
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-automated-tests/maintenance/architecture.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:013a53768001c8791138402a1597de5553392b6bcbe534e30cc2a889d97e7699
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-automated-tests/maintenance/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:82d23d059e6ee747e24fd46520c071bf5596338d0fcf248246edb178d247d4de
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-automated-tests/references-ja/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:4ad43ea753e50a2dca84a498d3c287daec68b626f25cdf91eb4e7889767f5d0b
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-automated-tests/references/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-automated-tests
+  active_owner: zawa-kyo/skills/dev/guide-automated-tests
+  content_hash: sha256:79a6cc768c69939cc068261464b89c4c1edea18ce36dfdf4c8cfd9721013f12d
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-e2e-tests
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-e2e-tests/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-e2e-tests/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:1c3524c2d5f6837fb83620de3ad3015a9139b06cbbecedd949aff741bcb7410c
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-e2e-tests/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:7f4669ed4234c433b3e7029cccca206ef0cf967199764ac11277e85f14735383
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-e2e-tests/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:ee1907fca84cc84bb9cf36e40ec9c3ba79ece3cf785440cc098dba422e0cddec
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-e2e-tests/apm.yml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:6ddc0935d87545b51bd592e709078c63c816c9fc60a7854f295af4a130f53bb4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-e2e-tests/evals/evals.json
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:8772c7fe77e83fc60298effd73ecaa2e56655ba3fda4e2f1e7462e3e8b5bcfbd
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-e2e-tests/evals/fixtures/local-e2e-boundary.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:37da50a9b32d036a405ec1d7841cf8880c4ca7b7bedaec11f7a5ebba76642a96
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-e2e-tests/maintenance-ja/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:b073cfdbfbc11b26c2281d886b18679bfee1b658578a34a22b454f987c0483fe
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-e2e-tests/maintenance/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:93f62fbbec96d2a9f80ae031263cdcf6f04452405f8405b8ab17006302bc6a0d
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-e2e-tests/references-ja/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:477e324aea1dedac117aeaf5a0f342f183dcbd172888051db42a632ef1d205c7
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-e2e-tests/references/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-e2e-tests
+  active_owner: zawa-kyo/skills/dev/guide-e2e-tests
+  content_hash: sha256:dd7ad27366b5cefa6b7bc68e493a2549fae83d6a9ccf7755f2edf62f4ac4182b
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-integration-tests
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-integration-tests/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-integration-tests/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:617d2381f49a97896b05a531b324757134da470714171b93086b41f10c8fd96d
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-integration-tests/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:f192076e0573414f4517f664abb45ffd18590f8e900b80f600287df25d293411
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-integration-tests/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:6e780b5ad8c0709adca4cca906175eb33b2b9a8a8a6a6ea6e2539ca5dbece06b
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-integration-tests/apm.yml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:f879c263f500b9433f7111ab69cb82b4e4b6163782189b5b2da8d179f3eb5008
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-integration-tests/evals/evals.json
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:5639a41d075bce5f6a275372d93b9a33bc354caf74ce0fd2ab2391ce8cc4ad84
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-integration-tests/evals/fixtures/user-repository.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:bf07301fb263c7d02b2e54f2b52bdefcde21e33ba4971a523b0368d34194eb7e
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-integration-tests/maintenance-ja/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:20c65e5f4a9b45807f5888519a9d59029cb87cb9f6845caa24ba48f6bc896145
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-integration-tests/maintenance/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:5440abf1dbef93e1b4fc07acdbaf30956d4d30b71cccf91fd80c43f93c4e3ff7
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-integration-tests/references-ja/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:f47df9542d0d9c1145d690a976781f07a7f0c129fcaa6f580f80c49672ed8c32
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-integration-tests/references/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-integration-tests
+  active_owner: zawa-kyo/skills/dev/guide-integration-tests
+  content_hash: sha256:9f03c2cde8d8cc40fea50752cf2a2ab3036560df101444b633bb62483c8585e6
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-unit-tests
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-unit-tests/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-unit-tests/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:4cf250ae05cd13c5f1da26f1bf6245720139381bd5255174bf1d407281f88ab8
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-unit-tests/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:2374f0bebcce298bd805dcd23a3fc97d862270bfc59a8889db5db9a08801bb28
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-unit-tests/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:f70e5d65684f26816b451b20292317b897ebed3a4987ea086bba3191fcd23fe2
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-unit-tests/apm.yml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:f1ee2b73d2e8f1f4ed430742d261d14dfc99741a689410e52309b70143d7d258
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-unit-tests/evals/evals.json
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:bcea86703280eab0efb6b6ae14af71e704ff5a7af3ff09b97f86b871e8831961
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-unit-tests/evals/fixtures/subscription-service.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:c7021aed479d6756bec7f810615e3966930864e09867ab85d201a42505d52ddd
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-unit-tests/maintenance-ja/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:32033e2481f2be61916733dd917b1d8455de1fbbfa98c0c4c7f516bdb0aaa375
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-unit-tests/maintenance/sources.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:21e5c0cb87a1c315f88198ee7e62c16f7a5c00d808f4a5f9d08086b558d58570
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-unit-tests/references-ja/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:91232188587cec08faa35cd66c2f0da46429750def6a67244a255b705c3fba43
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guide-unit-tests/references/guidance.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/guide-unit-tests
+  active_owner: zawa-kyo/skills/dev/guide-unit-tests
+  content_hash: sha256:4192b02d188ab4d0a18be2cd1e2cf83ffc672326a3e55d2b29304d181baf634d
+- kind: project-relative
+  target: codex
   value: .agents/skills/i-have-adhd
   runtime: null
   scope: user
@@ -1079,6 +3002,258 @@ deployments:
   - ayghri/i-have-adhd/skills/i-have-adhd
   active_owner: ayghri/i-have-adhd/skills/i-have-adhd
   content_hash: sha256:2c51291283dcefdca43ca6b0c08172f225c7c26a9783ec444d6bdfa51ca96f8f
+- kind: project-relative
+  target: codex
+  value: .agents/skills/refine-developing-reasoning
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/refine-developing-reasoning
+  active_owner: zawa-kyo/skills/thinking/refine-developing-reasoning
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/refine-developing-reasoning/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/refine-developing-reasoning
+  active_owner: zawa-kyo/skills/thinking/refine-developing-reasoning
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/refine-developing-reasoning/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/refine-developing-reasoning
+  active_owner: zawa-kyo/skills/thinking/refine-developing-reasoning
+  content_hash: sha256:562c15229e0b7ca018ef36dcc2f6be5bba317f6b23ee897572555b7ab75ab74a
+- kind: project-relative
+  target: codex
+  value: .agents/skills/refine-developing-reasoning/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/refine-developing-reasoning
+  active_owner: zawa-kyo/skills/thinking/refine-developing-reasoning
+  content_hash: sha256:7862b03a4be6c69978bf9fa2a739c76cb095dbfd7c6b671857530cbf30844b7b
+- kind: project-relative
+  target: codex
+  value: .agents/skills/refine-developing-reasoning/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/thinking/refine-developing-reasoning
+  active_owner: zawa-kyo/skills/thinking/refine-developing-reasoning
+  content_hash: sha256:ee430521763ff4c0dbb0ddbe30ef2c2549e9949ab358a8b5d1bee25a092eeefa
+- kind: project-relative
+  target: codex
+  value: .agents/skills/review-essential-code
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/review-essential-code
+  active_owner: zawa-kyo/skills/dev/review-essential-code
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/review-essential-code/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/review-essential-code
+  active_owner: zawa-kyo/skills/dev/review-essential-code
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/review-essential-code/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/review-essential-code
+  active_owner: zawa-kyo/skills/dev/review-essential-code
+  content_hash: sha256:3b3e4e3c00cb6f69b4a967f9ab91e97689641ccd5750d8dad1fd11afb03f6d2b
+- kind: project-relative
+  target: codex
+  value: .agents/skills/review-essential-code/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/review-essential-code
+  active_owner: zawa-kyo/skills/dev/review-essential-code
+  content_hash: sha256:a9bd42271616514ff5fc25583a50745b8ebb664d14c39a6e7a351a4ab414611b
+- kind: project-relative
+  target: codex
+  value: .agents/skills/review-essential-code/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/review-essential-code
+  active_owner: zawa-kyo/skills/dev/review-essential-code
+  content_hash: sha256:8c0cf4997dbee36d0f082d48a01aa86a39afbbd7df896194ffb5bdf135bc7163
+- kind: project-relative
+  target: codex
+  value: .agents/skills/review-essential-code/apm.yml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/review-essential-code
+  active_owner: zawa-kyo/skills/dev/review-essential-code
+  content_hash: sha256:4eda6ba7ed6cdfe2a4afc165e7b1d26d91d986df71c1cb00b28c7b4237252ac6
+- kind: project-relative
+  target: codex
+  value: .agents/skills/revise-english-writing
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-english-writing
+  active_owner: zawa-kyo/skills/writing/revise-english-writing
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/revise-english-writing/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-english-writing
+  active_owner: zawa-kyo/skills/writing/revise-english-writing
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/revise-english-writing/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-english-writing
+  active_owner: zawa-kyo/skills/writing/revise-english-writing
+  content_hash: sha256:867ff54f0f6e91153c99910166f9ef4e2d3d579aac728cead29888030a8af173
+- kind: project-relative
+  target: codex
+  value: .agents/skills/revise-english-writing/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-english-writing
+  active_owner: zawa-kyo/skills/writing/revise-english-writing
+  content_hash: sha256:2d0ae194f5be877aa35c8b6af036a2c14145a0a86a94de577bc5e1b366fb64fc
+- kind: project-relative
+  target: codex
+  value: .agents/skills/revise-english-writing/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-english-writing
+  active_owner: zawa-kyo/skills/writing/revise-english-writing
+  content_hash: sha256:c886479fec2bad3a4cd22f284e792d525b1f622e0d3496dbbf5db6ac4334c450
+- kind: project-relative
+  target: codex
+  value: .agents/skills/revise-english-writing/apm.yml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-english-writing
+  active_owner: zawa-kyo/skills/writing/revise-english-writing
+  content_hash: sha256:28d312b8f337423739aa5498601118d564d13321685ac7053624b9dc5b266ffb
+- kind: project-relative
+  target: codex
+  value: .agents/skills/revise-japanese-writing
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-japanese-writing
+  active_owner: zawa-kyo/skills/writing/revise-japanese-writing
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/revise-japanese-writing/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-japanese-writing
+  active_owner: zawa-kyo/skills/writing/revise-japanese-writing
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/revise-japanese-writing/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-japanese-writing
+  active_owner: zawa-kyo/skills/writing/revise-japanese-writing
+  content_hash: sha256:579b0718341afac3b4bef8752b2b0aed0689854adf9c7247d0b1c72e9369e5db
+- kind: project-relative
+  target: codex
+  value: .agents/skills/revise-japanese-writing/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-japanese-writing
+  active_owner: zawa-kyo/skills/writing/revise-japanese-writing
+  content_hash: sha256:1ea872aa190fa1c8a8e795f0a46d02b6c999d11fe53db2df85c68598bf07d351
+- kind: project-relative
+  target: codex
+  value: .agents/skills/revise-japanese-writing/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-japanese-writing
+  active_owner: zawa-kyo/skills/writing/revise-japanese-writing
+  content_hash: sha256:9fb8551e2c4c25e3ffb25341614a263b9ac78fc78db208b92574cc0f89a4914d
+- kind: project-relative
+  target: codex
+  value: .agents/skills/revise-japanese-writing/references/idea.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/revise-japanese-writing
+  active_owner: zawa-kyo/skills/writing/revise-japanese-writing
+  content_hash: sha256:7ad6a17514dbc3ba21c0483cf68af57e00256b26bf717a15e10108f66530f04a
+- kind: project-relative
+  target: codex
+  value: .agents/skills/rewrite-final-plan
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/rewrite-final-plan
+  active_owner: zawa-kyo/skills/writing/rewrite-final-plan
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/rewrite-final-plan/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/rewrite-final-plan
+  active_owner: zawa-kyo/skills/writing/rewrite-final-plan
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/rewrite-final-plan/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/rewrite-final-plan
+  active_owner: zawa-kyo/skills/writing/rewrite-final-plan
+  content_hash: sha256:e5b1e17fd1a3e4bd978c15a5007a5ae5f53d2697671373fa0dd4bec9fd585367
+- kind: project-relative
+  target: codex
+  value: .agents/skills/rewrite-final-plan/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/rewrite-final-plan
+  active_owner: zawa-kyo/skills/writing/rewrite-final-plan
+  content_hash: sha256:4fd42978bc03da2201270508a060c7f16f86011f8ddb833bfde20c97b6ea93d7
+- kind: project-relative
+  target: codex
+  value: .agents/skills/rewrite-final-plan/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/writing/rewrite-final-plan
+  active_owner: zawa-kyo/skills/writing/rewrite-final-plan
+  content_hash: sha256:92ebfb6f39846911506adf2c111a1b3d8a63c3baeb17d0771f518be490681d4a
 - kind: project-relative
   target: codex
   value: .agents/skills/stop-slop
@@ -1151,6 +3326,51 @@ deployments:
   - hardikpandya/stop-slop
   active_owner: hardikpandya/stop-slop
   content_hash: sha256:ffbf1316c7fb5aaf552de005609a64a9639b546ecd76bfb0e482864d5bbe6f58
+- kind: project-relative
+  target: codex
+  value: .agents/skills/suggest-commit-messages
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/suggest-commit-messages
+  active_owner: zawa-kyo/skills/dev/suggest-commit-messages
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/suggest-commit-messages/LICENSE
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/suggest-commit-messages
+  active_owner: zawa-kyo/skills/dev/suggest-commit-messages
+  content_hash: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
+- kind: project-relative
+  target: codex
+  value: .agents/skills/suggest-commit-messages/SKILL-ja.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/suggest-commit-messages
+  active_owner: zawa-kyo/skills/dev/suggest-commit-messages
+  content_hash: sha256:b118b19dbeabb44d861532f8b7519c6c14b0c5a7e2dbbc7a82e9ba059c00f86e
+- kind: project-relative
+  target: codex
+  value: .agents/skills/suggest-commit-messages/SKILL.md
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/suggest-commit-messages
+  active_owner: zawa-kyo/skills/dev/suggest-commit-messages
+  content_hash: sha256:7869c65cef635e930127b2c165c375bd634462aaa2a6d747b3872215c020af51
+- kind: project-relative
+  target: codex
+  value: .agents/skills/suggest-commit-messages/agents/openai.yaml
+  runtime: null
+  scope: user
+  owners:
+  - zawa-kyo/skills/dev/suggest-commit-messages
+  active_owner: zawa-kyo/skills/dev/suggest-commit-messages
+  content_hash: sha256:563387fbcbc5b827ffa36edc034be437a88b18f9e94713264fa29feca0d341be
 - kind: project-relative
   target: codex
   value: .agents/skills/summarize-discussion-coherently
