@@ -85,6 +85,8 @@ The installer uses standalone mise at `~/.local/bin/mise`, installing it if need
 
 Earlier installers used `~/git/ghq`. On a case-sensitive filesystem, the old checkout remains at that path. Check it for local changes before switching to the checkout under `~/Git/ghq`.
 
+On a rerun, the installer reuses the existing checkout after checking its `origin`. To apply a newer revision, review your local changes with `git status`, update the checkout yourself, then rerun the installer.
+
 Linux bootstrap installs the shared shell and editor tools. Language servers and formatter packages are installed on demand in Neovim. Over SSH, ordinary yanks use Neovim registers. The login shell remains a machine-level choice.
 
 ## Common Commands

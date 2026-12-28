@@ -27,6 +27,20 @@ export PATH="${mise_bin%/*}:$PATH"
 "$mise_bin" -C "$HOME" exec ghq@latest -- env GHQ_ROOT="$ghq_root" ghq get "https://$repo_slug"
 cd "$repo_dir"
 
+if ! repo_prefix="$(git rev-parse --show-prefix)" || [ -n "$repo_prefix" ]; then
+  printf 'Expected a Git checkout at %s.\n' "$repo_dir" >&2
+  exit 1
+fi
+
+origin_url="$(git config --local --get remote.origin.url || true)"
+case "${origin_url%.git}" in
+"https://$repo_slug" | "git@${repo_slug%%/*}:${repo_slug#*/}" | "ssh://git@$repo_slug") ;;
+*)
+  printf 'Expected the origin of %s to point to https://%s. Check the checkout before retrying.\n' "$repo_dir" "$repo_slug" >&2
+  exit 1
+  ;;
+esac
+
 "$mise_bin" trust
 "$mise_bin" bootstrap dotfiles apply --dry-run
 
