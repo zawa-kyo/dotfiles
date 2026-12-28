@@ -15,7 +15,7 @@ for tool in curl git; do
 done
 
 mise_bin="$HOME/.local/bin/mise"
-ghq_root="$HOME/git/ghq"
+ghq_root="$HOME/Git/ghq"
 repo_slug="github.com/zawa-kyo/dotfiles"
 repo_dir="$ghq_root/$repo_slug"
 
@@ -24,7 +24,7 @@ if [ ! -x "$mise_bin" ]; then
 fi
 export PATH="${mise_bin%/*}:$PATH"
 
-GHQ_ROOT="$ghq_root" "$mise_bin" -C "$HOME" exec ghq@latest -- ghq get "https://$repo_slug"
+"$mise_bin" -C "$HOME" exec ghq@latest -- env GHQ_ROOT="$ghq_root" ghq get "https://$repo_slug"
 cd "$repo_dir"
 
 "$mise_bin" trust
