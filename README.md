@@ -73,7 +73,7 @@ mise implode
 
 ### Linux over SSH
 
-Install Git, Bash, Zsh, curl, a C compiler, and make using your distribution's package manager. Download the installer and inspect it before running it:
+Install Git, Bash, curl, a C compiler, and make using your distribution's package manager. Download the installer and inspect it before running it:
 
 ```sh
 curl -fsSLo bootstrap-linux.sh https://raw.githubusercontent.com/zawa-kyo/dotfiles/HEAD/setup/bootstrap-linux.sh
@@ -81,7 +81,15 @@ less bootstrap-linux.sh
 bash bootstrap-linux.sh
 ```
 
-The installer uses standalone mise at `~/.local/bin/mise`, installing it if needed. It clones the repository with `ghq get` into `~/git/ghq/github.com/zawa-kyo/dotfiles` and previews the deployment before asking whether to run `mise bootstrap`. If you already have files or links such as `~/.zshrc` or `~/.config/nvim`, review the preview before applying. After setup, run `zsh -l`.
+The installer uses standalone mise at `~/.local/bin/mise`, installing it if needed. It clones the repository with `ghq get` into `~/Git/ghq/github.com/zawa-kyo/dotfiles` and previews the deployment before asking whether to run `mise bootstrap`.
+
+If the preview reports a conflict with an existing file or directory such as `~/.gitconfig` or `~/.config/nvim`, the installer stops before applying the dotfiles. To keep your current configuration, leave the conflicting paths in place and stop there. To adopt this repository's configuration, move the conflicting paths to a backup location, rerun the installer, and review the new preview. Review changes to existing symbolic links as well, since deployment can retarget them.
+
+Zsh is optional. To use the deployed Zsh configuration, install Zsh and run `zsh -l`.
+
+Earlier installers used `~/git/ghq`. On a case-sensitive filesystem, the old checkout remains at that path. Check it for local changes before switching to the checkout under `~/Git/ghq`.
+
+On a rerun, the installer reuses the existing checkout after checking its `origin`. To apply a newer revision, review your local changes with `git status`, update the checkout yourself, then rerun the installer.
 
 Linux bootstrap installs the shared shell and editor tools. Language servers and formatter packages are installed on demand in Neovim. Over SSH, ordinary yanks use Neovim registers. The login shell remains a machine-level choice.
 

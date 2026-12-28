@@ -73,7 +73,7 @@ mise implode
 
 ### Linux で SSH 接続して使う場合
 
-先にディストリビューションのパッケージマネージャーで Git、Bash、Zsh、curl、C コンパイラ、make を用意します。初回用スクリプトを取得し、内容を確認してから実行します。
+先にディストリビューションのパッケージマネージャーで Git、Bash、curl、C コンパイラ、make を用意します。初回用スクリプトを取得し、内容を確認してから実行します。
 
 ```sh
 curl -fsSLo bootstrap-linux.sh https://raw.githubusercontent.com/zawa-kyo/dotfiles/HEAD/setup/bootstrap-linux.sh
@@ -81,7 +81,15 @@ less bootstrap-linux.sh
 bash bootstrap-linux.sh
 ```
 
-スクリプトは `~/.local/bin/mise` に standalone 版 mise がなければ導入します。`ghq get` で `~/git/ghq/github.com/zawa-kyo/dotfiles` にクローンし、配備のプレビューを表示してから `mise bootstrap` を実行するか確認します。`~/.zshrc` や `~/.config/nvim` などがすでにある場合は、適用前にプレビューを確認してください。完了後は `zsh -l` で設定済みのシェルを起動できます。
+スクリプトは `~/.local/bin/mise` に standalone 版 mise がなければ導入します。`ghq get` で `~/Git/ghq/github.com/zawa-kyo/dotfiles` にクローンし、配備のプレビューを表示してから `mise bootstrap` を実行するか確認します。
+
+プレビューで `~/.gitconfig` や `~/.config/nvim` など、既存のファイルやディレクトリとの競合が報告されると、dotfiles の適用前に停止します。現在の設定を使い続ける場合は、そのまま終了してください。このリポジトリの設定を使う場合は、競合したパスを別の場所に退避し、スクリプトを再実行してプレビューを確認してください。既存のシンボリックリンクはリンク先が変わる場合があるため、あわせて確認してください。
+
+Zsh の導入は任意です。配備された Zsh 設定を使う場合は、Zsh をインストールして `zsh -l` を実行してください。
+
+以前のスクリプトは `~/git/ghq` を使っていました。大文字と小文字を区別するファイルシステムでは、以前のクローンはその場所に残ります。`~/Git/ghq` 側へ切り替える前に、以前のクローンにローカルの変更がないか確認してください。
+
+再実行時は、`origin` を確認してから既存のクローンを使います。新しい版を適用する場合は、`git status` でローカルの変更を確認し、クローンを更新してからスクリプトを再実行してください。
 
 Linux の bootstrap では共通のシェルとエディタに必要なツールを導入します。Neovim の言語サーバーやフォーマッタは必要なものを個別に導入します。SSH 接続中のヤンクは通常の Neovim レジスタを使います。既定のログインシェルは端末側で設定します。
 
