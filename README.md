@@ -73,7 +73,7 @@ mise implode
 
 ### Linux over SSH
 
-Install Git, Bash, Zsh, curl, a C compiler, and make using your distribution's package manager. Download the installer and inspect it before running it:
+Install Git, Bash, curl, a C compiler, and make using your distribution's package manager. Download the installer and inspect it before running it:
 
 ```sh
 curl -fsSLo bootstrap-linux.sh https://raw.githubusercontent.com/zawa-kyo/dotfiles/HEAD/setup/bootstrap-linux.sh
@@ -81,7 +81,7 @@ less bootstrap-linux.sh
 bash bootstrap-linux.sh
 ```
 
-The installer uses standalone mise at `~/.local/bin/mise`, installing it if needed. It clones the repository with `ghq get` into `~/git/ghq/github.com/zawa-kyo/dotfiles` and previews the deployment before asking whether to run `mise bootstrap`. If you already have files or links such as `~/.zshrc` or `~/.config/nvim`, review the preview before applying. After setup, run `zsh -l`.
+The installer uses standalone mise at `~/.local/bin/mise`, installing it if needed. It clones the repository with `ghq get` into `~/git/ghq/github.com/zawa-kyo/dotfiles` and previews the deployment before asking whether to run `mise bootstrap`. If you already have files or links such as `~/.zshrc` or `~/.config/nvim`, review the preview before applying. Zsh is optional. To use the deployed Zsh configuration, install Zsh and run `zsh -l`.
 
 Linux bootstrap installs the shared shell and editor tools. Language servers and formatter packages are installed on demand in Neovim. Over SSH, ordinary yanks use Neovim registers. The login shell remains a machine-level choice.
 

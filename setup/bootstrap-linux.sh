@@ -7,7 +7,7 @@ if [ "$(uname -s)" != Linux ]; then
   exit 1
 fi
 
-for tool in curl git zsh; do
+for tool in curl git; do
   if ! command -v "$tool" >/dev/null 2>&1; then
     printf 'Install %s with your distribution package manager first.\n' "$tool" >&2
     exit 1
@@ -36,4 +36,4 @@ if ! read -r answer || [[ "$answer" != [yY] && "$answer" != [yY][eE][sS] ]]; the
 fi
 
 "$mise_bin" bootstrap --yes
-printf '%s\n' 'Run zsh -l to start the configured shell.'
+printf '%s\n' 'Dotfiles setup complete.'
