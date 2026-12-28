@@ -64,10 +64,6 @@ checksum = "sha256:a18a04a2f09b20851e56b51c7ef85aafe47a241fdd223b9e1936f3ba3f17d
 url = "https://github.com/dandavison/delta/releases/download/0.25.0/delta-0.25.0-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/dandavison/delta/releases/assets/901662897"
 
-[[tools.eza]]
-version = "0.23.4"
-backend = "asdf:eza"
-
 [[tools.fd]]
 version = "10.5.2"
 backend = "aqua:sharkdp/fd"
@@ -171,6 +167,23 @@ url_api = "https://api.github.com/repos/git-lfs/git-lfs/releases/assets/66638843
 checksum = "sha256:0ba10e897e0496412cd86eacaed4ed554c97ddc29bc5c709d28faa5eaaa2222c"
 url = "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-darwin-arm64-v3.8.1.zip"
 url_api = "https://api.github.com/repos/git-lfs/git-lfs/releases/assets/666388058"
+
+[[tools."http:eza"]]
+version = "0.23.4"
+backend = "http:eza"
+specifiers = ["0.23.4"]
+
+[tools."http:eza"."platforms.linux-arm64"]
+checksum = "sha256:366e8430225f9955c3dc659b452150c169894833ccfef455e01765e265a3edda"
+url = "https://github.com/eza-community/eza/releases/download/v0.23.4/eza_aarch64-unknown-linux-gnu.tar.gz"
+
+[tools."http:eza"."platforms.linux-x64"]
+checksum = "sha256:0c38665440226cd8bef5d1d4f3bc6ff77c927fb0d68b752739105db7ab5b358d"
+url = "https://github.com/eza-community/eza/releases/download/v0.23.4/eza_x86_64-unknown-linux-gnu.tar.gz"
+
+[tools."http:eza"."platforms.macos-arm64"]
+checksum = "sha256:befc50d0b1864398541a45c8e49542e67585aeda4a66cab96b6b48394608e6af"
+url = "https://github.com/cargo-bins/cargo-quickinstall/releases/download/eza-0.23.4/eza-0.23.4-aarch64-apple-darwin.tar.gz"
 
 [[tools.jq]]
 version = "1.8.2"
