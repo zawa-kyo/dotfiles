@@ -22,6 +22,7 @@ repo_dir="$ghq_root/$repo_slug"
 if [ ! -x "$mise_bin" ]; then
   curl -fsSL https://mise.run | MISE_INSTALL_PATH="$mise_bin" sh
 fi
+export PATH="${mise_bin%/*}:$PATH"
 
 GHQ_ROOT="$ghq_root" "$mise_bin" -C "$HOME" exec ghq@latest -- ghq get "https://$repo_slug"
 cd "$repo_dir"
