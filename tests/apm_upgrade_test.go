@@ -18,11 +18,13 @@ type apmFixture struct {
 
 func newAPMFixture(t *testing.T) apmFixture {
 	t.Helper()
-	root, home := repositoryRoot(t), t.TempDir()
-	repo, err := filepath.EvalSymlinks(t.TempDir())
+	root := repositoryRoot(t)
+	home, err := filepath.EvalSymlinks(t.TempDir())
 	if err != nil {
 		t.Fatal(err)
 	}
+	// Keep the checkout under HOME, where mise abbreviates display paths with "~".
+	repo := filepath.Join(home, "dotfiles")
 	for _, path := range []string{"mise.toml", ".mise/tasks/upgrade.toml", "setup/apm-lock.sh", "libexec/log.sh"} {
 		data, err := os.ReadFile(filepath.Join(root, path))
 		if err != nil {

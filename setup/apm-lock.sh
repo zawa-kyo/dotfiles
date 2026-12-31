@@ -51,7 +51,7 @@ check_deployment() {
   # Refuse an overridden mise copy destination, even if the old links still look correct.
   mise bootstrap dotfiles status --json "$runtime_lock" |
     jq -e --arg src "$source_lock" '[.files[] | select(.target == "~/.apm/apm.lock.yaml")] |
-      length == 1 and .[0].mode == "copy" and .[0].source == $src' >/dev/null ||
+      length == 1 and .[0].mode == "copy" and .[0].origin.source == $src' >/dev/null ||
     fail "Expected mise to copy $source_lock to $runtime_lock"
   [[ -d "$runtime_dir" && ! -L "$runtime_dir" ]] || fail "Expected a deployed APM directory: $runtime_dir"
   for name in apm.yml config.json; do
