@@ -4,6 +4,20 @@
 description = "Run repository checks on all tracked files"
 run = ["hk check --all --check", "bash .mise/tasks/check-shell --syntax-only"]
 
+[check-ci]
+description = "Run lightweight static checks without language runtimes or deployment"
+run = ['''
+hk check --all --check \
+  --step git-whitespace-and-conflict-markers \
+  --step machine-specific-paths \
+  --step shellcheck \
+  --step shfmt \
+  --step shfmt-zsh \
+  --step taplo \
+  --step stylua \
+  --step gitleaks
+''', "bash .mise/tasks/check-shell --syntax-only"]
+
 [test-deployment]
 description = "Test mise bootstrap deployment in isolated home directories"
 run = "go test -count=1 -v ./tests"

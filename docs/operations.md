@@ -85,7 +85,16 @@ mise exec -- go test -race ./tests
 mise exec -- go vet ./...
 ```
 
-CI は Linux x64 と macOS ARM64 のホストで同じ `mise run check` と `mise run test-deployment` を実行します。必要な検査・テスト用ツールは `MISE_ENV=ci` で読み込む `.mise/config.ci.toml` と `.mise/mise.ci.lock` で管理します。標準 bootstrap にはこの検証用 profile を追加しません。ローカルで同じ検証環境を利用するには、`MISE_ENV=ci mise run check` や `MISE_ENV=ci mise run test-deployment` を実行します。CI は端末全体の bootstrap、Homebrew、APM の実更新、外部プラグインの一括導入を行いません。Zsh の起動ファイルは Zsh 用の書式検査を行い、Zsh が利用可能な環境では構文も検証します。Bash のみを利用する Linux では Zsh の導入は必須ではありません。
+GitHub Actions の利用枠を抑えるため、CI は Ubuntu 24.04 (x64) のみで `mise run check-ci` を実行します。ShellCheck、Bash/Zsh の書式・構文、TOML・Lua の書式、追跡ファイルの空白・競合マーカー・端末固有パス、Gitleaks の検査に限定し、Go や Node の追加導入・配備テスト・macOS の自動実行は行いません。Bash のみの Linux では Zsh の導入は必須ではなく、Zsh が利用可能な場合に実構文検査も行います。
+
+全体検査（上記に加えて Prettier、gofmt、go vet）および配備・移行・再実行のテストは、Linux と macOS のそれぞれのローカル環境で実行します。
+
+```sh
+MISE_ENV=ci mise run check
+MISE_ENV=ci mise run test-deployment
+```
+
+検証用ツールは `MISE_ENV=ci` で読み込む `.mise/config.ci.toml` と `.mise/mise.ci.lock` で管理します。標準 bootstrap にはこの検証用 profile を追加しません。ローカルの配備テストでは一時 HOME を利用し、Homebrew、APM の実更新、外部プラグインの一括導入は行いません。静的 CI の成功は macOS の実行時動作や配備・復旧の成功を保証するものではありません。
 
 ## dotfiles の配備を解除する場合
 
