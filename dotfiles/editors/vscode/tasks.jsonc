@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Open in Tuxedo",
+      "type": "process",
+      "command": "${userHome}/.local/share/mise/shims/tuxedo",
+      "args": ["${file}"],
+      "problemMatcher": [],
+      "presentation": {
+        "focus": true,
+        "panel": "dedicated",
+      },
+    },
+  ],
+}

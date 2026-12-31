@@ -399,8 +399,6 @@
   // ターミナルのキャレットのスタイル
   "terminal.integrated.cursorStyle": "block",
   "terminal.integrated.env.osx": {
-    // Let process tasks resolve mise tools without starting a shell.
-    "PATH": "${env:HOME}/.local/share/mise/shims:${env:PATH}",
     "FIG_NEW_SESSION": "1",
   },
 

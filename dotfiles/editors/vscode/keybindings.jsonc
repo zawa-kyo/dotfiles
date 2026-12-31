@@ -1,5 +1,11 @@
 [
   {
+    "key": "cmd+shift+t",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Open in Tuxedo",
+    "when": "resourceFilename == todo.txt && editorTextFocus",
+  },
+  {
     // Toggle sidebar visibility
     "key": "cmd+b",
     "command": "workbench.action.toggleSidebarVisibility",
