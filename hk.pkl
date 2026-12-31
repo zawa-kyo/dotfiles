@@ -35,6 +35,8 @@ local shellGlobs =
     "**/*.sh",
   )
 
+local zshGlobs = List("*.zsh", "**/*.zsh", "dotfiles/shell/terminal/.z*")
+
 local fileChecks = new Mapping<String, Step> {
   ["prettier"] {
     glob = prettierGlobs
@@ -58,6 +60,10 @@ local fileChecks = new Mapping<String, Step> {
     glob = shellGlobs
     exclude = ".mise/tasks/*.toml"
     check = new Command { argv = List("shfmt", "-d", "{{files}}") }
+  }
+  ["shfmt-zsh"] {
+    glob = zshGlobs
+    check = new Command { argv = List("shfmt", "-ln", "zsh", "-i", "2", "-d", "{{files}}") }
   }
   ["shellcheck"] {
     glob = shellGlobs

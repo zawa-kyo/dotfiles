@@ -48,7 +48,7 @@ printf '%s\n' "$*" >> "$HOME/mise.log"
 				}
 				mustSymlink(t, path, filepath.Join(bin, tool))
 			}
-			env := replaceEnvironment(os.Environ(), map[string]string{
+			env := testEnvironment(home, map[string]string{
 				"HOME": home, "PATH": bin, "GIT_CONFIG_NOSYSTEM": "1",
 			})
 			for _, args := range [][]string{

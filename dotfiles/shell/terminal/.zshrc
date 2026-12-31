@@ -22,7 +22,7 @@ mise_spinner_pid=""
 if [[ -o interactive && -t 1 && "${TERM:-dumb}" != "dumb" ]]; then
   mise_bg_nice="$options[BG_NICE]"
   unsetopt BG_NICE
-  mise_startup_spinner &!
+  mise_startup_spinner &|
   mise_spinner_pid=$!
   [[ "$mise_bg_nice" == "on" ]] && setopt BG_NICE
   unset mise_bg_nice
@@ -58,7 +58,6 @@ add-zsh-hook -d precmd _mise_hook_precmd
 # Sheldon
 eval "$(sheldon source)"
 
-
 # ===========================
 # Source local files
 # ===========================
@@ -88,7 +87,6 @@ source_local_files() {
 
 source_local_files "$DIR_LOCAL_CONFIG" ".zsh"
 
-
 # ===========================
 # History
 # ===========================
@@ -102,26 +100,25 @@ export HISTSIZE=1000
 # 履歴ファイルに保存される履歴の件数
 export SAVEHIST=100000
 
-setopt EXTENDED_HISTORY         # 開始と終了を記録する
-setopt hist_ignore_all_dups     # 履歴が重複した場合に古い履歴を削除する
-setopt hist_ignore_dups         # 古いコマンドの場合は履歴に追加しない
-setopt hist_no_store            # historyコマンドは履歴に登録しない
-setopt hist_reduce_blanks       # 余分な空白は詰めて記録する
-setopt hist_save_no_dups        # 履歴ファイルに書き出す際、新しいコマンドと重複する古いコマンドは切り捨てる
-setopt inc_append_history       # コマンド実行後すぐ履歴ファイルに追加
-setopt inc_append_history_time  # 実行時間も含めて追加
-setopt share_history            # 全てのセッションで履歴を共有する
-
+setopt EXTENDED_HISTORY        # 開始と終了を記録する
+setopt hist_ignore_all_dups    # 履歴が重複した場合に古い履歴を削除する
+setopt hist_ignore_dups        # 古いコマンドの場合は履歴に追加しない
+setopt hist_no_store           # historyコマンドは履歴に登録しない
+setopt hist_reduce_blanks      # 余分な空白は詰めて記録する
+setopt hist_save_no_dups       # 履歴ファイルに書き出す際、新しいコマンドと重複する古いコマンドは切り捨てる
+setopt inc_append_history      # コマンド実行後すぐ履歴ファイルに追加
+setopt inc_append_history_time # 実行時間も含めて追加
+setopt share_history           # 全てのセッションで履歴を共有する
 
 # ===========================
 # Options
 # ===========================
 
-setopt auto_cd            # ディレクトリ名でcdする
-setopt correct            # コマンドのスペルミスを指摘
-setopt ignoreeof          # Ctrl+d でシェルを終了しない
-setopt magic_equal_subst  # コマンドラインの引数でも補完を有効にする (例: --prefix=/user)
-setopt no_beep            # ビープ音を鳴らさない
+setopt auto_cd           # ディレクトリ名でcdする
+setopt correct           # コマンドのスペルミスを指摘
+setopt ignoreeof         # Ctrl+d でシェルを終了しない
+setopt magic_equal_subst # コマンドラインの引数でも補完を有効にする (例: --prefix=/user)
+setopt no_beep           # ビープ音を鳴らさない
 
 # cd後に自動でlsする
 function chpwd() {
@@ -136,29 +133,27 @@ precmd() {
 # brew installしたコマンドを即座に認識
 zstyle ":completion:*:commands" rehash 1
 
-
 # Reveal a repository by changing into it.
-reveal-repository () {
+reveal-repository() {
   local repo
   repo=$(bash "${DOTFILES_ROOT_DIR}/libexec/git/select-repository.sh" "$@") || return
   cd "$repo"
 }
 
 # Reveal a repository with zoxide.
-reveal-repository-with-zoxide () {
+reveal-repository-with-zoxide() {
   local repo
   repo=$(bash "${DOTFILES_ROOT_DIR}/libexec/git/select-repository.sh" "$@") || return
   z "$repo"
 }
 
 # Switch Starship config for the current shell session.
-search-theme () {
+search-theme() {
   local selected_config
   selected_config=$(bash "${DOTFILES_ROOT_DIR}/libexec/starship/select-theme.sh") || return
   export STARSHIP_CONFIG="$selected_config"
   printf 'starship theme: %s\n' "${selected_config:t:r}"
 }
-
 
 # ===========================
 # Yazi
@@ -166,14 +161,13 @@ search-theme () {
 
 # Open Yazi and change directory to the one selected on exit
 function y() {
-	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-	yazi "$@" --cwd-file="$tmp"
-	if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
-		builtin cd -- "$cwd"
-	fi
-	rm -f -- "$tmp"
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  yazi "$@" --cwd-file="$tmp"
+  if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+    builtin cd -- "$cwd"
+  fi
+  rm -f -- "$tmp"
 }
-
 
 # ===========================
 # Utilities
@@ -192,7 +186,6 @@ up() {
 }
 
 alias rm="echo ' Heads up: rm is dangerous. Use trash instead!'"
-
 
 # ===========================
 # Comments

@@ -2,8 +2,8 @@
 
 [check]
 description = "Run repository checks on all tracked files"
-run = "hk check --all --check"
+run = ["hk check --all --check", "bash .mise/tasks/check-shell --syntax-only"]
 
 [test-deployment]
 description = "Test mise bootstrap deployment in isolated home directories"
-run = "go test ./tests"
+run = "go test -count=1 -v ./tests"

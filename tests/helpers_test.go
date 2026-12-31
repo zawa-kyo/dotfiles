@@ -51,7 +51,7 @@ func miseCommand(repo, home string, env map[string]string, args ...string) *exec
 	values["MISE_GLOBAL_CONFIG_FILE"] = filepath.Join(home, "global-mise.toml")
 	maps.Copy(values, env)
 
-	command.Env = replaceEnvironment(os.Environ(), values)
+	command.Env = testEnvironment(home, values)
 	return command
 }
 
@@ -92,24 +92,27 @@ func replaceEnvironment(base []string, replacements map[string]string) []string 
 	return result
 }
 
-// Remove variables that would bypass isolated defaults.
-func environmentWithout(base []string, keys ...string) []string {
-	removed := make(map[string]struct{}, len(keys))
-	for _, key := range keys {
-		removed[key] = struct{}{}
+// Give child processes a disposable home and only the environment needed by tests.
+func testEnvironment(home string, overrides map[string]string) []string {
+	values := map[string]string{
+		"HOME":                    home,
+		"PATH":                    os.Getenv("PATH"),
+		"TMPDIR":                  home,
+		"XDG_CONFIG_HOME":         filepath.Join(home, ".config"),
+		"XDG_CACHE_HOME":          filepath.Join(home, ".cache"),
+		"XDG_DATA_HOME":           filepath.Join(home, ".local", "share"),
+		"XDG_STATE_HOME":          filepath.Join(home, ".local", "state"),
+		"ZDOTDIR":                 home,
+		"GIT_CONFIG_NOSYSTEM":     "1",
+		"GIT_CONFIG_GLOBAL":       filepath.Join(home, "test.gitconfig"),
+		"MISE_AUTO_INSTALL":       "false",
+		"MISE_AUTO_UPDATE":        "false",
+		"MISE_SELF_UPDATE_AUTO":   "false",
+		"MISE_SYSTEM_CONFIG_FILE": filepath.Join(home, "system-mise.toml"),
+		"DIR_GIT_PRE_COMMIT_HOOK": filepath.Join(home, "pre-commit"),
 	}
-
-	result := make([]string, 0, len(base))
-	for _, entry := range base {
-		key, _, found := strings.Cut(entry, "=")
-		if found {
-			if _, remove := removed[key]; remove {
-				continue
-			}
-		}
-		result = append(result, entry)
-	}
-	return result
+	maps.Copy(values, overrides)
+	return replaceEnvironment(nil, values)
 }
 
 // Prepend one directory to the current process PATH.
@@ -223,7 +226,11 @@ func runCommand(t *testing.T, workingDirectory string, env map[string]string, na
 
 	command := exec.Command(name, args...)
 	command.Dir = workingDirectory
-	command.Env = replaceEnvironment(os.Environ(), env)
+	home := env["HOME"]
+	if home == "" {
+		home = t.TempDir()
+	}
+	command.Env = testEnvironment(home, env)
 
 	output, err := command.CombinedOutput()
 	if err != nil {

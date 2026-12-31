@@ -1,0 +1,16 @@
+# Repository tools (independent of machine bootstrap).
+[tools]
+go = "1"
+node = "26"
+gitleaks = "latest"
+hk = "latest"
+prettier = "latest"
+shellcheck = "latest"
+shfmt = "latest"
+stylua = "latest"
+taplo = "latest"
+
+# Deployment tests
+age = "latest"
+fnox = "latest"
+jq = "latest"

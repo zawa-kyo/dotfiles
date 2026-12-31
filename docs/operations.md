@@ -76,7 +76,7 @@ mise bootstrap dotfiles apply --yes
 mise run test-deployment
 ```
 
-このタスクは Go による結合テストを実行します。一時的な `HOME` ディレクトリと専用の状態ディレクトリを使用し、実際の mise コマンドによるリンク配備、競合処理、再実行時の冪等性、OS 別宣言の分岐、APM および Bun のデータ移行を検証します。開発機の実環境 (ホームディレクトリ) は一切変更されません。
+このタスクは Go による結合テストを毎回実行します（キャッシュを利用したスキップは行いません）。一時的な `HOME` ディレクトリと専用の状態ディレクトリを使用し、実際の mise コマンドによるリンク配備、競合処理、再実行時の冪等性、OS 別宣言の分岐、APM および Bun のデータ移行を検証します。開発機の実環境 (ホームディレクトリ) は一切変更されません。
 
 配備や移行に関わる Go のコードを変更した場合は、データ競合や静的解析のチェックも実行します。
 
@@ -84,6 +84,8 @@ mise run test-deployment
 mise exec -- go test -race ./tests
 mise exec -- go vet ./...
 ```
+
+CI は Linux x64 と macOS ARM64 のホストで同じ `mise run check` と `mise run test-deployment` を実行します。必要な検査・テスト用ツールは `.mise/config.toml` と `.mise/mise.lock` で管理し、端末全体の bootstrap、Homebrew、APM の実更新、外部プラグインの一括導入は実行しません。Zsh の起動ファイルは Zsh 用の書式検査を行い、Zsh が利用可能な環境では構文も検証します。Bash のみを利用する Linux では Zsh の導入は必須ではありません。
 
 ## dotfiles の配備を解除する場合
 
@@ -114,7 +116,7 @@ mise run format
 mise run check
 ```
 
-`mise run format` は Go、Lua、Shell、JSON、JSONC、Markdown、YAML、TOML を対象に自動整形を行います。`mise run check` は hk を起点として各フォーマッタ、`go vet`、ShellCheck、Gitleaks、Git の差分などを網羅的に検査します。Git pre-commit hook ではステージ済みのファイルを対象とし、手動実行時は追跡対象ファイル全体を検査します。
+`mise run format` は Go、Lua、Shell、JSON、JSONC、Markdown、YAML、TOML を対象に自動整形を行います。`mise run check` は hk を起点として各フォーマッタ、`go vet`、ShellCheck、Gitleaks、Git の差分などを網羅的に検査します。Git pre-commit hook ではステージ済みのファイルを対象とし、手動実行時は追跡対象ファイル全体を検査します。生成される Tinycast 設定と lockfile は Prettier による自動整形・書式検査の両方から除外します。
 
 ## ドキュメント更新の判断基準
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-#MISE description="Check tracked shell scripts with ShellCheck"
+#MISE description="Check Bash/sh scripts and Zsh startup syntax"
 
-set -eu
+set -euo pipefail
 
 tmpfile="$(mktemp)"
 trap 'rm -f "$tmpfile"' EXIT
@@ -11,9 +11,20 @@ git ls-files -z -- \
 	':(exclude).mise/tasks/*.toml' |
 	while IFS= read -r -d '' file; do
 		if [ -f "$file" ]; then
+			bash -n "$file"
 			printf '%s\0' "$file"
 		fi
 	done >"$tmpfile"
-if [ -s "$tmpfile" ]; then
+if [ "${1:-}" != "--syntax-only" ] && [ -s "$tmpfile" ]; then
 	xargs -0 shellcheck <"$tmpfile"
+fi
+
+# Zsh is required on macOS, not on Bash-only Linux machines.
+if [ "$(uname -s)" = Darwin ] || command -v zsh >/dev/null 2>&1; then
+	git ls-files -z -- '*.zsh' 'dotfiles/shell/terminal/.z*' |
+		while IFS= read -r -d '' file; do
+			if [ -f "$file" ]; then
+				zsh -n "$file"
+			fi
+		done
 fi
