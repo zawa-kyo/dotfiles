@@ -56,7 +56,7 @@ This command executes the following steps:
 The hk hook relies on Git's config-based hook mechanism and requires Git 2.54 or newer. It exits gracefully without performing any action in repositories that do not contain `hk.pkl`.
 
 `mise run install` remains available as a backward-compatible alias for `mise bootstrap`.
-Neither command automatically installs Homebrew packages. On macOS, run `mise run install-brew` explicitly when you need to install missing Brewfile dependencies.
+Neither command automatically installs Homebrew packages. On macOS, use `mise run install-brew` to install missing Brewfile dependencies or `mise run upgrade-brew` to upgrade installed packages. Neither task rewrites the shared Brewfile.
 
 If mise was previously installed via Homebrew, uninstall that formula after setting up the standalone binary:
 

@@ -56,7 +56,7 @@ mise --version
 hk の hook は Git の設定ベースの hook 機能を利用するため、Git 2.54 以降が必要です。`hk.pkl` が存在しないリポジトリでは何も実行されずに終了します。
 
 `mise run install` は `mise bootstrap` の互換エイリアスとして残されています。
-どちらのコマンドも Homebrew パッケージ自体のインストールは行いません。macOS で Brewfile の不足分を導入する場合は、明示的に `mise run install-brew` を実行してください。
+どちらのコマンドも Homebrew パッケージ自体のインストールは行いません。macOS では、Brewfile の不足分を導入するには `mise run install-brew`、インストール済みのパッケージを更新するには `mise run upgrade-brew` を使います。どちらのタスクも共有の Brewfile は書き換えません。
 
 以前の環境で Homebrew 経由で mise をインストールしていた場合は、standalone 版の導入後に Homebrew 版をアンインストールします。
 
