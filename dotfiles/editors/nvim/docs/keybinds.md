@@ -137,7 +137,7 @@
 | `r` (reveal)  | `rd`          | reveal diagnostic float | diagnostic float 表示        |
 | `r` (reveal)  | `ra`          | reveal code actions     | code action 一覧表示         |
 | `r` (reveal)  | `rq`          | reveal quickfix list    | quickfix を開く              |
-| `r` (reveal)  | `rT`          | reveal in Tuxedo        | `todo.txt` を Tuxedo で開く  |
+| `r` (reveal)  | `rT`          | reveal in Tuxedo        | タスクファイルを開く         |
 | `t` (toggle)  | `ta`          | toggle auto-save        | 自動保存の ON/OFF            |
 | `t` (toggle)  | `tt`          | toggle terminal         | ターミナルの ON/OFF          |
 | `t` (toggle)  | `tq`          | toggle quickfix         | quickfix の ON/OFF           |

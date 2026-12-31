@@ -1,12 +1,12 @@
--- The todotxt filetype also covers done.txt, which is an archive.
-if vim.g.vscode or vim.fn.expand("%:t") ~= "todo.txt" then
+local name = vim.fn.expand("%:t")
+if vim.g.vscode or (name ~= "todo.txt" and name ~= "done.txt") then
   return
 end
 
 local function open_tuxedo()
   local file = vim.api.nvim_buf_get_name(0)
   if vim.bo.modified or vim.fn.filereadable(file) == 0 then
-    vim.notify("Save todo.txt before opening Tuxedo", vim.log.levels.WARN)
+    vim.notify("Save the file before opening Tuxedo", vim.log.levels.WARN)
     return
   end
 
