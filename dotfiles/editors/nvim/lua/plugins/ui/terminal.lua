@@ -29,17 +29,12 @@ return {
       },
     },
   },
+
   keys = {
     {
       "tt",
       toggle_terminal,
       mode = "n",
-      desc = "Toggle terminal",
-    },
-    {
-      "tT",
-      toggle_terminal,
-      mode = { "n", "t" },
       desc = "Toggle terminal",
     },
   },
