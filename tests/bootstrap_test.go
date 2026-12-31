@@ -335,8 +335,10 @@ func assertPlatformDotfiles(t *testing.T, repo, home, configOutput string) {
 	karabinerConfig := filepath.Join(home, ".config", "karabiner", "karabiner.json")
 
 	ghosttyConfig := filepath.Join(home, ".config", "ghostty", "config.ghostty")
+	codeTasks := filepath.Join(home, "Library", "Application Support", "Code", "User", "tasks.json")
 
 	if runtime.GOOS != "darwin" {
+		assertPathMissing(t, codeTasks)
 		assertPathMissing(t, ghosttyConfig)
 		assertPathMissing(t, macOSConfig)
 		assertPathMissing(t, macOSLock)
@@ -344,6 +346,7 @@ func assertPlatformDotfiles(t *testing.T, repo, home, configOutput string) {
 		return
 	}
 
+	assertLink(t, codeTasks, filepath.Join(repo, "dotfiles", "editors", "vscode", "tasks.jsonc"))
 	assertLink(t, ghosttyConfig, filepath.Join(repo, "dotfiles", "terminal-apps", "ghostty", "config.ghostty"))
 	assertLink(t, macOSLock, filepath.Join(repo, "dotfiles", "tools", "mise", "mise.macos.lock"))
 	assertLink(t, macOSConfig, filepath.Join(repo, "dotfiles", "tools", "mise", "config.macos.toml"))
