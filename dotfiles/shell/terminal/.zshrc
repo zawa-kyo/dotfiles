@@ -1,27 +1,6 @@
 # zshの設定ファイル
 # シェルスクリプトの実行時には読み込まれないことに注意
 
-# ===========================
-# Homebrew
-# ===========================
-
-# (N-/): もしそのディレクトリが存在していれば PATH に追加し、存在しなければ無視するオプション
-if [[ "$OSTYPE" == darwin* ]]; then
-  typeset -U path PATH
-  path=(
-    "$HOME/.local/bin"(N-/)
-    /opt/homebrew/bin(N-/)
-    /opt/homebrew/sbin(N-/)
-    /usr/bin
-    /usr/sbin
-    /bin
-    /sbin
-    /usr/local/bin(N-/)
-    /usr/local/sbin(N-/)
-    /Library/Apple/usr/bin
-  )
-fi
-
 # Animate a status line while mise prepares the shell environment.
 mise_startup_spinner() {
   local -a frames=(⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏)
