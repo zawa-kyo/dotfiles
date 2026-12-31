@@ -45,46 +45,46 @@ url_api = "https://api.github.com/repos/FiloSottile/age/releases/assets/81776528
 provenance = "github-attestations"
 
 [[tools.antigravity-cli]]
-version = "1.6.1"
+version = "1.6.3"
 backend = "aqua:google-antigravity/antigravity-cli"
 
 [tools.antigravity-cli."platforms.linux-arm64"]
-checksum = "sha256:ca5075ade756035c111c4e7a94387e28aa51d07e2eba7f3cdebd44a01ae895aa"
+checksum = "sha256:5706f8bdf8214035790e93fd4c334a330c139fe1b1812ec56eb41c0d322e6fac"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205262"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/925654652"
 
 [tools.antigravity-cli."platforms.linux-x64"]
-checksum = "sha256:773d7e6bdcd48d5d522e09ffa100b56d3247a95d570f41ad72fe4ce4dd2f963b"
+checksum = "sha256:1896de6a1430d1d3d2441dacba76750fa1c525186acb7bdba4fd1a17d727417d"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205274"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/925654631"
 
 [tools.antigravity-cli."platforms.macos-arm64"]
-checksum = "sha256:9308bbf606a651a87bce3aa554c29aad4f4e3f7cec3af0c1b1099a7446dfccaf"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_mac_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205786"
+checksum = "sha256:fd90cfb16d0d9b8a5c30941f87bbcab8abe88435bc020593df910b56254d785e"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_mac_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/925654628"
 
 [[tools.apm]]
-version = "1.0.0"
+version = "1.0.1"
 backend = "github:microsoft/apm"
 
 [tools.apm."platforms.linux-arm64"]
-checksum = "sha256:c479ba3047cee416cae30689239d6ea4ed38d5eada3a7bf71da2d76b44d7c25b"
+checksum = "sha256:f397cd685eed3fd91d3a8ef6a1830e8808e2a3d28add0fd85d71ef0d35b841e0"
 checksum_source = "mise-versions"
-url = "https://github.com/microsoft/apm/releases/download/v1.0.0/apm-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/microsoft/apm/releases/assets/902690930"
+url = "https://github.com/microsoft/apm/releases/download/v1.0.1/apm-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/microsoft/apm/releases/assets/929627990"
 
 [tools.apm."platforms.linux-x64"]
-checksum = "sha256:19e4091189cbd644d55b9371a9b5f6b55a627b974d7ca3c59d1176e979e7a50d"
+checksum = "sha256:5e69afbfd676ea8787c77ba43714049f19a3c1d1d45f2b8be0c07a1e10f24cab"
 checksum_source = "mise-versions"
-url = "https://github.com/microsoft/apm/releases/download/v1.0.0/apm-linux-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/microsoft/apm/releases/assets/902690942"
+url = "https://github.com/microsoft/apm/releases/download/v1.0.1/apm-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/microsoft/apm/releases/assets/929627988"
 
 [tools.apm."platforms.macos-arm64"]
-checksum = "sha256:0affcf7bef171c4725374c6b02b4f48d66a9a5b247c6b8b4b5a2ab605b52671f"
-url = "https://github.com/microsoft/apm/releases/download/v1.0.0/apm-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/microsoft/apm/releases/assets/902690943"
+checksum = "sha256:f5cd0ac0fd2fcb15376563c6262e89aaddb34dfb72c7a94c0cfa6206148b4490"
+url = "https://github.com/microsoft/apm/releases/download/v1.0.1/apm-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/microsoft/apm/releases/assets/929627999"
 
 [[tools.ast-grep]]
 version = "0.51.4"
@@ -108,20 +108,20 @@ url = "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-aarch64
 url_api = "https://api.github.com/repos/ast-grep/ast-grep/releases/assets/871895237"
 
 [[tools.aws-cli]]
-version = "2.44.5"
+version = "2.44.8"
 backend = "aqua:aws/aws-cli"
 
 [tools.aws-cli."platforms.linux-arm64"]
-checksum = "sha256:6b06897de683ac09777eb96f8b1a5834fbf16a814f9a81dee23ba9960f43702b"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.5.zip"
+checksum = "sha256:6310548fa94e90bfa2a789495d841076a5997ae484ede67dca89c7e649a8e348"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.8.zip"
 
 [tools.aws-cli."platforms.linux-x64"]
-checksum = "sha256:3a82acac31f98f4d89e09ac9d2ced10ec21a1092608d433f5b4949bac2688aa5"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.5.zip"
+checksum = "sha256:26bcf80dd4a42ea441b4d0e6a993bc517814e4aa2af56d9b943996148cbeae32"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.8.zip"
 
 [tools.aws-cli."platforms.macos-arm64"]
-checksum = "blake3:893c97eb6ec4e376d9d2d09312ff2ae55544f73f273c25fdac65d74bbb19178d"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.5.pkg"
+checksum = "blake3:6e9c17c8b1429df6c563b63063b33b0b0cca8589c0150fbbc417cb083dc38532"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.8.pkg"
 
 [[tools.bun]]
 version = "1.5.0"
@@ -212,20 +212,20 @@ url = "https://github.com/github/copilot-cli/releases/download/v1.0.129/copilot-
 url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/901933682"
 
 [[tools.deno]]
-version = "2.9.9"
+version = "2.9.10"
 backend = "core:deno"
 
 [tools.deno."platforms.linux-arm64"]
-checksum = "sha256:30dea419548c4eb5c361b4fe4476332f65a8213518af757a316d1e902b413f44"
-url = "https://dl.deno.land/release/v2.9.9/deno-aarch64-unknown-linux-gnu.zip"
+checksum = "sha256:7db6b9499516daa42aab31c1ae5fefe95f091721b1fd664a89b8917ae25fb9a4"
+url = "https://dl.deno.land/release/v2.9.10/deno-aarch64-unknown-linux-gnu.zip"
 
 [tools.deno."platforms.linux-x64"]
-checksum = "sha256:96da89ab0779d69b8448930e5ec04b0313577a0efc6a7ed401e3fb01c5e8cf15"
-url = "https://dl.deno.land/release/v2.9.9/deno-x86_64-unknown-linux-gnu.zip"
+checksum = "sha256:8e107a598f66d9d48f1999265db7a6e9fc4f3454c30a1a0fe5e02b7ea46f2cd4"
+url = "https://dl.deno.land/release/v2.9.10/deno-x86_64-unknown-linux-gnu.zip"
 
 [tools.deno."platforms.macos-arm64"]
-checksum = "sha256:f8ef0f6142abfdfed75eecd5fab7acc6a324ab3424a85c8b38dd4ad877dc7371"
-url = "https://dl.deno.land/release/v2.9.9/deno-aarch64-apple-darwin.zip"
+checksum = "sha256:f7fde3590b5f576a51e938fa02aa4dd84765f7056afe5dd525531715f048cd6f"
+url = "https://dl.deno.land/release/v2.9.10/deno-aarch64-apple-darwin.zip"
 
 [[tools.fastfetch]]
 version = "2.73.1"
@@ -276,23 +276,25 @@ url = "https://github.com/jdx/fnox/releases/download/v1.54.0/fnox-aarch64-apple-
 signer = "sigstore-oidc:https://github.com/jdx/fnox/.github/workflows/release.yml"
 
 [[tools.fvm]]
-version = "4.3.2"
+version = "4.4.0"
 backend = "aqua:leoafarias/fvm"
 
 [tools.fvm."platforms.linux-arm64"]
-checksum = "sha256:df05c7682eeac21b08939e7be131687dc3d54fd5575b5e4bca931717ddeb0a01"
-url = "https://github.com/leoafarias/fvm/releases/download/4.3.2/fvm-4.3.2-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/leoafarias/fvm/releases/assets/644408537"
+checksum = "sha256:adf8648a6172a22d4b393902dc7cefe78e0c12c41f6d2878131858851f7ffb1e"
+checksum_source = "mise-versions"
+url = "https://github.com/btwld/fvm/releases/download/4.4.0/fvm-4.4.0-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/btwld/fvm/releases/assets/929731801"
 
 [tools.fvm."platforms.linux-x64"]
-checksum = "sha256:17dfced05f5b0cb32398dadd0691acc2bc458e8c4b0045a781cd5aa6c85f6ecb"
-url = "https://github.com/leoafarias/fvm/releases/download/4.3.2/fvm-4.3.2-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/leoafarias/fvm/releases/assets/644409700"
+checksum = "sha256:52e9684c523306adeb46d2b81cd2a95a84cf5d0c60a3382c44784db28cc4645e"
+checksum_source = "mise-versions"
+url = "https://github.com/btwld/fvm/releases/download/4.4.0/fvm-4.4.0-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/btwld/fvm/releases/assets/929733782"
 
 [tools.fvm."platforms.macos-arm64"]
-checksum = "sha256:c9b1e67e5ff4ddae4710669ff9aa312f750947f68fac5b15fc5d248fb4419342"
-url = "https://github.com/leoafarias/fvm/releases/download/4.3.2/fvm-4.3.2-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/leoafarias/fvm/releases/assets/644415314"
+checksum = "sha256:60da6ec968c0743720ccaca8bddd702285bebd645d19756f7b48b4dd9cfe3a9a"
+url = "https://github.com/btwld/fvm/releases/download/4.4.0/fvm-4.4.0-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/btwld/fvm/releases/assets/929744421"
 
 [[tools.gat]]
 version = "0.32.0"

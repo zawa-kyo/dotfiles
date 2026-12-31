@@ -106,6 +106,8 @@ cask "rscode"
 cask "sf-symbols"
 # Team communication and collaboration software
 cask "slack"
+# SSH client
+cask "termius"
 # Unpacks archive files
 cask "the-unarchiver"
 # Application launcher and productivity tool
@@ -140,6 +142,7 @@ vscode "dart-code.flutter"
 vscode "developer2006.svg-gallery"
 vscode "donjayamanne.python-environment-manager"
 vscode "donjayamanne.python-extension-pack"
+vscode "dunstontc.vscode-todotxt"
 vscode "eamodio.gitlens"
 vscode "ecmel.vscode-html-css"
 vscode "esbenp.prettier-vscode"
@@ -215,4 +218,3 @@ vscode "zainchen.json"
 vscode "zignd.html-css-class-completion"
 go "cmd/go"
 go "cmd/gofmt"
-npm "corepack"
