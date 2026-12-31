@@ -93,6 +93,28 @@ Zsh の導入は任意です。配備された Zsh 設定を使う場合は、Zs
 
 Linux の bootstrap では共通のシェルとエディタに必要なツールを導入します。Neovim の言語サーバーやフォーマッタは必要なものを個別に導入します。SSH 接続中のヤンクは通常の Neovim レジスタを使います。既定のログインシェルは端末側で設定します。
 
+#### 新しい Bash セッションで mise を使う
+
+インストーラはログインシェルも Bash の設定ファイルも変更しません。Bash を使う場合、`~/.local/bin` を PATH に加えると `mise` 本体を呼べますが、管理ツールや `DIR_TODO_NOTES` などの環境変数はそれだけでは有効になりません。対話シェルで使いたい場合は、次を既存の `~/.bashrc` の対話用の部分に **一度だけ** 追加してください。
+
+```bash
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+eval "$(~/.local/bin/mise activate bash)"
+```
+
+非ログインの対話 Bash は `~/.bashrc` を読みます。ログイン時は `~/.bash_profile`、`~/.bash_login`、`~/.profile` の順で最初に見つかった読み取り可能なファイルだけを読みます。そこから `~/.bashrc` をまだ読んでいない場合は、既存のファイルに次を追加してください。新しく `~/.bash_profile` を作ると、それまで使われていた `~/.profile` が読まれなくなるので注意してください。
+
+```sh
+case $- in
+  *i*) [ -n "${BASH_VERSION:-}" ] && [ -r "$HOME/.bashrc" ] && . "$HOME/.bashrc" ;;
+esac
+```
+
+新しい対話 Bash で `command -v mise` に加えて `command -v nvim` と `printf '%s\n' "$DIR_TODO_NOTES"` を確認します。非対話 SSH ではシェル初期化を前提とせず、たとえば `ssh host '~/.local/bin/mise exec -- nvim --version'` と明示します。macOS の Zsh は従来の配備済み設定を使用します。
+
 ## よく使うコマンド
 
 | コマンド                                    | 用途                                                                          |

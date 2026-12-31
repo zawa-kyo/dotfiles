@@ -60,16 +60,13 @@ x 2026-08-31 2026-08-30 経費精算を提出する @office +admin
 
 ## トラブルシューティング
 
-TodoTxt のキーを入力した際にコマンドが見つからない旨のエラーが表示された場合は、ログインシェルを起動し直してから Neovim を再起動してください。
+保存先が認識されない場合は、Neovim を起動したシェルで次を確認します。`mise` 本体が PATH にあっても、管理ツールと環境変数が有効になっているとは限りません。
 
 ```sh
-exec zsh -l
+command -v nvim
+printf '%s\n' "$DIR_TODO_NOTES"
 ```
 
-Neovim 側で認識されている保存先パスは、次のコマンドで確認できます。
+Bash の初期化は [Linux のセットアップ手順](../../../../README-ja.md#新しい-bash-セッションで-mise-を使う) を参照してください。シェルを設定せずに試す場合は `~/.local/bin/mise exec -- nvim` で起動します。
 
-```vim
-:echo $DIR_TODO_NOTES
-```
-
-起動時のエラーログは `:messages` で確認できます。
+Neovim では `:echo $DIR_TODO_NOTES` で引き継いだ保存先、`:set shell?` で `:!` と `:terminal` が使うシェルを確認できます。既定値は起動環境の `$SHELL`（未設定なら `sh`）です。予想と違う場合は起動元の `$SHELL` を確認してください。起動時のエラーは `:messages` で確認できます。

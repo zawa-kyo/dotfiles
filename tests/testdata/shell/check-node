@@ -1,0 +1,4 @@
+# Probe the selected tool, then the environment inherited by the actual CLI.
+set -eu
+test "$(command -v node)" = "$HOME/node-tool/bin/node"
+node -p process.env.DIR_TODO_NOTES
