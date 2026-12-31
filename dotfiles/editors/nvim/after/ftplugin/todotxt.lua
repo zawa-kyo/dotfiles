@@ -15,10 +15,25 @@ local function open_tuxedo()
     return
   end
 
-  require("snacks").terminal({ "tuxedo", file }, {
-    cwd = vim.fs.dirname(file),
+  local cwd = vim.fs.dirname(file)
+  local archive = vim.fs.basename(file) == "done.txt"
+  local target = archive and vim.fs.joinpath(cwd, "todo.txt") or file
+
+  if archive and vim.fn.filereadable(target) == 0 then
+    vim.notify("Missing sibling todo.txt", vim.log.levels.WARN)
+    return
+  end
+
+  -- Opening done.txt as the active file can erase the archive.
+  require("snacks").terminal({ "tuxedo", target }, {
+    cwd = cwd,
+    env = archive and { DONE_FILE = file } or nil,
     win = { position = "float", border = "rounded", title = " Tuxedo " },
   })
+
+  if archive then
+    vim.notify("Press a to view the archive")
+  end
 end
 
 vim.api.nvim_buf_create_user_command(0, "Tuxedo", open_tuxedo, { desc = "Reveal in Tuxedo" })
