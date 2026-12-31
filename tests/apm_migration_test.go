@@ -43,6 +43,22 @@ func (f apmMigration) run(t *testing.T, env map[string]string, wantErrorPaths ..
 	}
 }
 
+func TestAPMMigrationMovesDataFromLegacyLayouts(t *testing.T) {
+	for _, layout := range []string{"packages/apm", "config/ai/apm"} {
+		t.Run(layout, func(t *testing.T) {
+			f := newAPMMigration(t)
+			source := filepath.Join(f.repo, layout, "apm_modules")
+			mustWriteFile(t, filepath.Join(source, "sample"), "cached", 0o644)
+			mustSymlink(t, filepath.Dir(source), filepath.Dir(f.target))
+
+			f.run(t, nil)
+
+			assertFileContent(t, filepath.Join(f.target, "sample"), "cached")
+			assertPathMissing(t, source)
+		})
+	}
+}
+
 func TestAPMMigrationResumesAfterFailedMove(t *testing.T) {
 	f := newAPMMigration(t)
 	mustWriteFile(t, filepath.Join(f.legacy, "sample"), "cached", 0o644)
@@ -89,7 +105,9 @@ func TestAPMMigrationCreatesRealDirectoryWithoutLegacyData(t *testing.T) {
 			f := newAPMMigration(t)
 			root := filepath.Dir(f.target)
 			if layout == "empty legacy link" {
-				mustWriteAPMManifest(t, filepath.Dir(f.legacy))
+				if err := os.MkdirAll(filepath.Dir(f.legacy), 0o755); err != nil {
+					t.Fatal(err)
+				}
 				mustSymlink(t, filepath.Dir(f.legacy), root)
 			}
 			for range 2 {

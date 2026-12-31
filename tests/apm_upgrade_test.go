@@ -34,14 +34,7 @@ func newAPMFixture(t *testing.T) apmFixture {
 	if err := os.CopyFS(filepath.Join(repo, migration), os.DirFS(filepath.Join(root, migration))); err != nil {
 		t.Fatal(err)
 	}
-	bin := t.TempDir()
-	for _, name := range []string{"apm", "mise"} {
-		data, err := os.ReadFile(filepath.Join(root, "tests", "testdata", "apm", name))
-		if err != nil {
-			t.Fatal(err)
-		}
-		mustWriteFile(t, filepath.Join(bin, name), string(data), 0o755)
-	}
+	bin := filepath.Join(root, "tests", "testdata", "apm")
 	realMise, err := exec.LookPath("mise")
 	if err != nil {
 		t.Fatal(err)
@@ -86,8 +79,6 @@ func TestAPMUpgradeStopsAtTheFirstFailedStage(t *testing.T) {
 	for _, test := range []struct{ fault, stages, source, runtime, diagnostic string }{
 		{"install", "install\n", "old\n", "old\n", "CLI preparation failed (exit 51)"},
 		{"update", "install\nupdate\n", "old\n", "new\n", "update failed (exit 52)"},
-		{"capture", "install\nupdate\ncapture\n", "old\n", "new\n", "capture failed (exit 53)"},
-		{"edit", "install\nupdate\n", "edited\n", "new\n", "Changed source lock"},
 		{"edit-during-status", "install\nupdate\n", "concurrent-edit\n", "new\n", "Changed source lock"},
 		{"missing", "install\nupdate\n", "old\n", "", "Expected a nonempty, separate runtime lock"},
 		{"", "install\nupdate\ncapture\n", "new\n", "new\n", "APM update succeeded"},
@@ -114,6 +105,12 @@ func TestAPMRecoveryPreviewsAndCapturesWithoutRerunningUpdate(t *testing.T) {
 	f := newAPMFixture(t)
 	f.env["FAIL_STAGE"] = "capture"
 	notice := f.task(t, "upgrade-apm", "", false)
+	if !strings.Contains(notice, "capture failed (exit 53)") {
+		t.Fatalf("expected capture failure:\n%s", notice)
+	}
+	assertFileContent(t, filepath.Join(f.home, "stages"), "install\nupdate\ncapture\n")
+	assertFileContent(t, f.source, "old\n")
+	assertFileContent(t, f.runtime, "new\n")
 	delete(f.env, "FAIL_STAGE")
 
 	// Follow the recovery instructions as a user would, with the revision printed by the task.

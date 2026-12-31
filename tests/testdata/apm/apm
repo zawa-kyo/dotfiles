@@ -5,6 +5,5 @@ echo update >> "$HOME/stages"
 echo new > "$HOME/.apm/apm.lock.yaml"
 case "${FAIL_STAGE:-}" in
 update) exit 52 ;;
-edit) echo edited > "$TEST_SOURCE_LOCK" ;;
 missing) rm "$HOME/.apm/apm.lock.yaml" ;;
 esac

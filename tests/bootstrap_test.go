@@ -101,6 +101,7 @@ func TestDotfilesApply(t *testing.T) {
 	}
 	before := symlinksUnder(t, home)
 
+	// An incomplete deployment makes status --missing exit nonzero.
 	runDotfiles(t, repo, home, nil, "status", "--missing")
 	runDotfiles(t, repo, home, nil, "apply", "--yes")
 	after := symlinksUnder(t, home)
@@ -165,6 +166,9 @@ func TestDotfilesUnapply(t *testing.T) {
 	mustWriteFile(t, lockFile, string(sourceLock), 0o644)
 
 	runDotfiles(t, repo, home, nil, "unapply", "--dry-run")
+	assertLink(t, gitConfig, filepath.Join(repo, "dotfiles", "tools", "git", ".gitconfig"))
+	assertFileContent(t, lockFile, string(sourceLock))
+
 	runDotfiles(t, repo, home, nil, "unapply", "--yes")
 
 	assertPathMissing(t, gitConfig)
@@ -178,40 +182,19 @@ func TestDotfilesUnapply(t *testing.T) {
 	assertLink(t, gitConfig, filepath.Join(repo, "dotfiles", "tools", "git", ".gitconfig"))
 }
 
-// An APM lock migrates from symlink-each and returns to the repository after an update.
-func TestAPMLockCopyRoundTrip(t *testing.T) {
-	repo := t.TempDir()
-	home := t.TempDir()
-	sourceDir := filepath.Join(repo, "dotfiles", "ai", "apm")
-	targetLock := filepath.Join(home, ".apm", "apm.lock.yaml")
-	sourceLock := filepath.Join(sourceDir, "apm.lock.yaml")
+// Applying the current declaration converts a legacy APM lock symlink to a copy.
+func TestLegacyAPMLockBecomesRegularFile(t *testing.T) {
+	f := newAPMFixture(t)
+	if err := os.Remove(f.runtime); err != nil {
+		t.Fatal(err)
+	}
+	mustSymlink(t, f.source, f.runtime)
 
-	mustWriteFile(t, filepath.Join(sourceDir, "apm.yml"), "dependencies: {}\n", 0o644)
-	mustWriteFile(t, filepath.Join(sourceDir, "config.json"), "{}\n", 0o644)
-	mustWriteFile(t, sourceLock, "version: old\n", 0o644)
-	mustWriteFile(t, filepath.Join(repo, "mise.toml"), `[dotfiles]
-"~/.apm" = { source = "dotfiles/ai/apm", mode = "symlink-each" }
-`, 0o644)
+	runDotfiles(t, f.repo, f.home, f.env, "apply", "~/.apm/apm.lock.yaml", "--yes")
 
-	runDotfiles(t, repo, home, nil, "apply", "--yes")
-
-	assertLinkResolves(t, targetLock, sourceLock)
-
-	mustWriteFile(t, filepath.Join(repo, "mise.toml"), `[dotfiles]
-"~/.apm" = { source = "dotfiles/ai/apm", mode = "symlink-each", exclude = ["apm.lock.yaml"] }
-"~/.apm/apm.lock.yaml" = { source = "dotfiles/ai/apm/apm.lock.yaml", mode = "copy" }
-`, 0o644)
-
-	runDotfiles(t, repo, home, nil, "apply", "--yes")
-
-	assertRegularFile(t, targetLock)
-
-	mustWriteFile(t, targetLock, "version: new\n", 0o644)
-
-	runDotfiles(t, repo, home, nil, "add", "--yes", "~/.apm/apm.lock.yaml")
-
-	assertFileContent(t, sourceLock, "version: new\n")
-	runDotfiles(t, repo, home, nil, "status", "--missing")
+	assertRegularFile(t, f.runtime)
+	assertFileContent(t, f.runtime, "old\n")
+	assertFileContent(t, f.source, "old\n")
 }
 
 // Each wrapper delegates to its intended public behavior.
