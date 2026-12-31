@@ -57,8 +57,6 @@ local options = {
   relativenumber = true,
   -- Keep cursor away from top/bottom edges
   scrolloff = 2,
-  -- Use Zsh for :! commands / terminal
-  shell = "zsh",
   -- Number of spaces for each indent step
   shiftwidth = 2,
   -- Hide -- INSERT -- indicator (statusline handles it)

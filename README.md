@@ -93,6 +93,28 @@ On a rerun, the installer reuses the existing checkout after checking its `origi
 
 Linux bootstrap installs the shared shell and editor tools. Language servers and formatter packages are installed on demand in Neovim. Over SSH, ordinary yanks use Neovim registers. The login shell remains a machine-level choice.
 
+#### Use mise in a new Bash session
+
+The installer does not change the login shell or edit Bash startup files. Adding `~/.local/bin` to PATH makes the **mise CLI** available; it does not activate managed tools or variables such as `DIR_TODO_NOTES`. If you want these in interactive Bash, add the following **once** in the interactive section of your existing `~/.bashrc`:
+
+```bash
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+eval "$(~/.local/bin/mise activate bash)"
+```
+
+Interactive non-login Bash reads `~/.bashrc`. A login Bash reads only the first readable file among `~/.bash_profile`, `~/.bash_login`, and `~/.profile`. If that file does not already load `~/.bashrc`, add this to it instead of creating a new profile that shadows your current one:
+
+```sh
+case $- in
+  *i*) [ -n "${BASH_VERSION:-}" ] && [ -r "$HOME/.bashrc" ] && . "$HOME/.bashrc" ;;
+esac
+```
+
+Open a new interactive Bash and check `command -v mise`, `command -v nvim`, and `printf '%s\n' "$DIR_TODO_NOTES"`. For non-interactive SSH, do not depend on rc files: use, for example, `ssh host '~/.local/bin/mise exec -- nvim --version'`. macOS Zsh continues to use the deployed Zsh configuration.
+
 ## Common Commands
 
 | Command                                     | Purpose                                                                    |
