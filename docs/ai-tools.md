@@ -23,7 +23,7 @@ AI ツールの共通設定とスキルの依存関係を一元管理し、ツ�
 
 `~/.apm` は通常のディレクトリとして扱い、`apm_modules/` などの生成物はリポジトリに含めません。スキルの展開結果は `apm.lock.yaml` の `deployed_files` を基準に確認します。
 
-初回セットアップ時は、`mise bootstrap` が lock ファイルの記述に従ってユーザー単位のスキルを反映します。
+共通の dotfiles 配備は両 OS で設定と lock を反映します。APM の導入・ユーザー単位のスキル反映まで行う bootstrap は macOS の標準機能です。Linux の標準セットアップは APM の実行環境を導入しません。
 
 macOS の `mise run --continue-on-error upgrade` に含まれる `mise run upgrade-apm` は、標準の `~/.apm` を対象に、CLI の準備 → 依存の更新 → 生成済み lock の取り込みを順に実行します。APM 内では最初の失敗で停止します。一括更新に含まれる他のタスクの継続とは別です。成功時は通常どおり Git の差分を確認し、意図した lock をコミットしてください。
 

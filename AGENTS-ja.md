@@ -19,21 +19,15 @@
 
 ## 変更対象ごとの参照先
 
-- `dotfiles/editors/nvim/` を変更する場合:
-  - `dotfiles/editors/nvim/docs/README.md` と、変更に関連するリンク先ドキュメントを参照する。
-- `bin/`、`setup/`、`libexec/`、`mise.toml`、または `dotfiles/shell/` を変更する場合:
-  - `docs/command-model.md` を参照し、省略入力に関わる変更では `docs/abbreviation.md` もあわせて確認する。
-  - `fzf` を利用する処理は、コマンドモデルに記載されている共通化方針に従う。
-- `setup/homebrew/` を変更する場合:
-  - `README.md` の Homebrew セクションおよび `docs/operations.md` の該当箇所を参照する。
-- `setup/bun/` を変更する場合:
-  - `README.md` の Bun セクションおよび `docs/operations.md` の該当箇所を参照する。
-- `dotfiles/ai/` を変更する場合:
-  - `README.md` の AI Tools セクション、`docs/architecture.md`、`docs/ai-tools.md` のうち、変更に関連する箇所を参照する。
-- セットアップや利用手順のドキュメントを変更する場合:
-  - `README.md` と `README-ja.md` の双方を更新する。
-- リポジトリ全体の設計判断を変更する場合:
-  - `docs/` 配下の該当ドキュメントを更新する。
+| 変更対象                                                | 最初に参照する資料                                                                                                                                     |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `mise.toml`、`.mise/`、`setup/`、`dotfiles/tools/mise/` | [OS 別対応と設計](docs/architecture.md)、[bootstrap 設計](docs/bootstrap-design.md)、[運用手順](docs/operations.md)                                    |
+| `bin/`、`libexec/`、`dotfiles/shell/`                   | [コマンドモデル](docs/command-model.md)、省略入力の場合は[省略入力](docs/abbreviation.md)、シェル変更時は[シェルガイド](dotfiles/shell/docs/README.md) |
+| `setup/homebrew/`、`setup/bun/`                         | [運用手順](docs/operations.md) と README の該当箇所                                                                                                    |
+| `dotfiles/ai/`、APM の移行・更新タスク                  | [AI ツールと APM](docs/ai-tools.md)                                                                                                                    |
+| `dotfiles/editors/nvim/`                                | [Neovim のドキュメント目次](dotfiles/editors/nvim/docs/README.md)                                                                                      |
+
+`fzf` を利用する処理は、コマンドモデルに記載されている共通化方針に従う。
 
 ## 編集ルール
 
@@ -53,28 +47,21 @@
 
 ## 検証ルール
 
-- ドキュメントのみの変更:
-  - テストの実行は不要。
-  - Markdown、TOML、JSON、JSONC を変更した場合は `mise run format` を実行する。
-- `dotfiles/editors/nvim/` を変更した場合:
-  - Lua またはフォーマッタ対象ファイルを変更した場合は `mise run format` を実行する。
-  - プラグイン、provider、runtime 設定を変更した場合は `nvim` 内で `:checkhealth` を実行する。
-- `bin/`、`setup/`、`libexec/`、`mise.toml`、または `dotfiles/shell/` を変更した場合:
-  - シェルスクリプト、TOML、Markdown ファイルを変更した場合は `mise run format` を実行する。
-  - Bash または sh スクリプトを変更した場合は `mise run check-shell` を実行する。
-  - セットアップ処理、シェル起動、PATH、公開コマンドに影響する変更では `mise run check` を実行する。
-- `setup/homebrew/Brewfile` を変更した場合:
-  - `brew bundle check --file=setup/homebrew/Brewfile` を実行する。
-- `setup/bun/` を変更した場合:
-  - `mise run install-bun` を実行する。
-  - `bunx --version` で依存関係の解決を確認する。
+必要なツールや変更対象ごとの検証方法は[検証手順](docs/operations.md#検証用ツールと-ci)を参照する。
+
+- ドキュメントのみ: 書式と変更箇所のリンクを確認する。配備テストは不要。
+- コード・設定の変更: `MISE_ENV=ci mise run check` で全体の静的検査を行う。整形が必要な場合は `MISE_ENV=ci mise run format` を実行する。
+- セットアップ、移行、シェル起動、PATH、公開コマンド: 対象 OS で `MISE_ENV=ci mise run test-deployment` も実行する。自動検証には実際の端末への導入ではなく、隔離環境のテストを使用する。
+- Neovim のプラグイン、provider、runtime 設定: 適切な検証環境で `:checkhealth` を実行する。
+
+CI は Ubuntu 上で `mise run check-ci` のみを実行し、全体の静的検査、配備テスト、macOS のジョブは実行しない。macOS 固有の手動確認や Bun/APM の操作は運用手順に従い、検証のためだけに利用者の実環境を変更しない。
 
 ## ドキュメント更新ルール
 
 - 新しいセットアップ手順を追加した場合は `README.md` と `README-ja.md` を更新する。
 - リポジトリ全体の設計原則を追加した場合は `docs/` を更新する。
 - Neovim の新しい規約を追加した場合は `dotfiles/editors/nvim/docs/` とその目次を更新する。
-- エージェント向けの参照導線に変更が生じた場合は `AGENTS.md` を更新する。
+- エージェント向けの参照導線に変更が生じた場合は `AGENTS.md` と `AGENTS-ja.md` を更新する。
 
 ## 多言語ドキュメントの同期
 
