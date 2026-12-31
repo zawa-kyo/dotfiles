@@ -224,3 +224,16 @@ func TestAPMMigrationPreservesUnexpectedModuleObjects(t *testing.T) {
 		}
 	}
 }
+
+func TestAPMMigrationPreservesForeignLinkWithSimilarName(t *testing.T) {
+	f := newAPMMigration(t)
+	root := filepath.Dir(f.target)
+	foreign := filepath.Dir(f.legacy) + "\n"
+	mustWriteFile(t, filepath.Join(foreign, "settings"), "user-owned", 0o644)
+	mustSymlink(t, foreign, root)
+
+	f.run(t, nil, root)
+
+	assertLink(t, root, foreign)
+	assertFileContent(t, filepath.Join(foreign, "settings"), "user-owned")
+}
