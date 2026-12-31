@@ -60,7 +60,7 @@ mise はすべての配備先を一元的に記録しているわけではあり
 flowchart TD
     Start(["mise bootstrap 開始"]) --> PreHook["1. pre-dotfiles hook (移行・APM lock の保護)"]
     PreHook --> Apply["2. mise dotfiles apply (シンボリックリンク / コピー配備)"]
-    Apply --> PostHook["3. post-dotfiles hook (配備されたグローバル mise 設定を信頼)"]
+    Apply --> PostHook["3. post-dotfiles hook (グローバル mise 設定を信頼)"]
     PostHook --> ToolInstall["4. mise install (リポジトリ内ツールのインストール)"]
     ToolInstall --> BootstrapTask["5. bootstrap タスク (共通ツール / macOS 追加処理)"]
     BootstrapTask --> End(["完了"])
@@ -68,7 +68,7 @@ flowchart TD
 
 1. pre-dotfiles hook で旧 APM データと生成済みラッパーを移行し、実行側 APM lock の未取り込み差分を保護する (dry-run は hook を実行しない)
 2. mise が `[dotfiles]` の宣言に従ってリンク・コピーを配備する
-3. post-dotfiles hook で、配備されたグローバル mise 設定のみを信頼する
+3. post-dotfiles hook で、グローバル mise の所定の設定ファイルを信頼する
 4. mise がリポジトリで定義されたツールをインストールする
 5. bootstrap タスクでグローバル mise ツールを導入する。macOS では fnox、apm、Bun の初期設定も実行する
 
@@ -76,7 +76,7 @@ Linux の標準構成は SSH 上の Bash を想定し、共通のツールと設
 
 同じ入力での配備・固定済み依存の導入は管理対象が同じ状態に収束することを設計とテストの基準とします。最新版への更新は固定入力の再適用とは異なります。すでに移行が完了しているデータには手を加えず、本リポジトリが作成したと確認できないパスが存在する場合は安全のために移行を中断します。処理が途中で失敗した場合は、エラーメッセージを確認して原因を解消した後に `mise bootstrap` を再実行します。`--force` で競合を機械的に一括上書きする運用は、標準の手順とはしません。
 
-初回セットアップ時は、公式インストーラで standalone 版 mise を導入した後にリポジトリを信頼し、dry-run で確認してから bootstrap を実行します。具体的な手順は [README](../README-ja.md#クイックスタート) を参照してください。post-dotfiles hook は、信頼済みのリポジトリから配備されたグローバル mise 設定のみを後続処理のために信頼対象へ追加します。
+初回セットアップ時は、公式インストーラで standalone 版 mise を導入した後にリポジトリを信頼し、dry-run で確認してから bootstrap を実行します。具体的な手順は [README](../README-ja.md#クイックスタート) を参照してください。post-dotfiles hook は `~/.config/mise/` 配下の `mise.toml`、`mise.lock`、`config.*.toml`、`conf.d/*.toml` に一致するファイルを後続処理のために信頼対象へ追加します。リポジトリから配備されたファイルかは判定しないため、既存の端末固有設定も対象になります。bootstrap 前に該当する既存ファイルの内容を確認し、信頼できることを確かめてください。
 
 Homebrew のパッケージ導入は bootstrap の一連の処理には含めません。macOS では `mise run install-brew` で宣言された不足分を導入し、`mise run upgrade-brew` または一括の `mise run --continue-on-error upgrade` でインストール済みパッケージを更新します。更新は共有 Brewfile を書き換えません (Linux の `upgrade` に Homebrew の更新は含まれません)。また、mise 本体は Brewfile では管理しません。グローバル設定で自動更新を有効にし、必要に応じて standalone 版の `mise self-update` で即座に更新できるようにします。これにより、標準のセットアップ処理が Homebrew の動作やネットワーク状態に左右されない構成となります。
 
