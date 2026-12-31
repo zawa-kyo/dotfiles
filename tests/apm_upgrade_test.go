@@ -4,6 +4,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -109,18 +110,26 @@ func TestAPMUpgradeStopsAtTheFirstFailedStage(t *testing.T) {
 	}
 }
 
-func TestAPMCaptureOnlyRequiresAReviewedSuccessfulUpdate(t *testing.T) {
+func TestAPMRecoveryPreviewsAndCapturesWithoutRerunningUpdate(t *testing.T) {
 	f := newAPMFixture(t)
 	f.env["FAIL_STAGE"] = "capture"
-	f.task(t, "upgrade-apm", "", false)
+	notice := f.task(t, "upgrade-apm", "", false)
 	delete(f.env, "FAIL_STAGE")
-	f.task(t, "capture-apm-lock", "unknown-revision\ny\n", false)
-	f.task(t, "capture-apm-lock", f.revision+"\nn\n", false)
-	assertFileContent(t, f.source, "old\n")
-	out := f.task(t, "capture-apm-lock", f.revision+"\ny\n", true)
-	if !strings.Contains(out, "-old") || !strings.Contains(out, "+new") {
-		t.Fatalf("expected reviewable diff:\n%s", out)
+
+	// Follow the recovery instructions as a user would, with the revision printed by the task.
+	revision := regexp.MustCompile(`\b([0-9a-f]{40}|[0-9a-f]{64})\b`).FindString(notice)
+	if revision == "" || !strings.Contains(notice, "mise run capture-apm-lock") {
+		t.Fatalf("missing recovery revision or command after capture failure:\n%s", notice)
 	}
+	f.task(t, "capture-apm-lock", "unknown-revision\ny\n", false)
+	declined := f.task(t, "capture-apm-lock", revision+"\nn\n", false)
+	preview, _, prompted := strings.Cut(declined, "[y/N]")
+	if !prompted || !strings.Contains(preview, "-old") || !strings.Contains(preview, "+new") {
+		t.Fatalf("expected the lock diff before the approval prompt:\n%s", declined)
+	}
+	assertFileContent(t, f.source, "old\n")
+
+	f.task(t, "capture-apm-lock", revision+"\ny\n", true)
 	assertFileContent(t, f.source, "new\n")
 	assertFileContent(t, filepath.Join(f.home, "stages"), "install\nupdate\ncapture\ncapture\n")
 }
