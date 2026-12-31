@@ -1,10 +1,15 @@
-local name = vim.fn.expand("%:t")
-if vim.g.vscode or (name ~= "todo.txt" and name ~= "done.txt") then
+if vim.g.vscode then
   return
 end
 
 local function open_tuxedo()
   local file = vim.api.nvim_buf_get_name(0)
+  local name = vim.fs.basename(file)
+  if name ~= "todo.txt" and name ~= "done.txt" then
+    vim.notify("Expected todo.txt or done.txt", vim.log.levels.WARN)
+    return
+  end
+
   if vim.bo.modified or vim.fn.filereadable(file) == 0 then
     vim.notify("Save the file before opening Tuxedo", vim.log.levels.WARN)
     return
@@ -16,7 +21,7 @@ local function open_tuxedo()
   end
 
   local cwd = vim.fs.dirname(file)
-  local archive = vim.fs.basename(file) == "done.txt"
+  local archive = name == "done.txt"
   local target = archive and vim.fs.joinpath(cwd, "todo.txt") or file
 
   if archive and vim.fn.filereadable(target) == 0 then
@@ -36,8 +41,6 @@ local function open_tuxedo()
   end
 end
 
-vim.api.nvim_buf_create_user_command(0, "Tuxedo", open_tuxedo, { desc = "Reveal in Tuxedo" })
-vim.keymap.set("n", "rT", open_tuxedo, { buffer = true, desc = "Reveal in Tuxedo" })
-
-local undo = "delcommand -buffer Tuxedo | nunmap <buffer> rT"
-vim.b.undo_ftplugin = vim.b.undo_ftplugin and (vim.b.undo_ftplugin .. " | " .. undo) or undo
+local opts = { desc = "Reveal in Tuxedo" }
+vim.api.nvim_create_user_command("Tuxedo", open_tuxedo, opts)
+vim.keymap.set("n", "rT", open_tuxedo, opts)

@@ -25,13 +25,6 @@ keymap("n", "<leader><leader>", ":", opts("Show command-line mode", true, false,
 -- File operations
 keymap("n", "<leader>s", "<Cmd>write<CR>", opts("Write current buffer"))
 
--- The todotxt ftplugin overrides this fallback for todo.txt and done.txt.
-if not vim.g.vscode then
-  keymap("n", "rT", function()
-    vim.notify("Expected todo.txt or done.txt", vim.log.levels.WARN)
-  end, opts("Reveal in Tuxedo"))
-end
-
 -- Window navigation (Ctrl+h/j/k/l)
 keymap("n", "<C-h>", "<C-w>h", opts("Go to left window"))
 keymap("n", "<C-j>", "<C-w>j", opts("Go to bottom window"))
