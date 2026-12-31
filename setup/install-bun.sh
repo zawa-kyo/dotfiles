@@ -104,9 +104,9 @@ points_to_any() {
   shift
   [ -L "$link" ] || return 1
   # The marker keeps command substitution from stripping newlines in a filename.
-  target="$(readlink "$link" && printf .)" || return 1
+  target="$(readlink -n "$link" && printf .)" || return 1
   for candidate in "$@"; do
-    [ "$target" != "$candidate"$'\n.' ] || return 0
+    [ "$target" != "$candidate." ] || return 0
   done
   return 1
 }
