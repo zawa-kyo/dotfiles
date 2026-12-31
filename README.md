@@ -2,9 +2,9 @@
 
 Configuration files, CLI utilities, and setup definitions for editors, terminals, and local development tools.
 
-- [日本語版 README](README-ja.md)
-- [Documentation index](docs/README.md) (architecture, bootstrap design, operations)
-- [Agent guide](AGENTS.md) (rules and reference map for coding agents)
+- [日本語版 README](./README-ja.md)
+- [Documentation index](./docs/README.md) (architecture, bootstrap design, operations)
+- [Agent guide](./AGENTS.md) (rules and reference map for coding agents)
 
 ## Supported Platforms
 
@@ -15,7 +15,7 @@ Configuration files, CLI utilities, and setup definitions for editors, terminals
 | AI and local tooling | APM, Bun, and fnox setup                     | Shared config files only; standard bootstrap skips runtime provisioning |
 | Desktop tools        | Karabiner-Elements, Homebrew, and macOS apps | Not supported                                                           |
 
-Ubuntu 24.04 x64 is the Linux reference environment. The lockfile includes Linux arm64 entries, though this repository does not verify runtime behavior on that architecture. See [the platform contract](docs/architecture.md#対応範囲).
+Ubuntu 24.04 x64 is the Linux reference environment. The lockfile includes Linux arm64 entries, though this repository does not verify runtime behavior on that architecture. See [the platform contract](./docs/architecture.md#対応範囲).
 
 ## Setup
 
@@ -88,7 +88,7 @@ Open a new interactive Bash session and verify `command -v mise`, `command -v nv
 
 ### Verify Setup
 
-Open a new shell and run `~/.local/bin/mise bootstrap dotfiles status --missing` inside the repository. If it reports missing files or mismatches, or if `apply` fails after a clean preview, check [the deployment and recovery guide](docs/operations.md#配備状態の確認) before retrying.
+Open a new shell and run `~/.local/bin/mise bootstrap dotfiles status --missing` inside the repository. If it reports missing files or mismatches, or if `apply` fails after a clean preview, check [the deployment and recovery guide](./docs/operations.md#配備状態の確認) before retrying.
 
 ### Migration and Removal
 
@@ -121,7 +121,7 @@ Open a new shell and run `~/.local/bin/mise bootstrap dotfiles status --missing`
 
 - **Published CLI tools:** Setup links scripts from `bin/` into `~/.local/bin` for daily tasks such as Git operations and task search.
 - **Update checks:** The global mise configuration sets `auto_update = true`, which checks for new mise releases before eligible interactive commands. Set `MISE_AUTO_UPDATE=false` to suppress this check for a command.
-- **CI vs. local checks:** GitHub Actions runs only lightweight static checks on Ubuntu (`mise run check-ci`); it skips deployment tests and macOS jobs. Use `MISE_ENV=ci` locally for full static checks and isolated deployment tests. See [the verification guide](docs/operations.md#検証用ツールと-ci) for tool installation and Git hook requirements.
+- **CI vs. local checks:** GitHub Actions runs only lightweight static checks on Ubuntu (`mise run check-ci`); it skips deployment tests and macOS jobs. Use `MISE_ENV=ci` locally for full static checks and isolated deployment tests. See [the verification guide](./docs/operations.md#検証用ツールと-ci) for tool installation and Git hook requirements.
 
 ## Workflows
 
@@ -140,7 +140,7 @@ Worktrunk manages worktrees for repositories cloned via `ghq`. New worktrees sit
 
 `mise run upgrade-apm` updates the deployed skills and captures the resulting lockfile. If only the capture step fails, note the revision printed after the update and run `mise run capture-apm-lock` to inspect the diff without running the update again.
 
-A runtime lockfile that differs from the repository stops any `mise bootstrap dotfiles apply`, even when targeting an unrelated file. Do not discard the runtime lockfile to unblock setup; see the [APM recovery guide](docs/ai-tools.md#更新の失敗と復旧).
+A runtime lockfile that differs from the repository stops any `mise bootstrap dotfiles apply`, even when targeting an unrelated file. Do not discard the runtime lockfile to unblock setup; see the [APM recovery guide](./docs/ai-tools.md#更新の失敗と復旧).
 
 ### Bun Global Packages (macOS)
 

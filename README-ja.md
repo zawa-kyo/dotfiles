@@ -2,9 +2,9 @@
 
 エディタ、ターミナル、CLI ツール、ローカルの開発ツールチェーンを管理する dotfiles リポジトリです。
 
-- [English README](README.md)
-- [ドキュメント目次](docs/README.md)（設計方針や運用手順）
-- [エージェント向けガイド](AGENTS-ja.md)（コーディングエージェント向けの規約と参照先）
+- [English README](./README.md)
+- [ドキュメント目次](./docs/README.md)（設計方針や運用手順）
+- [エージェント向けガイド](./AGENTS-ja.md)（コーディングエージェント向けの規約と参照先）
 
 ## 対応環境
 
@@ -15,7 +15,7 @@
 | AI とローカルツール  | APM、Bun、fnox のセットアップ                   | 共通設定の配備のみ（ランタイムや依存の導入は標準対象外） |
 | デスクトップツール   | Karabiner-Elements、Homebrew、macOS 固有ツール  | 対象外                                                   |
 
-Linux の基準環境は Ubuntu 24.04 x64 です。lock ファイルには Linux arm64 のエントリも含まれますが、実機での動作は検証していません。詳細は[対応範囲](docs/architecture.md#対応範囲)を参照してください。
+Linux の基準環境は Ubuntu 24.04 x64 です。lock ファイルには Linux arm64 のエントリも含まれますが、実機での動作は検証していません。詳細は[対応範囲](./docs/architecture.md#対応範囲)を参照してください。
 
 ## セットアップ
 
@@ -88,7 +88,7 @@ esac
 
 ### セットアップ後の確認
 
-新しいシェルを開き、リポジトリ内で `~/.local/bin/mise bootstrap dotfiles status --missing` を実行します。不足や不一致が表示された場合や、プレビューが通ったのに適用が失敗した場合は、再試行する前に[配備状態の確認](docs/operations.md#配備状態の確認)を確認してください。
+新しいシェルを開き、リポジトリ内で `~/.local/bin/mise bootstrap dotfiles status --missing` を実行します。不足や不一致が表示された場合や、プレビューが通ったのに適用が失敗した場合は、再試行する前に[配備状態の確認](./docs/operations.md#配備状態の確認)を確認してください。
 
 ### 移行と削除
 
@@ -121,7 +121,7 @@ esac
 
 - **公開 CLI コマンド：** セットアップ時に `bin/` 配下のスクリプトを `~/.local/bin` へリンクします。Git 操作やタスク検索など、日常作業向けの小さな CLI ツールが入っています。
 - **自動更新の抑制：** グローバルな mise 設定では `auto_update = true` を有効にしており、該当する対話コマンドの実行前に新しいリリースを確認します。一時的に止めたい場合は `MISE_AUTO_UPDATE=false` を指定してください。
-- **CI とローカル検査の違い：** GitHub Actions は Ubuntu 上で軽量な静的検査（`mise run check-ci`）だけを実行し、配備テストや macOS ジョブは実行しません。全体の静的検査と隔離環境での配備テストには、ローカルで `MISE_ENV=ci` を使います。ツールの導入と Git hook の前提条件は[検証用ツールと CI](docs/operations.md#検証用ツールと-ci)を参照してください。
+- **CI とローカル検査の違い：** GitHub Actions は Ubuntu 上で軽量な静的検査（`mise run check-ci`）だけを実行し、配備テストや macOS ジョブは実行しません。全体の静的検査と隔離環境での配備テストには、ローカルで `MISE_ENV=ci` を使います。ツールの導入と Git hook の前提条件は[検証用ツールと CI](./docs/operations.md#検証用ツールと-ci)を参照してください。
 
 ## 運用ワークフロー
 
@@ -140,7 +140,7 @@ esac
 
 `mise run upgrade-apm` は配備済みスキルを更新し、生成された lock ファイルをリポジトリに取り込みます。取り込みだけに失敗した場合は、更新成功時に表示されたリビジョンを控え、`mise run capture-apm-lock` を実行してください。再更新せずに差分だけを確認できます。
 
-実行環境の lock ファイルとリポジトリ側の lock ファイルに差分があると、無関係なファイルを対象にしていても `mise bootstrap dotfiles apply` は停止します。差分を破棄して進めず、[更新の失敗と復旧](docs/ai-tools.md#更新の失敗と復旧)を確認してください。
+実行環境の lock ファイルとリポジトリ側の lock ファイルに差分があると、無関係なファイルを対象にしていても `mise bootstrap dotfiles apply` は停止します。差分を破棄して進めず、[更新の失敗と復旧](./docs/ai-tools.md#更新の失敗と復旧)を確認してください。
 
 ### Bun グローバルパッケージ (macOS)
 
