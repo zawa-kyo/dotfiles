@@ -41,7 +41,6 @@ brew "sevenzip"
 brew "tree"
 # Command-line tool for sharing terminal over the web
 brew "ttyd"
-# Fast, keyboard-driven terminal UI for todo.txt
 # A window border system for macOS
 brew "felixkratz/formulae/borders"
 # Custom macOS statusbar with shell plugin, interaction and graph support
