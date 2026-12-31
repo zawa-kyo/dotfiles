@@ -1,81 +1,56 @@
-# 🚀 dotfiles
+# dotfiles
 
-Dotfiles repository for managing editors, terminals, CLI tools, and the local development toolchain.
+Configuration files, CLI utilities, and setup definitions for editors, terminals, and local development tools.
 
-This README covers initial setup and common commands.
-For design principles and operational details, see [the documentation index](docs/README.md). For coding agent guidance, see [AGENTS.md](AGENTS.md).
+- [日本語版 README](README-ja.md)
+- [Documentation index](docs/README.md) (architecture, bootstrap design, operations)
+- [Agent guide](AGENTS.md) (rules and reference map for coding agents)
 
-## Managed Areas
+## Supported Platforms
 
-| Area                 | macOS (arm64)                                      | Linux (x64)                                                                                 |
-| -------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Shell and CLI        | Zsh, mise, common CLI tools                        | Bash over SSH, optional Zsh, mise, common CLI tools                                         |
-| Editors and terminal | Neovim, VS Code, Zellij, desktop terminal apps     | Neovim, Zellij                                                                              |
-| AI and local tooling | APM, Bun, fnox setup                               | Shared configuration only; APM, Bun and fnox provisioning is not part of standard bootstrap |
-| Desktop tools        | Karabiner-Elements, Homebrew and other macOS tools | Outside the support scope                                                                   |
+| Area                 | macOS (arm64)                                | Linux (x64)                                                             |
+| -------------------- | -------------------------------------------- | ----------------------------------------------------------------------- |
+| Shell and CLI        | Zsh, mise, common CLI tools                  | Bash over SSH, optional Zsh, mise, common CLI tools                     |
+| Editors and terminal | Neovim, VS Code, Zellij, desktop terminals   | Neovim, Zellij                                                          |
+| AI and local tooling | APM, Bun, and fnox setup                     | Shared config files only; standard bootstrap skips runtime provisioning |
+| Desktop tools        | Karabiner-Elements, Homebrew, and macOS apps | Not supported                                                           |
 
-The Linux reference environment is Ubuntu 24.04 x64. Lockfile entries for Linux arm64 do not establish runtime compatibility. See [the platform contract](docs/architecture.md#対応範囲) for details.
+Ubuntu 24.04 x64 is the Linux reference environment. The lockfile includes Linux arm64 entries, though this repository does not verify runtime behavior on that architecture. See [the platform contract](docs/architecture.md#対応範囲).
 
-## Quick Start
+## Setup
 
 ### macOS
 
-Clone the repository and enter the working directory:
+Clone the repository and install the standalone `mise` binary to `~/.local/bin/mise`:
 
 ```sh
 git clone https://github.com/zawa-kyo/dotfiles.git
 cd dotfiles
-```
-
-Install the latest standalone `mise` binary using the official installer, which places it at `~/.local/bin/mise`:
-
-```sh
 curl -fsSL https://mise.run | sh
 ```
 
-If you are migrating from the Homebrew version, restart your shell after installing the standalone binary. The active shell environment may still contain an activation hook pointing to `/opt/homebrew/bin/mise`.
+If you have `mise` installed via Homebrew, restart your login shell so the session stops pointing at `/opt/homebrew/bin/mise`:
 
 ```sh
 exec zsh -l
 mise --version
 ```
 
-Trust the repository, preview the deployment, then run standard bootstrap after reviewing any conflicts:
+Trust the repository, preview the dotfile changes, and run bootstrap:
 
 ```sh
 ~/.local/bin/mise trust
 ~/.local/bin/mise bootstrap dotfiles apply --dry-run
-```
-
-If the preview is acceptable, apply and install the declared tools:
-
-```sh
 ~/.local/bin/mise bootstrap --yes
 ```
 
-Both operating systems apply the declared dotfiles (links and managed copies), install shared mise tools, and deploy the Git hook settings. macOS additionally installs the local development and check tools, initializes fnox and its age key, installs APM-managed skills, and prepares Bun globals.
+On both macOS and Linux, `mise bootstrap` deploys the declared symlinks and managed copies, installs shared mise tools, and enables the Git hook configuration (`hk` requires Git 2.54 or newer and exits without running anything in repositories without `hk.pkl`). On macOS, bootstrap also installs local development and check tools, initializes fnox and its age key, installs APM skills, and sets up Bun global packages.
 
-The hk hook relies on Git's config-based hook mechanism and requires Git 2.54 or newer. It exits gracefully without performing any action in repositories that do not contain `hk.pkl`.
-
-`mise run install` remains available as a backward-compatible alias for `mise bootstrap`.
-Neither command automatically installs Homebrew packages. On macOS, use `mise run install-brew` to install missing Brewfile dependencies or `mise run upgrade-brew` to upgrade installed packages. Neither task rewrites the shared Brewfile.
-
-If mise was previously installed via Homebrew, uninstall that formula after setting up the standalone binary:
-
-```sh
-brew uninstall mise
-```
-
-To remove the standalone binary and data managed by mise, review the targets before running `mise implode`. The command preserves `~/.config/mise` unless you explicitly pass `--config`:
-
-```sh
-mise implode --dry-run
-mise implode
-```
+`mise run install` remains as an alias for `mise bootstrap`. Neither command installs Homebrew packages; run `mise run install-brew` to install missing Brewfile entries or `mise run upgrade-brew` to upgrade installed Homebrew packages. Neither task edits `setup/homebrew/Brewfile`.
 
 ### Linux over SSH
 
-Install Git, Bash, curl, a C compiler, and make using your distribution's package manager. Download the installer and inspect it before running it:
+Install `git`, `bash`, `curl`, a C compiler, and `make` from your distribution's package manager. Download, inspect, and run the Linux bootstrap script:
 
 ```sh
 curl -fsSLo bootstrap-linux.sh https://raw.githubusercontent.com/zawa-kyo/dotfiles/HEAD/setup/bootstrap-linux.sh
@@ -83,21 +58,15 @@ less bootstrap-linux.sh
 bash bootstrap-linux.sh
 ```
 
-The installer uses standalone mise at `~/.local/bin/mise`, installing it if needed. It clones the repository with `ghq get` into `~/Git/ghq/github.com/zawa-kyo/dotfiles` and previews the deployment before asking whether to run `mise bootstrap`.
+The script installs standalone `mise` at `~/.local/bin/mise` if missing, clones this repository with `ghq get` into `~/Git/ghq/github.com/zawa-kyo/dotfiles`, previews the deployment, and asks before running `mise bootstrap`.
 
-If the preview reports a conflict with an existing file or directory such as `~/.gitconfig` or `~/.config/nvim`, the installer stops before applying the dotfiles. To keep your current configuration, leave the conflicting paths in place and stop there. To adopt this repository's configuration, move the conflicting paths to a backup location, rerun the installer, and review the new preview. Review changes to existing symbolic links as well, since deployment can retarget them.
-
-Zsh is optional. To use the deployed Zsh configuration, install Zsh and run `zsh -l`.
-
-Earlier installers used `~/git/ghq`. On a case-sensitive filesystem, the old checkout remains at that path. Check it for local changes before switching to the checkout under `~/Git/ghq`.
-
-On a rerun, the installer reuses the existing checkout after checking its `origin`. To apply a newer revision, review your local changes with `git status`, update the checkout yourself, then rerun the installer.
-
-Linux bootstrap installs the shared shell and editor tools. Language servers and formatter packages are installed on demand in Neovim. Over SSH, ordinary yanks use Neovim registers. The login shell remains a machine-level choice.
+- **Conflicts:** If the preview finds an existing file or directory such as `~/.gitconfig` or `~/.config/nvim`, the script stops before applying changes. Stop there to keep your existing files, or back up the conflicting paths and rerun the script to adopt this setup. Check symlink updates in the preview as well, as deployment can retarget existing links.
+- **Reruns:** On later runs, the script checks `origin` and reuses the existing checkout. Inspect `git status` and update the repository yourself before rerunning to apply newer commits.
+- **Scope:** Linux bootstrap installs the shared shell and editor tools. Neovim installs language servers and formatters on demand, and yanks over SSH stay in Neovim registers. Zsh is optional (install Zsh and run `zsh -l` to use the deployed Zsh setup); your login shell stays unchanged.
 
 #### Use mise in a new Bash session
 
-The installer does not change the login shell or edit Bash startup files. Adding `~/.local/bin` to PATH makes the **mise CLI** available; it does not activate managed tools or variables such as `DIR_TODO_NOTES`. If you want these in interactive Bash, add the following **once** in the interactive section of your existing `~/.bashrc`:
+The installer leaves your login shell and Bash startup files untouched. Adding `~/.local/bin` to `PATH` exposes the `mise` CLI only, without activating managed tools or variables such as `DIR_TODO_NOTES`. To enable them in interactive Bash, add this snippet once to the interactive section of `~/.bashrc`:
 
 ```bash
 case ":$PATH:" in
@@ -107,7 +76,7 @@ esac
 eval "$(~/.local/bin/mise activate bash)"
 ```
 
-Interactive non-login Bash reads `~/.bashrc`. A login Bash reads only the first readable file among `~/.bash_profile`, `~/.bash_login`, and `~/.profile`. If that file does not already load `~/.bashrc`, add this to it instead of creating a new profile that shadows your current one:
+Interactive non-login Bash reads `~/.bashrc`. Login Bash reads only the first readable file among `~/.bash_profile`, `~/.bash_login`, and `~/.profile`. If your login profile does not source `~/.bashrc`, add this block to that existing file instead of creating a new `~/.bash_profile` that shadows `~/.profile`:
 
 ```sh
 case $- in
@@ -115,11 +84,22 @@ case $- in
 esac
 ```
 
-Open a new interactive Bash and check `command -v mise`, `command -v nvim`, and `printf '%s\n' "$DIR_TODO_NOTES"`. For non-interactive SSH, do not depend on rc files: use, for example, `ssh host '~/.local/bin/mise exec -- nvim --version'`. macOS Zsh continues to use the deployed Zsh configuration.
+Open a new interactive Bash session and verify `command -v mise`, `command -v nvim`, and `printf '%s\n' "$DIR_TODO_NOTES"`. For non-interactive SSH commands, invoke mise instead of relying on rc files, for example `ssh host '~/.local/bin/mise exec -- nvim --version'`.
 
-### After setup
+### Verify Setup
 
-Open a new shell and run `~/.local/bin/mise bootstrap dotfiles status --missing` from the repository. If the status reports missing files or mismatches, or an actual apply fails after a clean preview, follow [the deployment and recovery guide](docs/operations.md#配備状態の確認) before retrying.
+Open a new shell and run `~/.local/bin/mise bootstrap dotfiles status --missing` inside the repository. If it reports missing files or mismatches, or if `apply` fails after a clean preview, check [the deployment and recovery guide](docs/operations.md#配備状態の確認) before retrying.
+
+### Migration and Removal
+
+- **From Homebrew `mise` (macOS):** After setting up standalone `mise` and confirming it works, remove the Homebrew formula with `brew uninstall mise`.
+- **From older Linux installers (`~/git/ghq`):** On case-sensitive filesystems, the previous checkout remains at `~/git/ghq`. Check it for uncommitted changes before switching to `~/Git/ghq`.
+- **Removing standalone `mise`:** Preview targets before removing the binary and mise-managed data. `~/.config/mise` remains intact unless you pass `--config`:
+
+  ```sh
+  mise implode --dry-run
+  mise implode
+  ```
 
 ## Common Commands
 
@@ -131,7 +111,7 @@ Open a new shell and run `~/.local/bin/mise bootstrap dotfiles status --missing`
 | `mise bootstrap dotfiles apply --yes`       | Apply declared links and managed copies                                    |
 | `mise bootstrap dotfiles unapply --dry-run` | Preview removal of managed dotfiles                                        |
 | `mise bootstrap dotfiles unapply --yes`     | Remove matching managed links and copies                                   |
-| `mise self-update`                          | Update the standalone mise binary immediately                              |
+| `mise self-update`                          | Update the standalone mise binary                                          |
 | `MISE_ENV=ci mise run format`               | Format tracked files locally                                               |
 | `MISE_ENV=ci mise run check`                | Run full static repository checks locally                                  |
 | `mise run install-brew`                     | Install missing Brewfile dependencies on macOS                             |
@@ -139,50 +119,15 @@ Open a new shell and run `~/.local/bin/mise bootstrap dotfiles status --missing`
 | `mise run --continue-on-error upgrade`      | Update mise-managed tools and Neovim, plus apm, Bun, and Homebrew on macOS |
 | `mise tasks`                                | List available mise tasks                                                  |
 
-CI runs only lightweight static checks on Ubuntu (`mise run check-ci`). Use the opt-in verification profile for full static checks and isolated deployment tests on Linux or macOS; neither deployment tests nor macOS jobs run automatically in CI. See [the verification guide](docs/operations.md#検証用ツールと-ci) for setup and Git hook prerequisites.
+- **Published CLI tools:** Setup links scripts from `bin/` into `~/.local/bin` for daily tasks such as Git operations and task search.
+- **Update checks:** The global mise configuration sets `auto_update = true`, which checks for new mise releases before eligible interactive commands. Set `MISE_AUTO_UPDATE=false` to suppress this check for a command.
+- **CI vs. local checks:** GitHub Actions runs only lightweight static checks on Ubuntu (`mise run check-ci`); it skips deployment tests and macOS jobs. Use `MISE_ENV=ci` locally for full static checks and isolated deployment tests. See [the verification guide](docs/operations.md#検証用ツールと-ci) for tool installation and Git hook requirements.
 
-The setup links commands from `bin/` globally.
-That directory contains small CLI tools for daily workflows, such as Git operations and task searches.
+## Workflows
 
-The deployed global mise configuration enables automatic updates. mise periodically checks for new releases before running eligible interactive commands. Set `MISE_AUTO_UPDATE=false` temporarily if you wish to suppress this behavior.
+### Git Worktrees (Worktrunk)
 
-### APM updates (macOS)
-
-`mise run upgrade-apm` updates the deployed skills, then captures the generated lock. If only capture failed, keep the revision printed after the successful update and run `mise run capture-apm-lock` to review the diff without updating again. A different runtime lock also blocks a real dotfiles apply, even when targeting an unrelated file. Do not discard it to make setup pass. See the [APM recovery guide](docs/ai-tools.md#更新の失敗と復旧).
-
-### Bun Global Packages (macOS)
-
-The repository tracks Bun's global `package.json`, `bun.lock`, and `bunfig.toml` under `setup/bun/`.
-`mise run install-bun` copies these files to `~/.bun/install/global` and installs dependencies there, ensuring generated `node_modules/` artifacts remain outside the repository.
-`mise run upgrade-bun` updates dependencies in the runtime directory and copies the updated manifest and lock file back to `setup/bun/`.
-
-### Local Secrets with fnox (macOS)
-
-macOS bootstrap initializes `~/.config/fnox/config.toml` and a dedicated age key at `~/.config/fnox/age.txt` on each machine.
-The configuration defines a `local` age provider and sets `env = "exec"`, passing resolved secrets as environment variables only to commands launched through fnox.
-The configuration directory follows `FNOX_CONFIG_DIR`, then `$XDG_CONFIG_HOME/fnox`, and defaults to `~/.config/fnox`.
-Existing keys and configuration files are preserved without being overwritten. If a configuration file exists without `age.txt`, setup halts as a safety measure so you can restore the original key or review the configuration.
-
-Keep the key and configuration files outside Git and back them up to a secure location (losing the key makes encrypted values unrecoverable). On work machines, use an employer-approved storage location.
-Do not share keys or secrets between personal and work machines; register the required values on each machine after bootstrapping.
-
-```sh
-# Enter the secret via a hidden prompt to keep it out of shell history
-fnox set GITHUB_TOKEN --global --provider local
-
-# Run a command with resolved secrets injected into its environment
-fnox exec -- gh auth status
-
-# Remove a secret when no longer needed (e.g., a test secret)
-fnox remove FNOX_DEMO --global
-```
-
-When migrating secrets from `~/.config/local`, register one value at a time, update its callers to use `fnox exec`, and verify that the command succeeds before removing the original plaintext definition.
-To rerun only the fnox initialization step from this repository, run `mise run init-fnox`.
-
-### Git Worktrees
-
-Worktrunk manages worktrees for repositories cloned via ghq. New worktrees are created alongside the primary repository, and removing a worktree preserves its branch.
+Worktrunk manages worktrees for repositories cloned via `ghq`. New worktrees sit next to the primary repository, and removing a worktree keeps its branch.
 
 | Command                | Purpose                                                 |
 | ---------------------- | ------------------------------------------------------- |
@@ -190,6 +135,37 @@ Worktrunk manages worktrees for repositories cloned via ghq. New worktrees are c
 | `wt switch --remotes`  | Include remote branches when selecting a worktree       |
 | `wt list`              | Show worktrees and their status                         |
 | `wt remove`            | Remove the current worktree while preserving its branch |
+
+### APM Skills (macOS)
+
+`mise run upgrade-apm` updates the deployed skills and captures the resulting lockfile. If only the capture step fails, note the revision printed after the update and run `mise run capture-apm-lock` to inspect the diff without running the update again.
+
+A runtime lockfile that differs from the repository stops any `mise bootstrap dotfiles apply`, even when targeting an unrelated file. Do not discard the runtime lockfile to unblock setup; see the [APM recovery guide](docs/ai-tools.md#更新の失敗と復旧).
+
+### Bun Global Packages (macOS)
+
+The repository tracks Bun's global `package.json`, `bun.lock`, and `bunfig.toml` under `setup/bun/`. `mise run install-bun` copies those files to `~/.bun/install/global` and installs dependencies there so `node_modules/` stays out of the repository. `mise run upgrade-bun` updates dependencies in `~/.bun/install/global` and copies the updated manifest and lockfile back to `setup/bun/`.
+
+### Local Secrets with fnox (macOS)
+
+macOS bootstrap creates `~/.config/fnox/config.toml` and a per-machine age key at `~/.config/fnox/age.txt`. The configuration defines a `local` age provider with `env = "exec"`, so `fnox` injects resolved secrets as environment variables only into commands launched via `fnox exec`.
+
+The configuration directory resolves in this order: `FNOX_CONFIG_DIR`, `$XDG_CONFIG_HOME/fnox`, then `~/.config/fnox`. Re-running `mise run init-fnox` preserves existing keys and configuration files. If `config.toml` exists without `age.txt`, initialization halts so you can restore the original key or inspect the configuration.
+
+Keep the key and config out of Git and back them up in a secure location (losing `age.txt` makes encrypted values unrecoverable; on work machines, use an employer-approved location). Register secrets per machine without sharing keys or secrets between personal and work machines.
+
+```sh
+# Enter a secret via hidden prompt so it stays out of shell history
+fnox set GITHUB_TOKEN --global --provider local
+
+# Run a command with resolved secrets in its environment
+fnox exec -- gh auth status
+
+# Remove a secret when no longer needed
+fnox remove FNOX_DEMO --global
+```
+
+When migrating secrets from `~/.config/local`, register one secret at a time, switch its callers to `fnox exec`, and confirm the command succeeds before removing the plaintext entry.
 
 ## Repository Layout
 
@@ -201,7 +177,3 @@ Worktrunk manages worktrees for repositories cloned via ghq. New worktrees are c
 | `setup/`    | Machine setup declarations, scripts, and migrations  |
 | `tests/`    | Go integration tests using isolated home directories |
 | `docs/`     | Repository-wide design and operational policies      |
-
-## Documentation
-
-This README provides a high-level overview. Refer to [docs/README.md](./docs/README.md) as the index for detailed design decisions and operational procedures.
