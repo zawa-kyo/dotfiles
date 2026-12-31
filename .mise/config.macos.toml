@@ -1,6 +1,18 @@
 [tools]
+# Languages
 bun = "1"
+go = "1"
+node = "26"
 rust = "1"
+
+# Repository checks
+gitleaks = "latest"
+hk = "latest"
+prettier = "latest"
+shellcheck = "latest"
+shfmt = "latest"
+stylua = "latest"
+taplo = "latest"
 
 [dotfiles]
 "~/.config/wezterm" = "../dotfiles/terminal-apps/wezterm"

@@ -116,7 +116,7 @@ Linux の bootstrap では共通のシェルとエディタに必要なツール
 
 配備されるグローバル mise 設定では、自動更新が有効になっています。mise は、通信を伴う対話的なコマンドの実行前に、新しいリリースがないか定期的に確認します。この確認を一時的に無効化したい場合は `MISE_AUTO_UPDATE=false` を指定します。
 
-リポジトリの検査と配備テストは、CI でも Linux と macOS の両方で実行します。一時 HOME を使うため、端末全体の bootstrap や upgrade は実行しません。[検証手順](docs/operations.md)を参照してください。
+リポジトリの検査と配備テストは、CI でも Linux と macOS の両方で実行します。同じ検証ツールをローカルで使うには、`MISE_ENV=ci mise run check` や `MISE_ENV=ci mise run test-deployment` を実行してください。CI では一時 HOME を使い、端末全体の bootstrap や upgrade は実行しません。[検証手順](docs/operations.md)を参照してください。
 
 ### Bun グローバルパッケージ
 

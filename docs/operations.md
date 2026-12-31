@@ -85,7 +85,7 @@ mise exec -- go test -race ./tests
 mise exec -- go vet ./...
 ```
 
-CI は Linux x64 と macOS ARM64 のホストで同じ `mise run check` と `mise run test-deployment` を実行します。必要な検査・テスト用ツールは `.mise/config.toml` と `.mise/mise.lock` で管理し、端末全体の bootstrap、Homebrew、APM の実更新、外部プラグインの一括導入は実行しません。Zsh の起動ファイルは Zsh 用の書式検査を行い、Zsh が利用可能な環境では構文も検証します。Bash のみを利用する Linux では Zsh の導入は必須ではありません。
+CI は Linux x64 と macOS ARM64 のホストで同じ `mise run check` と `mise run test-deployment` を実行します。必要な検査・テスト用ツールは `MISE_ENV=ci` で読み込む `.mise/config.ci.toml` と `.mise/mise.ci.lock` で管理します。標準 bootstrap にはこの検証用 profile を追加しません。ローカルで同じ検証環境を利用するには、`MISE_ENV=ci mise run check` や `MISE_ENV=ci mise run test-deployment` を実行します。CI は端末全体の bootstrap、Homebrew、APM の実更新、外部プラグインの一括導入を行いません。Zsh の起動ファイルは Zsh 用の書式検査を行い、Zsh が利用可能な環境では構文も検証します。Bash のみを利用する Linux では Zsh の導入は必須ではありません。
 
 ## dotfiles の配備を解除する場合
 

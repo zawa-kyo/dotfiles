@@ -111,7 +111,7 @@ Linux bootstrap installs the shared shell and editor tools. Language servers and
 | `mise run --continue-on-error upgrade`      | Update mise-managed tools and Neovim, plus apm, Bun, and Homebrew on macOS |
 | `mise tasks`                                | List available mise tasks                                                  |
 
-Repository checks and deployment tests also run on Linux and macOS in CI. They use isolated homes and do not run a full machine bootstrap or upgrade. See [the verification guide](docs/operations.md).
+Repository checks and deployment tests also run on Linux and macOS in CI. To use the same verification tools locally, opt in with `MISE_ENV=ci mise run check` and `MISE_ENV=ci mise run test-deployment`. CI uses isolated homes and does not run a full machine bootstrap or upgrade. See [the verification guide](docs/operations.md).
 
 The setup links commands from `bin/` globally.
 That directory contains small CLI tools for daily workflows, such as Git operations and task searches.

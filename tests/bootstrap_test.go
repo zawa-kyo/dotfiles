@@ -322,6 +322,22 @@ func TestLegacyAPMLinkMigration(t *testing.T) {
 	assertLink(t, filepath.Join(target, "apm.yml"), filepath.Join(repo, "dotfiles", "ai", "apm", "apm.yml"))
 }
 
+// Verification-only tools do not enter normal machine setup.
+func TestVerificationProfileIsOptIn(t *testing.T) {
+	repo := repositoryRoot(t)
+	home := t.TempDir()
+
+	normal := runMise(t, repo, home, nil, "config", "ls")
+	if strings.Contains(normal, "config.ci.toml") {
+		t.Fatal("normal setup loaded verification-only configuration")
+	}
+
+	verification := runMise(t, repo, home, map[string]string{"MISE_ENV": "ci"}, "config", "ls")
+	if !strings.Contains(verification, "config.ci.toml") {
+		t.Fatal("CI profile did not load verification-only configuration")
+	}
+}
+
 // Common declarations exclude macOS targets while the platform config includes them.
 func TestPlatformDeclarations(t *testing.T) {
 	repo := repositoryRoot(t)

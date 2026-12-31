@@ -1,4 +1,4 @@
-# Repository tools (independent of machine bootstrap).
+# Opt-in verification tools. Enable with MISE_ENV=ci.
 [tools]
 go = "1"
 node = "26"
