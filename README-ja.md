@@ -140,6 +140,10 @@ esac
 
 CI は Ubuntu 上で軽量な静的検査（`mise run check-ci`）だけを実行します。Linux と macOS の両方で行う全体検査と配備テストは、ローカルで `MISE_ENV=ci mise run check` および `MISE_ENV=ci mise run test-deployment` を実行してください。配備テストは一時 HOME を利用し、CI では自動実行しません。[検証手順](docs/operations.md)を参照してください。
 
+### APM の更新
+
+`mise run upgrade-apm` はスキルを更新し、生成された lock をリポジトリに取り込みます。取り込みだけに失敗したら、更新成功時に表示された revision を控え、`mise run capture-apm-lock` で差分を確認します。依存の再更新は不要です。実行側の lock に差分がある間は、無関係なファイルを指定しても dotfiles の適用は停止します。差分を消さずに[復旧手順](docs/ai-tools.md#更新の失敗と復旧)を確認してください。
+
 ### Bun グローバルパッケージ
 
 Bun のグローバル環境で使う `package.json`、`bun.lock`、`bunfig.toml` は `setup/bun/` で管理します。

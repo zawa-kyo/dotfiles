@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+if [ "$#" = 4 ] && [ "$1" = -C ] && [ "$2" = "$HOME" ] && [ "$3" = install ] && [ "$4" = apm ]; then
+	echo install >>"$HOME/stages"
+	[ "${FAIL_STAGE:-}" != install ] || exit 51
+	exit 0
+fi
+if [ "$#" -ge 3 ] && [ "$1 $2 $3" = 'bootstrap dotfiles add' ]; then
+	echo capture >>"$HOME/stages"
+	[ "${FAIL_STAGE:-}" != capture ] || exit 53
+fi
+if [ "$#" -ge 3 ] && [ "$1 $2 $3" = 'bootstrap dotfiles status' ]; then
+	case "${FAIL_STAGE:-}" in
+	edit-during-status)
+		if grep -qx update "$HOME/stages"; then
+			echo concurrent-edit >"$TEST_SOURCE_LOCK"
+		fi
+		;;
+	edit-reviewed-lock)
+		if [ -f "$HOME/first-status" ]; then
+			echo unreviewed >"$HOME/.apm/apm.lock.yaml"
+		else
+			touch "$HOME/first-status"
+		fi
+		;;
+	esac
+fi
+exec "$TEST_REAL_MISE" "$@"

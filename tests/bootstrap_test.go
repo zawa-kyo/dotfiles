@@ -214,27 +214,6 @@ func TestAPMLockCopyRoundTrip(t *testing.T) {
 	runDotfiles(t, repo, home, nil, "status", "--missing")
 }
 
-// The production APM task captures the lock only after completing its update.
-func TestAPMUpgradeCapturesLockFile(t *testing.T) {
-	repo := repositoryRoot(t)
-	home := t.TempDir()
-
-	output := runMise(t, repo, home, nil, "run", "--dry-run", "upgrade-apm")
-
-	previous := -1
-	for _, expected := range []string{
-		"mise -C ~ install apm",
-		"mise -C ~ exec -- apm update -g --yes",
-		"mise bootstrap dotfiles add --yes ~/.apm/apm.lock.yaml",
-	} {
-		position := strings.Index(output, expected)
-		if position <= previous {
-			t.Fatalf("upgrade-apm does not run %q in order:\n%s", expected, output)
-		}
-		previous = position
-	}
-}
-
 // Each wrapper delegates to its intended public behavior.
 func TestPublishedCommandWrappers(t *testing.T) {
 	repo := repositoryRoot(t)
