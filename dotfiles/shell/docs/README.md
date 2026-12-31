@@ -21,6 +21,15 @@ Zsh の設定ファイルは次の順序で読み込まれます。
 3. `.zshrc`: 対話型シェル時に読み込み。Sheldon によるプラグイン読み込み、Starship プロンプト初期化、mise の有効化、補完、エイリアス設定などを実施
 4. `.zlogin`: ログイン完了時に読み込み。後処理やログイン時メッセージを表示
 
+## VS Code のタスクから mise 管理の CLI を実行する
+
+macOS の VS Code で `type: "process"` のタスクを実行すると、Zsh の起動ファイルを経由しません。たとえば `tuxedo` をコマンド名だけで起動するには、タスクの実行環境からその名前を解決できる必要があります。
+
+[VS Code の設定](../../editors/vscode/settings.jsonc) の `terminal.integrated.env.osx` で、既存の PATH の先頭に mise の既定の shims ディレクトリを追加します。これにより、統合ターミナルでは同名の Homebrew 版よりも mise の shim が優先されます。shim は実行時に作業ディレクトリに応じたバージョンを選びます。
+
+- `.zprofile` は引き続きログイン時の Homebrew 初期化を担当します。`.zshenv` に shims を追加すると VS Code 以外の Zsh スクリプトにも影響するため、今回は対象を VS Code に限定します。
+- 対話型 Zsh では従来どおり `.zshrc` で `mise activate zsh` を実行します。VS Code の外で非対話型シェルから確実に mise のツールを使う場合は、`mise exec -- tuxedo --version` のように明示します。
+
 ## パフォーマンスと最適化
 
 - **Sheldon による並列キャッシュ**: プラグインの読み込みは Sheldon を介して最適化され、対話シェルの起動遅延を最小限に抑えます。
