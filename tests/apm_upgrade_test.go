@@ -18,13 +18,19 @@ type apmFixture struct {
 
 func newAPMFixture(t *testing.T) apmFixture {
 	t.Helper()
+	return newAPMFixtureAt(t, "repo")
+}
+
+// checkout is relative to the fixture root; "home" is the user's HOME.
+func newAPMFixtureAt(t *testing.T, checkout string) apmFixture {
+	t.Helper()
 	root := repositoryRoot(t)
-	home, err := filepath.EvalSymlinks(t.TempDir())
+	temp, err := filepath.EvalSymlinks(t.TempDir())
 	if err != nil {
 		t.Fatal(err)
 	}
-	// Keep the checkout under HOME, where mise abbreviates display paths with "~".
-	repo := filepath.Join(home, "dotfiles")
+	home := filepath.Join(temp, "home")
+	repo := filepath.Join(temp, checkout)
 	for _, path := range []string{"mise.toml", ".mise/tasks/upgrade.toml", "setup/apm-lock.sh", "libexec/log.sh"} {
 		data, err := os.ReadFile(filepath.Join(root, path))
 		if err != nil {
@@ -86,7 +92,8 @@ func TestAPMUpgradeStopsAtTheFirstFailedStage(t *testing.T) {
 		{"", "install\nupdate\ncapture\n", "new\n", "new\n", "APM update succeeded"},
 	} {
 		t.Run("fault="+test.fault, func(t *testing.T) {
-			f := newAPMFixture(t)
+			// mise abbreviates display paths for a checkout under HOME.
+			f := newAPMFixtureAt(t, "home/dotfiles")
 			f.env["FAIL_STAGE"] = test.fault
 			out := f.task(t, "upgrade-apm", "", test.fault == "")
 			if !strings.Contains(out, test.diagnostic) {
