@@ -11,7 +11,7 @@ import (
 // Initialization preserves generated files across reruns and rejects a missing key.
 func TestFnoxInitialization(t *testing.T) {
 	if _, err := exec.LookPath("age-keygen"); err != nil {
-		t.Skip("age-keygen is required")
+		t.Fatal("age-keygen is required; run mise run test-deployment")
 	}
 	repo := repositoryRoot(t)
 	dir := t.TempDir()
@@ -37,13 +37,16 @@ func TestFnoxInitialization(t *testing.T) {
 	}
 	runCommand(t, repo, env, "bash", script)
 	assertFileContent(t, configPath, string(config))
-	assertFileContent(t, keyPath, string(key))
+	newKey, err := os.ReadFile(keyPath)
+	if err != nil || string(newKey) != string(key) {
+		t.Fatal("initialization changed the age identity")
+	}
 
 	if err := os.Remove(keyPath); err != nil {
 		t.Fatal(err)
 	}
 	command := exec.Command("bash", script)
-	command.Env = replaceEnvironment(os.Environ(), env)
+	command.Env = testEnvironment(t.TempDir(), env)
 	if err := command.Run(); err == nil {
 		t.Fatal("initialization unexpectedly succeeded without the original key")
 	}
@@ -54,10 +57,10 @@ func TestFnoxInitialization(t *testing.T) {
 // Configuration directory overrides follow fnox's precedence.
 func TestFnoxConfigDirectory(t *testing.T) {
 	if _, err := exec.LookPath("age-keygen"); err != nil {
-		t.Skip("age-keygen is required")
+		t.Fatal("age-keygen is required; run mise run test-deployment")
 	}
 	if _, err := exec.LookPath("fnox"); err != nil {
-		t.Skip("fnox is required")
+		t.Fatal("fnox is required; run mise run test-deployment")
 	}
 	for _, explicit := range []bool{false, true} {
 		name := "xdg"
@@ -91,7 +94,7 @@ func TestFnoxConfigDirectory(t *testing.T) {
 // An existing identity is reused when creating the configuration.
 func TestFnoxPreservesExistingKey(t *testing.T) {
 	if _, err := exec.LookPath("age-keygen"); err != nil {
-		t.Skip("age-keygen is required")
+		t.Fatal("age-keygen is required; run mise run test-deployment")
 	}
 	repo := repositoryRoot(t)
 	dir := t.TempDir()
@@ -128,7 +131,7 @@ func TestFnoxRejectsSymlinks(t *testing.T) {
 				mustSymlink(t, foreign, filepath.Join(dir, target))
 			}
 			command := exec.Command("bash", filepath.Join(repo, "setup", "init-fnox.sh"))
-			command.Env = replaceEnvironment(os.Environ(), map[string]string{"FNOX_CONFIG_DIR": dir})
+			command.Env = testEnvironment(t.TempDir(), map[string]string{"FNOX_CONFIG_DIR": dir})
 			if err := command.Run(); err == nil {
 				t.Fatal("initialization unexpectedly accepted a symlink")
 			}

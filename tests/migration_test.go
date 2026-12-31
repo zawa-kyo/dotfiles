@@ -1,7 +1,6 @@
 package bootstrap_test
 
 import (
-	"os"
 	"os/exec"
 	"path/filepath"
 	"testing"
@@ -58,7 +57,7 @@ func TestLegacyAPMMigrationRejectsForeignLink(t *testing.T) {
 	// Run the migration directly to inspect its failure output.
 	command := exec.Command("bash", filepath.Join(repo, miseBootstrapMigration), fixtureRepo)
 	command.Dir = repo
-	command.Env = replaceEnvironment(os.Environ(), migrationEnvironment(home))
+	command.Env = testEnvironment(home, migrationEnvironment(home))
 
 	output, err := command.CombinedOutput()
 

@@ -2,13 +2,13 @@
 #MISE hide=true
 #MISE description="Format shell files with shfmt"
 
-set -eu
+set -euo pipefail
 
 tmpfile="$(mktemp)"
 trap 'rm -f "$tmpfile"' EXIT
 
 git ls-files -z -- \
-	'*.sh' '*.bash' '*.zsh' 'bin/*' '.mise/tasks/*' \
+	'*.sh' '*.bash' 'bin/*' '.mise/tasks/*' \
 	':(exclude).mise/tasks/*.toml' |
 	while IFS= read -r -d '' file; do
 		if [ -f "$file" ]; then
@@ -17,4 +17,15 @@ git ls-files -z -- \
 	done >"$tmpfile"
 if [ -s "$tmpfile" ]; then
 	xargs -0 shfmt -w <"$tmpfile"
+fi
+
+# Zsh startup files do not have a shebang or a .zsh suffix.
+git ls-files -z -- '*.zsh' 'dotfiles/shell/terminal/.z*' |
+	while IFS= read -r -d '' file; do
+		if [ -f "$file" ]; then
+			printf '%s\0' "$file"
+		fi
+	done >"$tmpfile"
+if [ -s "$tmpfile" ]; then
+	xargs -0 shfmt -ln zsh -i 2 -w <"$tmpfile"
 fi

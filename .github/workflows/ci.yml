@@ -1,0 +1,34 @@
+name: Repository checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MISE_AUTO_INSTALL: "false"
+  MISE_AUTO_UPDATE: "false"
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        with:
+          version: "2026.12.22"
+          mise_env: ci
+          cache: false
+          install_args: --locked gitleaks hk shellcheck shfmt stylua taplo
+          env: false
+          export_path: false
+      - run: mise run check-ci
+      - name: Verify tracked files are unchanged
+        run: git diff --exit-code

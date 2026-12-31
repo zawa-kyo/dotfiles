@@ -1,7 +1,6 @@
 package bootstrap_test
 
 import (
-	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
@@ -18,7 +17,7 @@ source "$HELPER"
 printf '%s\n' "$script_dir"
 `)
 	command.Dir = repo
-	command.Env = replaceEnvironment(os.Environ(), map[string]string{
+	command.Env = testEnvironment(t.TempDir(), map[string]string{
 		"HELPER": filepath.Join(repo, "libexec", "fzf.sh"),
 	})
 
@@ -48,7 +47,7 @@ fi
 printf 'continued\n'
 `)
 	command.Dir = repo
-	command.Env = replaceEnvironment(os.Environ(), map[string]string{
+	command.Env = testEnvironment(t.TempDir(), map[string]string{
 		"HELPER": filepath.Join(repo, "libexec", "require.sh"),
 	})
 

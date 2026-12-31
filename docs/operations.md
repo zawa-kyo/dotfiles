@@ -76,7 +76,7 @@ mise bootstrap dotfiles apply --yes
 mise run test-deployment
 ```
 
-このタスクは Go による結合テストを実行します。一時的な `HOME` ディレクトリと専用の状態ディレクトリを使用し、実際の mise コマンドによるリンク配備、競合処理、再実行時の冪等性、OS 別宣言の分岐、APM および Bun のデータ移行を検証します。開発機の実環境 (ホームディレクトリ) は一切変更されません。
+このタスクは Go による結合テストを毎回実行します（キャッシュを利用したスキップは行いません）。一時的な `HOME` ディレクトリと専用の状態ディレクトリを使用し、実際の mise コマンドによるリンク配備、競合処理、再実行時の冪等性、OS 別宣言の分岐、APM および Bun のデータ移行を検証します。開発機の実環境 (ホームディレクトリ) は一切変更されません。
 
 配備や移行に関わる Go のコードを変更した場合は、データ競合や静的解析のチェックも実行します。
 
@@ -84,6 +84,17 @@ mise run test-deployment
 mise exec -- go test -race ./tests
 mise exec -- go vet ./...
 ```
+
+GitHub Actions の利用枠を抑えるため、CI は Ubuntu 24.04 (x64) のみで `mise run check-ci` を実行します。ShellCheck、Bash/Zsh の書式・構文、TOML・Lua の書式、追跡ファイルの空白・競合マーカー・端末固有パス、Gitleaks の検査に限定し、Go や Node の追加導入・配備テスト・macOS の自動実行は行いません。Bash のみの Linux では Zsh の導入は必須ではなく、Zsh が利用可能な場合に実構文検査も行います。
+
+全体検査（上記に加えて Prettier、gofmt、go vet）および配備・移行・再実行のテストは、Linux と macOS のそれぞれのローカル環境で実行します。
+
+```sh
+MISE_ENV=ci mise run check
+MISE_ENV=ci mise run test-deployment
+```
+
+検証用ツールは `MISE_ENV=ci` で読み込む `.mise/config.ci.toml` と `.mise/mise.ci.lock` で管理します。標準 bootstrap にはこの検証用 profile を追加しません。ローカルの配備テストでは一時 HOME を利用し、Homebrew、APM の実更新、外部プラグインの一括導入は行いません。静的 CI の成功は macOS の実行時動作や配備・復旧の成功を保証するものではありません。
 
 ## dotfiles の配備を解除する場合
 
@@ -114,7 +125,7 @@ mise run format
 mise run check
 ```
 
-`mise run format` は Go、Lua、Shell、JSON、JSONC、Markdown、YAML、TOML を対象に自動整形を行います。`mise run check` は hk を起点として各フォーマッタ、`go vet`、ShellCheck、Gitleaks、Git の差分などを網羅的に検査します。Git pre-commit hook ではステージ済みのファイルを対象とし、手動実行時は追跡対象ファイル全体を検査します。
+`mise run format` は Go、Lua、Shell、JSON、JSONC、Markdown、YAML、TOML を対象に自動整形を行います。`mise run check` は hk を起点として各フォーマッタ、`go vet`、ShellCheck、Gitleaks、Git の差分などを網羅的に検査します。Git pre-commit hook ではステージ済みのファイルを対象とし、手動実行時は追跡対象ファイル全体を検査します。生成される Tinycast 設定と lockfile は Prettier による自動整形・書式検査の両方から除外します。
 
 ## ドキュメント更新の判断基準
 
