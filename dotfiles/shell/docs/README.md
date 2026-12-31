@@ -21,6 +21,12 @@ Zsh の設定ファイルは次の順序で読み込まれます。
 3. `.zshrc`: 対話型シェル時に読み込み。Sheldon によるプラグイン読み込み、Starship プロンプト初期化、mise の有効化、補完、エイリアス設定などを実施
 4. `.zlogin`: ログイン完了時に読み込み。後処理やログイン時メッセージを表示
 
+## VS Code から Tuxedo を開く
+
+macOS では、[キーバインド](../../editors/vscode/keybindings.jsonc) と [ユーザータスク](../../editors/vscode/tasks.jsonc) を一緒に配備します。`todo.txt` の編集中に `Cmd+Shift+T` を押すと、`Open in Tuxedo` が現在のファイルを開きます。各プロジェクトにタスクを定義する必要はありません。
+
+`process` タスクは Zsh を起動しないため、mise の shim を `${userHome}/.local/share/mise/shims/tuxedo` で直接指定します。これにより、ほかのタスクや統合ターミナルの PATH を変更せずに済みます。mise の shims の保存先を変更した場合は、ユーザータスクの `command` も合わせて変更してください。
+
 ## パフォーマンスと最適化
 
 - **Sheldon による並列キャッシュ**: プラグインの読み込みは Sheldon を介して最適化され、対話シェルの起動遅延を最小限に抑えます。
