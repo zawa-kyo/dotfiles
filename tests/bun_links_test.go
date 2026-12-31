@@ -70,6 +70,24 @@ func TestBunRejectsForeignRuntimeDirectory(t *testing.T) {
 	}
 }
 
+func TestBunMigratesDataFromLegacyLayouts(t *testing.T) {
+	for _, layout := range []string{"previous", "legacy"} {
+		t.Run(layout, func(t *testing.T) {
+			b := newBunBins(t)
+			source := filepath.Join(b.home, layout)
+			modules := filepath.Join(source, "node_modules")
+			mustWriteFile(t, filepath.Join(modules, ".bin", "cli"), "cached", 0o755)
+			mustSymlink(t, source, b.runtime)
+
+			b.install(t, "")
+
+			assertFileContent(t, filepath.Join(b.managed, "cli"), "cached")
+			assertExactLinkTarget(t, filepath.Join(b.public, "cli"), filepath.Join(b.managed, "cli"))
+			assertPathMissing(t, modules)
+		})
+	}
+}
+
 func TestBunMigratesKnownRelativeRuntimeLinks(t *testing.T) {
 	for _, target := range []string{"declarations", "previous", "legacy"} {
 		t.Run(target, func(t *testing.T) {
