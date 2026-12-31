@@ -19,21 +19,15 @@
 
 ## References by Change Area
 
-- When changing `dotfiles/editors/nvim/`:
-  - Read `dotfiles/editors/nvim/docs/README.md` and any linked documents relevant to the change.
-- When changing `bin/`, `setup/`, `libexec/`, `mise.toml`, or `dotfiles/shell/`:
-  - Read `docs/command-model.md` and, for abbreviated input, `docs/abbreviation.md`.
-  - Follow the shared `fzf` policy outlined in the command model for scripts using `fzf`.
-- When changing `setup/homebrew/`:
-  - Read the Homebrew section in `README.md` and the relevant section of `docs/operations.md`.
-- When changing `setup/bun/`:
-  - Read the Bun section in `README.md` and the relevant section of `docs/operations.md`.
-- When changing `dotfiles/ai/`:
-  - Read the AI Tools section in `README.md`, `docs/architecture.md`, and `docs/ai-tools.md` as relevant to the change.
-- When changing setup or usage documentation:
-  - Update both `README.md` and `README-ja.md`.
-- When changing repository-wide design decisions:
-  - Update the relevant documents under `docs/`.
+| Change area                                             | Read first                                                                                                                                                          |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mise.toml`, `.mise/`, `setup/`, `dotfiles/tools/mise/` | [Platform contract](docs/architecture.md), [bootstrap design](docs/bootstrap-design.md), [operations](docs/operations.md)                                           |
+| `bin/`, `libexec/`, `dotfiles/shell/`                   | [Command model](docs/command-model.md); [abbreviations](docs/abbreviation.md) for abbreviated input; [shell guide](dotfiles/shell/docs/README.md) for shell changes |
+| `setup/homebrew/`, `setup/bun/`                         | [Operations](docs/operations.md) and the relevant user-facing README sections                                                                                       |
+| `dotfiles/ai/`, APM migration or update tasks           | [AI tools and APM](docs/ai-tools.md)                                                                                                                                |
+| `dotfiles/editors/nvim/`                                | [Neovim documentation index](dotfiles/editors/nvim/docs/README.md)                                                                                                  |
+
+Follow the command model's shared `fzf` policy for scripts using `fzf`.
 
 ## Editing Rules
 
@@ -53,28 +47,21 @@
 
 ## Verification Rules
 
-- Documentation-only changes:
-  - No automated tests required.
-  - Run `mise run format` after modifying Markdown, TOML, JSON, or JSONC files.
-- Changes under `dotfiles/editors/nvim/`:
-  - Run `mise run format` after modifying Lua or formatter-managed files.
-  - Run `:checkhealth` in `nvim` after changing plugin, provider, or runtime configuration.
-- Changes under `bin/`, `setup/`, `libexec/`, `mise.toml`, or `dotfiles/shell/`:
-  - Run `mise run format` after modifying shell, TOML, or Markdown files.
-  - Run `mise run check-shell` after modifying Bash or sh scripts.
-  - Run `mise run check` for changes that affect setup, shell startup, PATH, or published commands.
-- Changes to `setup/homebrew/Brewfile`:
-  - Run `brew bundle check --file=setup/homebrew/Brewfile`.
-- Changes under `setup/bun/`:
-  - Run `mise run install-bun`.
-  - Verify resolution with `bunx --version`.
+Use the [verification guide](docs/operations.md#検証用ツールと-ci) for the required tools and change-specific checks.
+
+- Documentation only: check formatting and affected links; deployment tests are unnecessary.
+- Code or configuration changes: use `MISE_ENV=ci mise run check` for full static checks. Run `MISE_ENV=ci mise run format` when formatting is needed.
+- Setup, migrations, shell startup, PATH, or published commands: also run `MISE_ENV=ci mise run test-deployment` in the affected target OS. Use the isolated tests, not a real installation, for automated verification.
+- Plugin, provider, and runtime configuration in Neovim: run `:checkhealth` in an appropriate test environment.
+
+CI runs `mise run check-ci` on Ubuntu only. It does not run the full checks, deployment tests, or macOS jobs. For macOS-specific manual verification and Bun/APM operations, follow the relevant runbook; do not modify the user's environment just to test a change.
 
 ## Documentation Rules
 
 - When adding new setup instructions, update both `README.md` and `README-ja.md`.
 - When adding new repository-wide design principles, update `docs/`.
 - When adding new Neovim rules, update `dotfiles/editors/nvim/docs/` and its index.
-- When agent-facing reference paths change, update `AGENTS.md`.
+- When agent-facing reference paths change, update both `AGENTS.md` and `AGENTS-ja.md`.
 
 ## Language Versions
 

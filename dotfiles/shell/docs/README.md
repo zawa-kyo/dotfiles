@@ -2,7 +2,7 @@
 
 ## 目的
 
-Zsh を中心としたターミナル環境の起動順序、プラグイン管理、プロンプト表示、高速化の工夫についてまとめます。
+Zsh の起動順序と、Zsh・Bash で共有する環境設定の役割をまとめます。macOS は Zsh、Linux の SSH 利用は Bash を基準とします。
 
 ## 主要構成
 
@@ -12,17 +12,20 @@ Zsh を中心としたターミナル環境の起動順序、プラグイン管�
 | `dotfiles/shell/sheldon/`  | Sheldon の設定 (`plugins.toml`) |
 | `dotfiles/shell/starship/` | Starship の設定およびテーマ定義 |
 
-## 起動順序とライフサイクル
+## 共通の環境設定
+
+`DIR_*`、`EDITOR`、`GHQ_ROOT` などのシェルに依存しない変数は [グローバル mise の env.toml](../../tools/mise/conf.d/env.toml) で管理します。`~/.local/bin` を PATH に加えるだけではこれらの変数や mise 管理ツールは有効になりません。対話 Bash での有効化とログイン Bash の読み込み方法は [README の Linux 手順](../../../README-ja.md#新しい-bash-セッションで-mise-を使う) を参照してください。非対話 SSH では `~/.local/bin/mise exec -- ...` を利用します。既存の Bash 起動ファイルは bootstrap によって変更されません。
+
+## Zsh の起動順序
 
 Zsh の設定ファイルは次の順序で読み込まれます。
 
-1. `.zshenv`: すべてのシェルセッションで読み込み。`$ZDOTDIR` や `XDG_*`、各種基本パス (`DIR_*`) などの環境変数を定義
-2. `.zprofile`: ログインシェル時に読み込み。PATH の基本構成や言語環境などを設定
-3. `.zshrc`: 対話型シェル時に読み込み。Sheldon によるプラグイン読み込み、Starship プロンプト初期化、mise の有効化、補完、エイリアス設定などを実施
-4. `.zlogin`: ログイン完了時に読み込み。後処理やログイン時メッセージを表示
+1. `.zshenv`: すべての Zsh セッションで読み込み。`LANG`、`TZ`、`~/.local/bin` の PATH、共通ログ関数を設定
+2. `.zprofile`: ログインシェルで読み込み。macOS の場合のみ Homebrew の環境を設定
+3. `.zshrc`: 対話シェルで読み込み。standalone mise を有効化した後、Sheldon、Starship、補完などの対話設定を反映
+4. `.zlogin`: ログイン完了時に読み込み。現在はログ出力のみ
 
 ## パフォーマンスと最適化
 
-- **Sheldon による並列キャッシュ**: プラグインの読み込みは Sheldon を介して最適化され、対話シェルの起動遅延を最小限に抑えます。
-- **mise hook の最適化**: プロンプト表示ごとのオーバーヘッドを削減するため、mise が既定で登録する `precmd` フックを解除し、ディレクトリ移動時 (`chpwd`) にのみ環境を更新する構成にしています。
-- **非同期プロンプト**: Starship による Git ステータス表示などを非同期・高効率に処理し、軽快な入力応答性を維持します。
+- 対話 Zsh では mise が既定で登録する `precmd` フックを解除し、ディレクトリ移動時 (`chpwd`) に環境を更新します。同一ディレクトリ内で mise 設定を変更した場合の手動更新は [運用手順](../../../docs/operations.md#mise) を参照してください。
+- Bash はこの Zsh 固有の処理や Sheldon のプラグインを前提としません。
