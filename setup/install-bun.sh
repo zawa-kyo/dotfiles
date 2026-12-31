@@ -98,48 +98,56 @@ upgrade_dependencies() {
   info "Bun dependencies updated successfully."
 }
 
-# Rebuild global CLI symlinks from the managed node_modules/.bin directory.
+# Compare direct targets, not the executables they may ultimately resolve to.
+points_to_any() {
+  local link="$1" target candidate
+  shift
+  [ -L "$link" ] || return 1
+  # The marker keeps command substitution from stripping newlines in a filename.
+  target="$(readlink "$link" && printf .)" || return 1
+  for candidate in "$@"; do
+    [ "$target" != "$candidate"$'\n.' ] || return 0
+  done
+  return 1
+}
+
+# Match only the absolute, same-name paths written by this and two former installers.
+is_managed_bin_link() {
+  local link="$1" managed_bin_dir="$2" repo_root="$3" name="${1##*/}"
+  points_to_any "$link" "$managed_bin_dir/$name" \
+    "$repo_root/config/tools/bun/node_modules/.bin/$name" \
+    "$repo_root/bun/node_modules/.bin/$name"
+}
+
 sync_global_bins() {
-  local managed_root
-  local managed_bin_dir
-  local existing_link
-  local resolved_link
-  local source_bin
-  local bin_name
-  local target_bin
-
-  managed_root="$(realpath "$global_dir")"
-  managed_bin_dir="$managed_root/node_modules/.bin"
-
+  local managed_bin_dir repo_root source_bin target_bin existing_link
+  managed_bin_dir="$(realpath "$global_dir")/node_modules/.bin"
+  repo_root="$(cd "$dotfiles_dir" && pwd -P)"
   [ -d "$managed_bin_dir" ] || fail "Managed Bun bin directory not found: $managed_bin_dir"
 
+  # Check every required name before pruning or publishing any link.
+  for source_bin in "$managed_bin_dir"/*; do
+    [ -e "$source_bin" ] || continue
+    target_bin="$global_bin_dir/${source_bin##*/}"
+    if [ -e "$target_bin" ] || [ -L "$target_bin" ]; then
+      is_managed_bin_link "$target_bin" "$managed_bin_dir" "$repo_root" || fail "Unmanaged Bun bin collision: $target_bin"
+    fi
+  done
+
+  # Keep correct links as-is, even on a second install. Prune only our own links.
   for existing_link in "$global_bin_dir"/*; do
-    [ -L "$existing_link" ] || continue
-    if ! resolved_link="$(realpath "$existing_link" 2>/dev/null)"; then
-      rm "$existing_link"
+    is_managed_bin_link "$existing_link" "$managed_bin_dir" "$repo_root" || continue
+    source_bin="$managed_bin_dir/${existing_link##*/}"
+    if [ -e "$source_bin" ] && points_to_any "$existing_link" "$source_bin"; then
       continue
     fi
-
-    case "$resolved_link" in
-    "$managed_root"/node_modules/*)
-      rm "$existing_link"
-      ;;
-    esac
+    rm "$existing_link"
   done
 
   for source_bin in "$managed_bin_dir"/*; do
     [ -e "$source_bin" ] || continue
-    bin_name="$(basename "$source_bin")"
-    target_bin="$global_bin_dir/$bin_name"
-
-    if [ -L "$target_bin" ]; then
-      rm "$target_bin"
-    elif [ -e "$target_bin" ]; then
-      warn "$target_bin already exists and is not a symlink. Skipping link!"
-      continue
-    fi
-
-    ln -s "$source_bin" "$target_bin"
+    target_bin="$global_bin_dir/${source_bin##*/}"
+    [ -L "$target_bin" ] || ln -s "$source_bin" "$target_bin"
   done
 
   info "Bun global binaries linked successfully."
