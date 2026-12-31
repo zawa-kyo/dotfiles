@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+printf '%s\n' "$*" >> "$BREW_CALLS"
+
+case "$1" in
+  upgrade) exit "${BREW_UPGRADE_STATUS:-0}" ;;
+  bundle)
+    # Snapshotting this machine would import an undeclared formula.
+    [ "$2" = dump ] || exit 64
+    printf 'brew "workstation-only"\n' > setup/homebrew/Brewfile
+    ;;
+  *) exit 64 ;;
+esac

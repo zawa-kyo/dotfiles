@@ -46,9 +46,19 @@
 
 ### Homebrew
 
-- 不足している Brewfile の依存関係を導入する場合は `mise run install-brew` を実行する
-- Homebrew の導入処理は `mise bootstrap` や `mise run install` に含めない
-- `brew bundle check --file=setup/homebrew/Brewfile` を実行する
+`setup/homebrew/Brewfile` は端末のインストール履歴ではなく、複数の Mac で共有したいパッケージの宣言です。
+
+- **導入**: `mise run install-brew` は `brew bundle install --no-upgrade` で不足分を導入します。`--no-upgrade` は既存パッケージの一括更新を避ける指定で、依存関係のバージョン固定ではありません。bootstrap からは実行しません。
+- **更新**: `mise run upgrade-brew` は通常の `brew upgrade` と同じ範囲を更新します。Brewfile にないパッケージも更新対象になり得ますが、Brewfile には追加しません。
+- **確認**: 宣言した依存が揃っているかは `brew bundle check --file=setup/homebrew/Brewfile` で確認します。
+
+端末側の変更を取り込みたいときだけ、リポジトリのルートで次の差分を手元で確認します。差分がある場合、`diff` の終了コードは 1 です。
+
+```sh
+brew bundle dump --file=- | diff -u setup/homebrew/Brewfile -
+```
+
+共有したい項目だけを Brewfile に手で追記します。端末専用のパッケージや非公開 tap が含まれることがあるため、出力全体をコミットしたり PR に貼り付けたりしません。
 
 ## 配備状態の確認
 

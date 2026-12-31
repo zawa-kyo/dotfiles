@@ -49,12 +49,9 @@ run = [
 ]
 
 [tasks.upgrade-brew]
-description = "Upgrade Homebrew packages and sync the tracked Brewfile"
-run = [
-  "brew upgrade",
-  "brew bundle dump --file=setup/homebrew/Brewfile --force",
-]
+description = "Upgrade installed Homebrew packages"
+run = "brew upgrade"
 
 [tasks.install-brew]
-description = "Install missing Homebrew dependencies without upgrading existing packages"
+description = "Install missing dependencies from the shared Brewfile"
 run = "brew bundle install --file=setup/homebrew/Brewfile --no-upgrade"
