@@ -72,26 +72,6 @@ func isolatedMiseEnvironment(repo, home string) map[string]string {
 	}
 }
 
-// Replace selected variables without retaining duplicate entries.
-func replaceEnvironment(base []string, replacements map[string]string) []string {
-	result := make([]string, 0, len(base)+len(replacements))
-
-	for _, entry := range base {
-		key, _, found := strings.Cut(entry, "=")
-		if found {
-			if _, replaced := replacements[key]; replaced {
-				continue
-			}
-		}
-		result = append(result, entry)
-	}
-
-	for key, value := range replacements {
-		result = append(result, key+"="+value)
-	}
-	return result
-}
-
 // Give child processes a disposable home and only the environment needed by tests.
 func testEnvironment(home string, overrides map[string]string) []string {
 	values := map[string]string{
@@ -112,7 +92,11 @@ func testEnvironment(home string, overrides map[string]string) []string {
 		"DIR_GIT_PRE_COMMIT_HOOK": filepath.Join(home, "pre-commit"),
 	}
 	maps.Copy(values, overrides)
-	return replaceEnvironment(nil, values)
+	result := make([]string, 0, len(values))
+	for name, value := range values {
+		result = append(result, name+"="+value)
+	}
+	return result
 }
 
 // Prepend one directory to the current process PATH.
