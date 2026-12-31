@@ -3,7 +3,8 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-dotfiles_dir="${1:-$(cd "$script_dir/../.." && pwd)}"
+dotfiles_dir="$(cd "$script_dir/../.." && printf '%s.' "$PWD")"
+dotfiles_dir="${1:-${dotfiles_dir%.}}"
 source "$script_dir/../../libexec/log.sh"
 source "$script_dir/path.sh"
 
@@ -17,48 +18,75 @@ cleanup_obsolete_links() {
   fi
 }
 
-# Replace the former APM directory link with a real user data directory.
+# A missing legacy directory is valid, but none of its path components may
+# be a symlink, non-directory, or inaccessible directory.
+is_legacy_apm_root() {
+  local dir="$1" repo_root="$2"
+  while [ "$dir" != "$repo_root" ]; do
+    [ ! -L "$dir" ] || return 1
+    if [ -e "$dir" ] && { [ ! -d "$dir" ] || [ ! -x "$dir" ]; }; then
+      return 1
+    fi
+    dir="${dir%/*}"
+  done
+}
+
+# Discover old data independently of the root link: a previous run may already
+# have replaced the link before its move failed.
 migrate_apm_config_dir() {
-  local source_dir="$dotfiles_dir/dotfiles/ai/apm"
-  local previous_source_dir="$dotfiles_dir/config/ai/apm"
-  local legacy_source_dir="$dotfiles_dir/packages/apm"
   local target_dir="$HOME/.apm"
-  local legacy_modules="$source_dir/apm_modules"
-  local link_target
-  local migrate_modules=false
+  local destination="$target_dir/apm_modules"
+  local source="" link_target="" managed_link=false
+  local layout dir candidate repo_root
+  repo_root="$(cd -P "$dotfiles_dir" && printf '%s.' "$PWD")"
+  repo_root="${repo_root%.}"
 
   if [ -L "$target_dir" ]; then
-    link_target="$(readlink "$target_dir")"
-    if [[ "$link_target" != /* ]]; then
-      link_target="$(dirname "$target_dir")/$link_target"
-    fi
-    if ! symlink_points_to "$target_dir" "$source_dir" &&
-      [ "$link_target" != "$previous_source_dir" ] &&
-      [ "$link_target" != "$legacy_source_dir" ]; then
-      fail "Refusing to replace an unmanaged APM symlink: $target_dir"
-    fi
+    # Preserve the exact target name, including any trailing newlines.
+    link_target="$(readlink -n "$target_dir" && printf .)"
+    link_target="${link_target%.}"
+    [[ "$link_target" = /* ]] || link_target="$HOME/$link_target"
+  elif [ -e "$target_dir" ] && { [ ! -d "$target_dir" ] || [ ! -x "$target_dir" ]; }; then
+    fail "Inspect $target_dir: expected an accessible APM directory."
+  fi
 
-    if [ -d "$previous_source_dir/apm_modules" ]; then
-      legacy_modules="$previous_source_dir/apm_modules"
-    elif [ -d "$legacy_source_dir/apm_modules" ]; then
-      legacy_modules="$legacy_source_dir/apm_modules"
+  for layout in dotfiles/ai/apm config/ai/apm packages/apm; do
+    dir="$dotfiles_dir/$layout"
+    candidate="$dir/apm_modules"
+    if ! is_legacy_apm_root "$repo_root/$layout" "$repo_root"; then
+      fail "Inspect $dir (APM root $target_dir): expected an accessible legacy directory without symlinks; nothing moved."
     fi
-    [ -d "$legacy_modules" ] && migrate_modules=true
+    if [ -n "$link_target" ] && { [ "$link_target" = "$dir" ] || [ "$link_target" = "$repo_root/$layout" ] || [ "$target_dir" -ef "$dir" ]; }; then
+      managed_link=true
+    fi
+    [ -e "$candidate" ] || [ -L "$candidate" ] || continue
+    if [ -L "$candidate" ] || [ ! -d "$candidate" ] || [ ! -x "$candidate" ]; then
+      fail "Inspect $candidate: expected an accessible real directory in the legacy layout; nothing moved."
+    fi
+    if [ -n "$source" ]; then
+      fail "Inspect both legacy module directories before retrying: $source and $candidate."
+    fi
+    source="$candidate"
+  done
+
+  if [ -n "$link_target" ]; then
+    [ "$managed_link" = true ] || fail "Inspect unmanaged APM link $target_dir -> $link_target; refusing to replace it."
+    # Under a known root link, destination is an alias of a source, not a second module tree.
     rm "$target_dir" || fail "Failed to remove the legacy APM symlink: $target_dir"
-    info "Removed legacy APM directory symlink: $target_dir"
-  elif [ -e "$target_dir" ] && [ ! -d "$target_dir" ]; then
-    fail "APM path exists and is not a directory: $target_dir"
+  elif [ -e "$destination" ] || [ -L "$destination" ]; then
+    if [ -L "$destination" ] || [ ! -d "$destination" ] || [ ! -x "$destination" ]; then
+      fail "Inspect $destination: expected an accessible real modules directory; nothing moved."
+    fi
+    [ -z "$source" ] || fail "Inspect both $source and $destination before retrying; refusing to merge them."
   fi
 
   if [ ! -d "$target_dir" ]; then
     mkdir -p "$target_dir" || fail "Failed to create APM directory: $target_dir"
     info "Created directory: $target_dir"
   fi
-
-  if [ "$migrate_modules" = true ]; then
-    [ ! -e "$target_dir/apm_modules" ] || fail "Refusing to replace existing APM modules: $target_dir/apm_modules"
-    mv "$legacy_modules" "$target_dir/apm_modules" || fail "Failed to migrate APM modules"
-    info "Migrated APM modules: $target_dir/apm_modules"
+  if [ -n "$source" ]; then
+    mv "$source" "$destination" || fail "Failed to move $source to $destination. Inspect both paths, then retry."
+    info "Migrated APM modules: $destination"
   fi
 }
 
@@ -85,7 +113,7 @@ cleanup_legacy_skill_links() {
       fi
 
       if [ ! -e "$skill_path" ] ||
-        { [ ! -d "$dir_skills/$(basename "$skill_path")" ] && [ ! -d "$legacy_dir_skills/$(basename "$skill_path")" ]; }; then
+        { [ ! -d "$dir_skills/${skill_path##*/}" ] && [ ! -d "$legacy_dir_skills/${skill_path##*/}" ]; }; then
         rm -f "$skill_path"
         info "Removed stale skill symlink: $skill_path"
       fi
@@ -124,7 +152,8 @@ cleanup_legacy_command_wrappers() {
       fi
 
       [ -L "$file" ] || continue
-      link_target="$(readlink "$file")"
+      link_target="$(readlink -n "$file" && printf .)"
+      link_target="${link_target%.}"
       case "$link_target" in
       "$legacy_tasks_dir"/*)
         rm -f "$file"
@@ -167,8 +196,8 @@ cleanup_legacy_git_hook() {
   fi
 }
 
+migrate_apm_config_dir
 cleanup_obsolete_links
 cleanup_legacy_skill_links
 cleanup_legacy_command_wrappers
 cleanup_legacy_git_hook
-migrate_apm_config_dir
