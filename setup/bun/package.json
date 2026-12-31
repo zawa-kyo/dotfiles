@@ -1,8 +1,8 @@
 {
   "dependencies": {
-    "@anthropic-ai/claude-code": "^2.1.351",
-    "@google/gemini-cli": "^0.74.0",
-    "@openai/codex": "^0.178.0",
-    "typescript": "^7.0.2"
+    "@anthropic-ai/claude-code": "^2.1.353",
+    "@google/gemini-cli": "^0.74.1",
+    "@openai/codex": "^0.179.0",
+    "typescript": "^7.1.2"
   }
 }

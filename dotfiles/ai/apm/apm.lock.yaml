@@ -1,6 +1,6 @@
 lockfile_version: '4'
-generated_at: '2026-12-27T14:05:29.737796+00:00'
-apm_version: 1.0.0
+generated_at: '2026-12-31T02:03:26.629780+00:00'
+apm_version: 1.0.1
 manifest_targets: []
 dependencies:
 - repo_url: ayghri/i-have-adhd
@@ -65,7 +65,7 @@ dependencies:
 - repo_url: mattpocock/skills
   name: grilling
   host: github.com
-  resolved_commit: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
+  resolved_commit: 558baad362af1352fb24c7998d758ba15ed8d581
   version: unknown
   virtual_path: skills/productivity/grilling
   is_virtual: true
@@ -119,10 +119,10 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: zawa-kyo-skills
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: 0.1.0
   package_type: apm_package
-  content_hash: sha256:344db89ed5eaca332df81c0d41714c6a9b56461727b77ed2a4deed0ea1c6f51c
+  content_hash: sha256:9695befb4e1a8ed98507acc19949308bf4f1afb901374e25383f4bfcfa9a7a5e
   package_targets:
   - agent-skills
   carried_licenses:
@@ -183,8 +183,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: bootstrap-repo-docs
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
-  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
+  resolved_ref: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: unknown
   virtual_path: dev/bootstrap-repo-docs
   is_virtual: true
@@ -219,8 +219,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: guide-automated-tests
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
-  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
+  resolved_ref: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: 0.1.0
   virtual_path: dev/guide-automated-tests
   is_virtual: true
@@ -291,8 +291,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: review-essential-code
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
-  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
+  resolved_ref: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: 0.1.0
   virtual_path: dev/review-essential-code
   is_virtual: true
@@ -332,8 +332,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: suggest-commit-messages
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
-  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
+  resolved_ref: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: unknown
   virtual_path: dev/suggest-commit-messages
   is_virtual: true
@@ -368,8 +368,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: challenge-completed-work
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
-  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
+  resolved_ref: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: unknown
   virtual_path: thinking/challenge-completed-work
   is_virtual: true
@@ -404,8 +404,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: compare-distinct-approaches
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
-  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
+  resolved_ref: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: unknown
   virtual_path: thinking/compare-distinct-approaches
   is_virtual: true
@@ -440,8 +440,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: coordinate-independent-reviews
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
-  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
+  resolved_ref: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: unknown
   virtual_path: thinking/coordinate-independent-reviews
   is_virtual: true
@@ -476,8 +476,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: refine-developing-reasoning
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
-  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
+  resolved_ref: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: unknown
   virtual_path: thinking/refine-developing-reasoning
   is_virtual: true
@@ -512,8 +512,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: edit-existing-document
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
-  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
+  resolved_ref: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: 0.1.0
   virtual_path: writing/edit-existing-document
   is_virtual: true
@@ -552,8 +552,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: revise-english-writing
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
-  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
+  resolved_ref: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: 0.1.0
   virtual_path: writing/revise-english-writing
   is_virtual: true
@@ -592,8 +592,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: revise-japanese-writing
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
-  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
+  resolved_ref: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: unknown
   virtual_path: writing/revise-japanese-writing
   is_virtual: true
@@ -632,8 +632,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: rewrite-final-plan
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
-  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
+  resolved_ref: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: unknown
   virtual_path: writing/rewrite-final-plan
   is_virtual: true
@@ -668,8 +668,8 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: summarize-discussion-coherently
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
-  resolved_ref: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
+  resolved_ref: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: unknown
   virtual_path: writing/summarize-discussion-coherently
   is_virtual: true
@@ -689,14 +689,14 @@ dependencies:
   - .claude/skills/summarize-discussion-coherently/agents/openai.yaml
   deployed_file_hashes:
     .agents/skills/summarize-discussion-coherently/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
-    .agents/skills/summarize-discussion-coherently/SKILL-ja.md: sha256:f5c8fd2f24ae92e8f6db78d429b0124dc3db7eaa839ceaadfdb34fdc6401e7da
-    .agents/skills/summarize-discussion-coherently/SKILL.md: sha256:f17865cdd9025160273239302064756681bbd1842dfdf844a8c04f2f39ce0712
-    .agents/skills/summarize-discussion-coherently/agents/openai.yaml: sha256:d8b4fa573c0d10634b26093f2b292a9fa3577ed0d372ca15eecfa01f4e670989
+    .agents/skills/summarize-discussion-coherently/SKILL-ja.md: sha256:6cf3c9f094be9912a3f723d3a0a14078f02b7f530f7b7b9c97219968039c0240
+    .agents/skills/summarize-discussion-coherently/SKILL.md: sha256:a64cef8b872aa0845c04eb5bdd809471eda1d543abd8dd32c58a9295365a8f6c
+    .agents/skills/summarize-discussion-coherently/agents/openai.yaml: sha256:b39f8650c318ac030cac68802a285e6d233bf304e15ed19293c6fe05f3ac699e
     .claude/skills/summarize-discussion-coherently/LICENSE: sha256:a18e1b1dad67d6193b644b9220c970db0d3e2865d08ecfd3f7bb2f7091b51fd1
-    .claude/skills/summarize-discussion-coherently/SKILL-ja.md: sha256:f5c8fd2f24ae92e8f6db78d429b0124dc3db7eaa839ceaadfdb34fdc6401e7da
-    .claude/skills/summarize-discussion-coherently/SKILL.md: sha256:f17865cdd9025160273239302064756681bbd1842dfdf844a8c04f2f39ce0712
-    .claude/skills/summarize-discussion-coherently/agents/openai.yaml: sha256:d8b4fa573c0d10634b26093f2b292a9fa3577ed0d372ca15eecfa01f4e670989
-  content_hash: sha256:49e13fadad374a757b0360d4da43a7faf49c93586fe0b872820eebcfec86d8be
+    .claude/skills/summarize-discussion-coherently/SKILL-ja.md: sha256:6cf3c9f094be9912a3f723d3a0a14078f02b7f530f7b7b9c97219968039c0240
+    .claude/skills/summarize-discussion-coherently/SKILL.md: sha256:a64cef8b872aa0845c04eb5bdd809471eda1d543abd8dd32c58a9295365a8f6c
+    .claude/skills/summarize-discussion-coherently/agents/openai.yaml: sha256:b39f8650c318ac030cac68802a285e6d233bf304e15ed19293c6fe05f3ac699e
+  content_hash: sha256:17e8b5cc4fb1f6935b7aec5fc208169b32b717a3e6fd6fbcfdeb44aa33453be6
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -745,7 +745,7 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: guide-e2e-tests
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: 0.1.0
   virtual_path: dev/guide-e2e-tests
   is_virtual: true
@@ -808,7 +808,7 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: guide-integration-tests
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: 0.1.0
   virtual_path: dev/guide-integration-tests
   is_virtual: true
@@ -871,7 +871,7 @@ dependencies:
 - repo_url: zawa-kyo/skills
   name: guide-unit-tests
   host: github.com
-  resolved_commit: f1f9a404fc5f52493fde260af5f9a66f459768ab
+  resolved_commit: 6b936f6fd875ad036934c98e311e1f559b45fa86
   version: 0.1.0
   virtual_path: dev/guide-unit-tests
   is_virtual: true
@@ -2155,7 +2155,7 @@ deployments:
   owners:
   - zawa-kyo/skills/writing/summarize-discussion-coherently
   active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
-  content_hash: sha256:f5c8fd2f24ae92e8f6db78d429b0124dc3db7eaa839ceaadfdb34fdc6401e7da
+  content_hash: sha256:6cf3c9f094be9912a3f723d3a0a14078f02b7f530f7b7b9c97219968039c0240
 - kind: project-relative
   target: claude
   value: .claude/skills/summarize-discussion-coherently/SKILL.md
@@ -2164,7 +2164,7 @@ deployments:
   owners:
   - zawa-kyo/skills/writing/summarize-discussion-coherently
   active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
-  content_hash: sha256:f17865cdd9025160273239302064756681bbd1842dfdf844a8c04f2f39ce0712
+  content_hash: sha256:a64cef8b872aa0845c04eb5bdd809471eda1d543abd8dd32c58a9295365a8f6c
 - kind: project-relative
   target: claude
   value: .claude/skills/summarize-discussion-coherently/agents/openai.yaml
@@ -2173,7 +2173,7 @@ deployments:
   owners:
   - zawa-kyo/skills/writing/summarize-discussion-coherently
   active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
-  content_hash: sha256:d8b4fa573c0d10634b26093f2b292a9fa3577ed0d372ca15eecfa01f4e670989
+  content_hash: sha256:b39f8650c318ac030cac68802a285e6d233bf304e15ed19293c6fe05f3ac699e
 - kind: project-relative
   target: codex
   value: .agents/skills/bootstrap-repo-docs
@@ -3397,7 +3397,7 @@ deployments:
   owners:
   - zawa-kyo/skills/writing/summarize-discussion-coherently
   active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
-  content_hash: sha256:f5c8fd2f24ae92e8f6db78d429b0124dc3db7eaa839ceaadfdb34fdc6401e7da
+  content_hash: sha256:6cf3c9f094be9912a3f723d3a0a14078f02b7f530f7b7b9c97219968039c0240
 - kind: project-relative
   target: codex
   value: .agents/skills/summarize-discussion-coherently/SKILL.md
@@ -3406,7 +3406,7 @@ deployments:
   owners:
   - zawa-kyo/skills/writing/summarize-discussion-coherently
   active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
-  content_hash: sha256:f17865cdd9025160273239302064756681bbd1842dfdf844a8c04f2f39ce0712
+  content_hash: sha256:a64cef8b872aa0845c04eb5bdd809471eda1d543abd8dd32c58a9295365a8f6c
 - kind: project-relative
   target: codex
   value: .agents/skills/summarize-discussion-coherently/agents/openai.yaml
@@ -3415,4 +3415,4 @@ deployments:
   owners:
   - zawa-kyo/skills/writing/summarize-discussion-coherently
   active_owner: zawa-kyo/skills/writing/summarize-discussion-coherently
-  content_hash: sha256:d8b4fa573c0d10634b26093f2b292a9fa3577ed0d372ca15eecfa01f4e670989
+  content_hash: sha256:b39f8650c318ac030cac68802a285e6d233bf304e15ed19293c6fe05f3ac699e
