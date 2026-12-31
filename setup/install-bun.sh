@@ -2,13 +2,17 @@
 
 set -euo pipefail
 
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-dotfiles_dir="$(cd "$script_dir/.." && pwd)"
+# Keep the utility terminator separate from any newlines in directory names.
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd && printf .)"
+script_dir="${script_dir%$'\n.'}"
+dotfiles_dir="$(cd "$script_dir/.." && pwd && printf .)"
+dotfiles_dir="${dotfiles_dir%$'\n.'}"
 bun_dir="${DIR_BUN_SOURCE:-$dotfiles_dir/setup/bun}"
 previous_bun_dir="${DIR_BUN_PREVIOUS_SOURCE:-$dotfiles_dir/config/tools/bun}"
 legacy_bun_dir="${DIR_BUN_LEGACY_SOURCE:-$dotfiles_dir/packages/bun}"
 global_dir="${DIR_BUN_GLOBAL:-$HOME/.bun/install/global}"
-global_parent_dir="$(dirname "$global_dir")"
+global_parent_dir="$(dirname "$global_dir" && printf .)"
+global_parent_dir="${global_parent_dir%$'\n.'}"
 global_bin_dir="${DIR_BUN_BIN:-$HOME/.bun/bin}"
 
 source "$script_dir/../libexec/log.sh"
@@ -23,7 +27,6 @@ ensure_bun_dir() {
 
 # Replace the legacy source link with a real Bun runtime directory.
 prepare_global_dir() {
-  local global_real_dir
   local link_target
   local modules_dir="$bun_dir/node_modules"
   local migrate_modules=false
@@ -31,12 +34,12 @@ prepare_global_dir() {
   mkdir -p "$global_parent_dir" "$global_bin_dir"
 
   if [ -L "$global_dir" ]; then
-    link_target="$(readlink "$global_dir")"
+    link_target="$(readlink -n "$global_dir" && printf .)"
+    link_target="${link_target%.}"
     if [[ "$link_target" != /* ]]; then
-      link_target="$(dirname "$global_dir")/$link_target"
+      link_target="$global_parent_dir/$link_target"
     fi
-    global_real_dir="$(realpath "$global_dir" 2>/dev/null || true)"
-    if [ "$global_real_dir" != "$(realpath "$bun_dir")" ] &&
+    if [ ! "$global_dir" -ef "$bun_dir" ] &&
       [ "$link_target" != "$previous_bun_dir" ] &&
       [ "$link_target" != "$legacy_bun_dir" ]; then
       fail "Refusing to replace an unmanaged Bun symlink: $global_dir"
@@ -61,8 +64,7 @@ prepare_global_dir() {
     fi
   fi
 
-  if [ -L "$modules_dir" ] && [ -e "$global_dir/node_modules" ] &&
-    [ "$(realpath "$modules_dir")" = "$(realpath "$global_dir/node_modules")" ]; then
+  if [ -L "$modules_dir" ] && [ "$modules_dir" -ef "$global_dir/node_modules" ]; then
     migrate_modules=false
   elif [ -d "$modules_dir" ]; then
     migrate_modules=true
@@ -98,48 +100,58 @@ upgrade_dependencies() {
   info "Bun dependencies updated successfully."
 }
 
-# Rebuild global CLI symlinks from the managed node_modules/.bin directory.
+# Compare direct targets, not the executables they may ultimately resolve to.
+points_to_any() {
+  local link="$1" target candidate
+  shift
+  [ -L "$link" ] || return 1
+  # The marker keeps command substitution from stripping newlines in a filename.
+  target="$(readlink -n "$link" && printf .)" || return 1
+  for candidate in "$@"; do
+    [ "$target" != "$candidate." ] || return 0
+  done
+  return 1
+}
+
+# Match only the absolute, same-name paths written by this and two former installers.
+is_managed_bin_link() {
+  local link="$1" managed_bin_dir="$2" repo_root="$3" name="${1##*/}"
+  points_to_any "$link" "$managed_bin_dir/$name" \
+    "$repo_root/config/tools/bun/node_modules/.bin/$name" \
+    "$repo_root/bun/node_modules/.bin/$name"
+}
+
 sync_global_bins() {
-  local managed_root
-  local managed_bin_dir
-  local existing_link
-  local resolved_link
-  local source_bin
-  local bin_name
-  local target_bin
-
-  managed_root="$(realpath "$global_dir")"
-  managed_bin_dir="$managed_root/node_modules/.bin"
-
+  local managed_bin_dir repo_root source_bin target_bin existing_link
+  managed_bin_dir="$(realpath "$global_dir" && printf .)"
+  managed_bin_dir="${managed_bin_dir%$'\n.'}/node_modules/.bin"
+  repo_root="$(cd "$dotfiles_dir" && pwd -P && printf .)"
+  repo_root="${repo_root%$'\n.'}"
   [ -d "$managed_bin_dir" ] || fail "Managed Bun bin directory not found: $managed_bin_dir"
 
+  # Check every required name before pruning or publishing any link.
+  for source_bin in "$managed_bin_dir"/*; do
+    [ -e "$source_bin" ] || continue
+    target_bin="$global_bin_dir/${source_bin##*/}"
+    if [ -e "$target_bin" ] || [ -L "$target_bin" ]; then
+      is_managed_bin_link "$target_bin" "$managed_bin_dir" "$repo_root" || fail "Unmanaged Bun bin collision: $target_bin"
+    fi
+  done
+
+  # Keep correct links as-is, even on a second install. Prune only our own links.
   for existing_link in "$global_bin_dir"/*; do
-    [ -L "$existing_link" ] || continue
-    if ! resolved_link="$(realpath "$existing_link" 2>/dev/null)"; then
-      rm "$existing_link"
+    is_managed_bin_link "$existing_link" "$managed_bin_dir" "$repo_root" || continue
+    source_bin="$managed_bin_dir/${existing_link##*/}"
+    if [ -e "$source_bin" ] && points_to_any "$existing_link" "$source_bin"; then
       continue
     fi
-
-    case "$resolved_link" in
-    "$managed_root"/node_modules/*)
-      rm "$existing_link"
-      ;;
-    esac
+    rm "$existing_link"
   done
 
   for source_bin in "$managed_bin_dir"/*; do
     [ -e "$source_bin" ] || continue
-    bin_name="$(basename "$source_bin")"
-    target_bin="$global_bin_dir/$bin_name"
-
-    if [ -L "$target_bin" ]; then
-      rm "$target_bin"
-    elif [ -e "$target_bin" ]; then
-      warn "$target_bin already exists and is not a symlink. Skipping link!"
-      continue
-    fi
-
-    ln -s "$source_bin" "$target_bin"
+    target_bin="$global_bin_dir/${source_bin##*/}"
+    [ -L "$target_bin" ] || ln -s "$source_bin" "$target_bin"
   done
 
   info "Bun global binaries linked successfully."
