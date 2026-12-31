@@ -6,11 +6,12 @@ run = [{ task = "upgrade-mise-tools" }, { task = "upgrade-nvim-plugins" }]
 
 [upgrade-apm]
 description = "Update apm-managed AI skills and lock file"
-run = [
-  "mise -C ~ install apm",
-  "mise -C ~ exec -- apm update -g --yes",
-  "mise bootstrap dotfiles add --yes ~/.apm/apm.lock.yaml",
-]
+run = "bash setup/apm-lock.sh upgrade"
+
+[capture-apm-lock]
+raw = true
+description = "Review and capture a previously successful APM update without resolving again"
+run = "bash setup/apm-lock.sh capture"
 
 [upgrade-bun]
 description = "Update Bun global packages to their latest versions"

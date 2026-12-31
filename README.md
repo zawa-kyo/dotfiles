@@ -140,6 +140,10 @@ That directory contains small CLI tools for daily workflows, such as Git operati
 
 The deployed global mise configuration enables automatic updates. mise periodically checks for new releases before running eligible interactive commands. Set `MISE_AUTO_UPDATE=false` temporarily if you wish to suppress this behavior.
 
+### APM updates
+
+`mise run upgrade-apm` updates the deployed skills, then captures the generated lock. If only capture failed, keep the revision printed after the successful update and run `mise run capture-apm-lock` to review the diff without updating again. A different runtime lock also blocks a real dotfiles apply, even when targeting an unrelated file. Do not discard it to make setup pass. See the [APM recovery guide](docs/ai-tools.md#更新の失敗と復旧).
+
 ### Bun Global Packages
 
 The repository tracks Bun's global `package.json`, `bun.lock`, and `bunfig.toml` under `setup/bun/`.
