@@ -62,7 +62,7 @@ func TestBashMiseEnvironment(t *testing.T) {
 
 // :! and :terminal must both use the default shell, not a hard-coded zsh.
 func TestNeovimExternalShell(t *testing.T) {
-	cases := map[string]string{"without SHELL, use sh": ""}
+	cases := map[string]string{"without SHELL, external commands still work": ""}
 	if runtime.GOOS == "darwin" {
 		cases["macOS Zsh"] = "/bin/zsh"
 	} else {

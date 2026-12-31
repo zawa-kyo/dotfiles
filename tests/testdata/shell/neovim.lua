@@ -1,6 +1,7 @@
 -- Exercise the commands as users invoke them, without bootstrapping plugins.
+local default_shell = vim.o.shell
 dofile("dotfiles/editors/nvim/lua/config/options.lua")
-assert(vim.o.shell == (vim.env.SHELL or "sh"), "unexpected shell: " .. vim.o.shell)
+assert(vim.o.shell == default_shell, "unexpected shell: " .. vim.o.shell)
 
 vim.cmd([[silent !printf command-ok > "$HOME/command.out"]])
 assert(vim.v.shell_error == 0, ":! failed")

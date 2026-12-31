@@ -308,19 +308,40 @@ func TestLegacyAPMLinkMigration(t *testing.T) {
 	assertLink(t, filepath.Join(target, "apm.yml"), filepath.Join(repo, "dotfiles", "ai", "apm", "apm.yml"))
 }
 
-// Verification-only tools do not enter normal machine setup.
+// Deployment-only tools and Linux lint tools require an explicit verification profile.
 func TestVerificationProfileIsOptIn(t *testing.T) {
-	repo := repositoryRoot(t)
-	home := t.TempDir()
+	for _, tc := range []struct {
+		name      string
+		profile   string
+		wantTools map[string]bool
+	}{
+		{
+			name: "normal setup",
+			// Normal macOS setup already provides the lint tools.
+			wantTools: map[string]bool{"fnox": false, "shellcheck": runtime.GOOS == "darwin"},
+		},
+		{
+			name:      "verification setup",
+			profile:   "ci",
+			wantTools: map[string]bool{"fnox": true, "shellcheck": true},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			output := runMise(t, repositoryRoot(t), t.TempDir(), map[string]string{
+				"MISE_ENV": tc.profile, "MISE_OFFLINE": "true",
+			}, "ls", "--current", "--json")
 
-	normal := runMise(t, repo, home, nil, "config", "ls")
-	if strings.Contains(normal, "config.ci.toml") {
-		t.Fatal("normal setup loaded verification-only configuration")
-	}
-
-	verification := runMise(t, repo, home, map[string]string{"MISE_ENV": "ci"}, "config", "ls")
-	if !strings.Contains(verification, "config.ci.toml") {
-		t.Fatal("CI profile did not load verification-only configuration")
+			var tools map[string]json.RawMessage
+			if err := json.Unmarshal([]byte(output), &tools); err != nil {
+				t.Fatalf("decode requested tools: %v\n%s", err, output)
+			}
+			for tool, want := range tc.wantTools {
+				_, requested := tools[tool]
+				if requested != want {
+					t.Errorf("%s requested = %t; want %t", tool, requested, want)
+				}
+			}
+		})
 	}
 }
 

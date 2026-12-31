@@ -3,7 +3,8 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-dotfiles_dir="${1:-$(cd "$script_dir/../.." && pwd)}"
+dotfiles_dir="$(cd "$script_dir/../.." && printf '%s.' "$PWD")"
+dotfiles_dir="${1:-${dotfiles_dir%.}}"
 source "$script_dir/../../libexec/log.sh"
 source "$script_dir/path.sh"
 
@@ -26,7 +27,7 @@ is_legacy_apm_root() {
     if [ -e "$dir" ] && { [ ! -d "$dir" ] || [ ! -x "$dir" ]; }; then
       return 1
     fi
-    dir="$(dirname "$dir")"
+    dir="${dir%/*}"
   done
 }
 
@@ -37,10 +38,13 @@ migrate_apm_config_dir() {
   local destination="$target_dir/apm_modules"
   local source="" link_target="" managed_link=false
   local layout dir candidate repo_root
-  repo_root="$(cd "$dotfiles_dir" && pwd -P)"
+  repo_root="$(cd -P "$dotfiles_dir" && printf '%s.' "$PWD")"
+  repo_root="${repo_root%.}"
 
   if [ -L "$target_dir" ]; then
-    link_target="$(readlink "$target_dir")"
+    # Preserve the exact target name, including any trailing newlines.
+    link_target="$(readlink -n "$target_dir" && printf .)"
+    link_target="${link_target%.}"
     [[ "$link_target" = /* ]] || link_target="$HOME/$link_target"
   elif [ -e "$target_dir" ] && { [ ! -d "$target_dir" ] || [ ! -x "$target_dir" ]; }; then
     fail "Inspect $target_dir: expected an accessible APM directory."
@@ -109,7 +113,7 @@ cleanup_legacy_skill_links() {
       fi
 
       if [ ! -e "$skill_path" ] ||
-        { [ ! -d "$dir_skills/$(basename "$skill_path")" ] && [ ! -d "$legacy_dir_skills/$(basename "$skill_path")" ]; }; then
+        { [ ! -d "$dir_skills/${skill_path##*/}" ] && [ ! -d "$legacy_dir_skills/${skill_path##*/}" ]; }; then
         rm -f "$skill_path"
         info "Removed stale skill symlink: $skill_path"
       fi
@@ -148,7 +152,8 @@ cleanup_legacy_command_wrappers() {
       fi
 
       [ -L "$file" ] || continue
-      link_target="$(readlink "$file")"
+      link_target="$(readlink -n "$file" && printf .)"
+      link_target="${link_target%.}"
       case "$link_target" in
       "$legacy_tasks_dir"/*)
         rm -f "$file"

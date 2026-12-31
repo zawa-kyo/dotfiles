@@ -9,7 +9,7 @@ import (
 )
 
 type bunBins struct {
-	home, repo, managed, public string
+	home, repo, runtime, managed, public string
 }
 
 func newBunBins(t *testing.T) bunBins {
@@ -27,11 +27,12 @@ func newBunBins(t *testing.T) bunBins {
 		mustWriteFile(t, filepath.Join(home, "declarations", file), "", 0o644)
 	}
 	mustWriteFile(t, filepath.Join(home, "stub", "bun"), "#!/bin/sh\nexit 0\n", 0o755)
-	return bunBins{home, repo, filepath.Join(home, "global", "node_modules", ".bin"), filepath.Join(home, "bin")}
+	runtime := filepath.Join(home, "global")
+	return bunBins{home, repo, runtime, filepath.Join(runtime, "node_modules", ".bin"), filepath.Join(home, "bin")}
 }
 
 // Run the real installer; only Bun's dependency installation is stubbed.
-func (b bunBins) install(t *testing.T, wantCollision string) {
+func (b bunBins) install(t *testing.T, wantError string) {
 	t.Helper()
 	cmd := exec.Command("bash", filepath.Join(b.repo, "setup", "install-bun.sh"))
 	cmd.Env = testEnvironment(b.home, map[string]string{
@@ -39,71 +40,172 @@ func (b bunBins) install(t *testing.T, wantCollision string) {
 		"DIR_BUN_SOURCE":          filepath.Join(b.home, "declarations"),
 		"DIR_BUN_PREVIOUS_SOURCE": filepath.Join(b.home, "previous"),
 		"DIR_BUN_LEGACY_SOURCE":   filepath.Join(b.home, "legacy"),
-		"DIR_BUN_GLOBAL":          filepath.Join(b.home, "global"),
+		"DIR_BUN_GLOBAL":          b.runtime,
 		"DIR_BUN_BIN":             b.public,
 	})
 	out, err := cmd.CombinedOutput()
-	if wantCollision == "" {
+	if wantError == "" {
 		if err != nil {
 			t.Fatalf("install: %v\n%s", err, out)
 		}
-	} else if err == nil || !strings.Contains(string(out), "Unmanaged Bun bin collision: "+wantCollision) {
-		t.Fatalf("want a nonzero exit naming collision %s, got %v\n%s", wantCollision, err, out)
+	} else if err == nil || !strings.Contains(string(out), wantError) {
+		t.Fatalf("want a nonzero exit reporting %q, got %v\n%s", wantError, err, out)
 	}
 }
 
+func TestBunRejectsForeignRuntimeDirectory(t *testing.T) {
+	for _, name := range []string{"declarations", "previous", "legacy"} {
+		t.Run(name, func(t *testing.T) {
+			b := newBunBins(t)
+			foreign := filepath.Join(b.home, name) + "\n"
+			marker := filepath.Join(foreign, "user-data")
+			mustWriteFile(t, marker, "mine", 0o644)
+			mustSymlink(t, foreign, b.runtime)
+
+			b.install(t, "Refusing to replace an unmanaged Bun symlink: "+b.runtime)
+
+			assertExactLinkTarget(t, b.runtime, foreign)
+			assertFileContent(t, marker, "mine")
+		})
+	}
+}
+
+func TestBunMigratesKnownRelativeRuntimeLinks(t *testing.T) {
+	for _, target := range []string{"declarations", "previous", "legacy"} {
+		t.Run(target, func(t *testing.T) {
+			b := newBunBins(t)
+			// The previous and legacy links can be dangling after a checkout changes.
+			mustSymlink(t, target, b.runtime)
+			oldCLI := filepath.Join(b.home, "declarations", "node_modules", ".bin", "cli")
+			mustWriteFile(t, oldCLI, "cached", 0o755)
+
+			b.install(t, "")
+
+			assertPathMissing(t, oldCLI)
+			assertFileContent(t, filepath.Join(b.managed, "cli"), "cached")
+			assertExactLinkTarget(t, filepath.Join(b.public, "cli"), filepath.Join(b.managed, "cli"))
+		})
+	}
+}
+
+func TestBunRejectsDistinctModuleTrees(t *testing.T) {
+	b := newBunBins(t)
+	runtimeModules := filepath.Join(b.runtime, "node_modules")
+	foreignModules := runtimeModules + "\n"
+	sourceModules := filepath.Join(b.home, "declarations", "node_modules")
+	runtimeCLI := filepath.Join(b.managed, "cli")
+	foreignMarker := filepath.Join(foreignModules, "user-data")
+	mustWriteFile(t, runtimeCLI, "installed", 0o755)
+	mustWriteFile(t, foreignMarker, "mine", 0o644)
+	mustSymlink(t, foreignModules, sourceModules)
+
+	b.install(t, "Refusing to replace existing Bun modules: "+runtimeModules)
+
+	assertExactLinkTarget(t, sourceModules, foreignModules)
+	assertFileContent(t, runtimeCLI, "installed")
+	assertFileContent(t, foreignMarker, "mine")
+}
+
+func TestBunPublishesBinsFromExactRuntimePath(t *testing.T) {
+	b := newBunBins(t)
+	foreignCLI := filepath.Join(b.managed, "foreign")
+	mustWriteFile(t, foreignCLI, "mine", 0o755)
+	b.runtime += "\n"
+	b.managed = filepath.Join(b.runtime, "node_modules", ".bin")
+	managedCLI := filepath.Join(b.managed, "cli")
+	mustWriteFile(t, managedCLI, "installed", 0o755)
+
+	b.install(t, "")
+
+	assertExactLinkTarget(t, filepath.Join(b.public, "cli"), managedCLI)
+	assertPathMissing(t, filepath.Join(b.public, "foreign"))
+	assertFileContent(t, foreignCLI, "mine")
+}
+
 func TestBunBinCollisionAbortsBeforePruningOrPublishing(t *testing.T) {
-	for _, kind := range []string{"live link", "dangling link", "relative link", "directory alias", "different command", "unproven layout", "trailing newline", "file", "directory"} {
+	b := newBunBins(t)
+	// A would be pruned and B published if the installer modified links before checking Z.
+	stale := filepath.Join(b.public, "A")
+	fresh := filepath.Join(b.public, "B")
+	collision := filepath.Join(b.public, "Z")
+	foreign := filepath.Join(b.home, "foreign")
+	mustSymlink(t, filepath.Join(b.managed, "A"), stale)
+	mustWriteFile(t, filepath.Join(b.managed, "B"), "new", 0o755)
+	mustWriteFile(t, filepath.Join(b.managed, "Z"), "new", 0o755)
+	mustWriteFile(t, foreign, "mine", 0o755)
+	mustSymlink(t, foreign, collision)
+
+	b.install(t, "Unmanaged Bun bin collision: "+collision)
+
+	assertExactLinkTarget(t, stale, filepath.Join(b.managed, "A"))
+	assertPathMissing(t, fresh)
+	assertExactLinkTarget(t, collision, foreign)
+	assertFileContent(t, foreign, "mine")
+}
+
+func TestBunBinRejectsUnmanagedLinkTargets(t *testing.T) {
+	for _, kind := range []string{"dangling link", "relative link", "directory alias", "different command", "unproven layout", "trailing newline"} {
 		t.Run(kind, func(t *testing.T) {
 			b := newBunBins(t)
-			// A would be pruned and B published if we modified the bin directory before reaching Z.
-			a, z := filepath.Join(b.public, "A"), filepath.Join(b.public, "Z")
-			mustSymlink(t, filepath.Join(b.managed, "A"), a)
-			mustWriteFile(t, filepath.Join(b.managed, "B"), "b", 0o755)
-			mustWriteFile(t, filepath.Join(b.managed, "Z"), "z", 0o755)
-			foreign := filepath.Join(b.home, "foreign")
+			cli := filepath.Join(b.public, "cli")
+			managed := filepath.Join(b.managed, "cli")
+			mustWriteFile(t, managed, "new", 0o755)
+
 			var target string
 			switch kind {
-			case "live link":
-				mustWriteFile(t, foreign, "mine", 0o755)
-				target = foreign
 			case "dangling link":
-				target = foreign
+				target = filepath.Join(b.home, "missing")
 			case "relative link":
-				target = "../global/node_modules/.bin/Z"
+				target = "../global/node_modules/.bin/cli"
 			case "directory alias":
 				alias := filepath.Join(b.home, "alias")
 				mustSymlink(t, b.managed, alias)
-				target = filepath.Join(alias, "Z")
+				target = filepath.Join(alias, "cli")
 			case "different command":
-				target = filepath.Join(b.managed, "B")
+				target = filepath.Join(b.managed, "other")
+				mustWriteFile(t, target, "other", 0o755)
 			case "unproven layout":
-				target = filepath.Join(b.repo, "packages", "bun", "node_modules", ".bin", "Z")
+				target = filepath.Join(b.repo, "packages", "bun", "node_modules", ".bin", "cli")
 			case "trailing newline":
-				target = filepath.Join(b.managed, "Z") + "\n"
-			case "file":
-				mustWriteFile(t, z, "mine", 0o644)
-			case "directory":
-				mustWriteFile(t, filepath.Join(z, "mine"), "mine", 0o644)
+				target = managed + "\n"
 			}
-			if target != "" {
-				mustSymlink(t, target, z)
-			}
-			b.install(t, z)
-			assertLink(t, a, filepath.Join(b.managed, "A"))
-			assertPathMissing(t, filepath.Join(b.public, "B"))
-			if target != "" {
-				assertLink(t, z, target)
-			}
-			switch kind {
-			case "file":
-				assertFileContent(t, z, "mine")
-			case "directory":
-				assertFileContent(t, filepath.Join(z, "mine"), "mine")
-			case "live link":
-				assertFileContent(t, foreign, "mine")
-			}
+			mustSymlink(t, target, cli)
+
+			b.install(t, "Unmanaged Bun bin collision: "+cli)
+
+			assertExactLinkTarget(t, cli, target)
 		})
+	}
+}
+
+func TestBunBinPreservesUserFilesAndDirectories(t *testing.T) {
+	for _, test := range []struct{ name, child string }{
+		{"file", ""},
+		{"directory", "mine"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			b := newBunBins(t)
+			cli := filepath.Join(b.public, "cli")
+			data := filepath.Join(cli, test.child)
+			mustWriteFile(t, filepath.Join(b.managed, "cli"), "new", 0o755)
+			mustWriteFile(t, data, "mine", 0o644)
+
+			b.install(t, "Unmanaged Bun bin collision: "+cli)
+
+			assertFileContent(t, data, "mine")
+		})
+	}
+}
+
+// Ownership depends on exact link text, not the resolved or cleaned path.
+func assertExactLinkTarget(t *testing.T, path, expected string) {
+	t.Helper()
+	actual, err := os.Readlink(path)
+	if err != nil {
+		t.Fatalf("read symlink %s: %v", path, err)
+	}
+	if actual != expected {
+		t.Fatalf("%s points to %q, want %q", path, actual, expected)
 	}
 }
 
@@ -126,11 +228,11 @@ func TestBunBinsUpgradeKnownLinksAndLeaveUnrelatedLinksAlone(t *testing.T) {
 
 	b.install(t, "")
 	for _, name := range []string{"previous-cli", "original-cli", "fresh"} {
-		assertLink(t, filepath.Join(b.public, name), filepath.Join(b.managed, name))
+		assertExactLinkTarget(t, filepath.Join(b.public, name), filepath.Join(b.managed, name))
 	}
 	assertPathMissing(t, stale)
-	assertLink(t, foreign, "../missing")
-	assertLink(t, alias, executable)
+	assertExactLinkTarget(t, foreign, "../missing")
+	assertExactLinkTarget(t, alias, executable)
 
 	publicFresh := filepath.Join(b.public, "fresh")
 	// Keep the old inode allocated so unlink/recreate cannot recycle it.

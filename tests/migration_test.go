@@ -1,6 +1,7 @@
 package bootstrap_test
 
 import (
+	"os"
 	"os/exec"
 	"path/filepath"
 	"testing"
@@ -224,4 +225,71 @@ func mustWriteAPMManifest(t *testing.T, sourceDir string) {
 	t.Helper()
 
 	mustWriteFile(t, filepath.Join(sourceDir, "apm.yml"), "dependencies: []\n", 0o644)
+}
+
+func TestMigrationPreservesForeignStarshipLinksWithSimilarNames(t *testing.T) {
+	for _, kind := range []string{"absolute target", "relative target name", "relative target parent", "relative resolved parent"} {
+		t.Run(kind, func(t *testing.T) {
+			repo, home := t.TempDir(), t.TempDir()
+			managed := filepath.Join(repo, "starship")
+			foreign := managed + "\n"
+			link := filepath.Join(home, ".config", "starship.toml")
+			target := foreign
+			mustWriteFile(t, filepath.Join(managed, "config"), "managed", 0o644)
+			mustWriteFile(t, filepath.Join(foreign, "config"), "user-owned", 0o644)
+			switch kind {
+			case "relative target parent":
+				target = filepath.Join(foreign, "config")
+			case "relative resolved parent":
+				alias := filepath.Join(repo, "alias")
+				mustSymlink(t, foreign, alias)
+				target = filepath.Join(alias, "config")
+			}
+			if kind != "absolute target" {
+				var err error
+				target, err = filepath.Rel(filepath.Dir(link), target)
+				if err != nil {
+					t.Fatal(err)
+				}
+			}
+			mustSymlink(t, target, link)
+
+			runCommand(t, repo, migrationEnvironment(home), "bash", filepath.Join(repositoryRoot(t), miseBootstrapMigration), repo)
+
+			assertLink(t, link, target)
+			assertFileContent(t, filepath.Join(foreign, "config"), "user-owned")
+		})
+	}
+}
+
+func TestMigrationPreservesActiveSkillWithTrailingNewlineInName(t *testing.T) {
+	repo, home := t.TempDir(), t.TempDir()
+	name := "active\n"
+	source := filepath.Join(repo, "ai", "skills", name)
+	link := filepath.Join(home, ".claude", "skills", name)
+	mustWriteFile(t, filepath.Join(source, "SKILL.md"), "active", 0o644)
+	mustSymlink(t, source, link)
+
+	runCommand(t, repo, migrationEnvironment(home), "bash", filepath.Join(repositoryRoot(t), miseBootstrapMigration), repo)
+
+	assertLink(t, link, source)
+	assertFileContent(t, filepath.Join(source, "SKILL.md"), "active")
+}
+
+func TestMigrationRemovesRelativeLinkToObsoleteStarshipConfig(t *testing.T) {
+	repo, home := t.TempDir(), t.TempDir()
+	source := filepath.Join(repo, "starship", "old config.toml")
+	link := filepath.Join(home, ".config", "starship.toml")
+	if err := os.MkdirAll(filepath.Dir(source), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	target, err := filepath.Rel(filepath.Dir(link), source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	mustSymlink(t, target, link)
+
+	runCommand(t, repo, migrationEnvironment(home), "bash", filepath.Join(repositoryRoot(t), miseBootstrapMigration), repo)
+
+	assertPathMissing(t, link)
 }
