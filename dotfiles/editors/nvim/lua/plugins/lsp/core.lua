@@ -87,7 +87,9 @@ return {
         automatic_enable = false,
       })
 
-      configure_optional_launchers()
+      if is_linux then
+        configure_optional_launchers()
+      end
       local common = require("config.lsp")
       -- Mason installs rust-analyzer, but rustaceanvim owns its LSP setup.
       local managed_servers = vim.tbl_filter(function(server)
