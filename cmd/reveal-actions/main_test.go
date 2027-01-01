@@ -1,8 +1,8 @@
 package main
 
 import (
+	"regexp"
 	"slices"
-	"strings"
 	"testing"
 )
 
@@ -25,14 +25,13 @@ func TestEditorShortcuts(t *testing.T) {
 	}
 }
 
-func TestLabel(t *testing.T) {
-	for _, dir := range []string{"work", "life"} {
-		got := label("/repo", "/repo/"+dir+"/active/todo.txt")
-		if !strings.Contains(got, dir+"/\033[0;1mactive\033[0;90m/todo.txt") {
-			t.Errorf("missing context or emphasis: %q", got)
+func TestLabelsDistinguishRootFromSameNamedChild(t *testing.T) {
+	const cwd = "/repo/work"
+	colors := regexp.MustCompile(`\x1b\[[0-9;]*m`)
+	for _, want := range []string{"./todo.txt", "work/todo.txt", "life/active/todo.txt", "shop/active/todo.txt"} {
+		got := colors.ReplaceAllString(label(cwd, cwd+"/"+want), "")
+		if got != want {
+			t.Errorf("label: got %q, want %q", got, want)
 		}
-	}
-	if got := label("/repo", "/repo/todo.txt"); !strings.Contains(got, "repo") {
-		t.Errorf("missing current directory: %q", got)
 	}
 }

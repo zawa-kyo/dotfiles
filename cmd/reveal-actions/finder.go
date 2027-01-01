@@ -14,19 +14,15 @@ func findTodoFiles(roots []string) ([]string, error) {
 		roots = []string{"."}
 	}
 
-	// Let ripgrep prune ignored directories. A positive --glob for todo.txt
-	// would override .gitignore, so match the basename after enumeration.
+	// A file type filters rg's output without overriding .gitignore like a positive glob.
 	args := []string{
 		"--files", "--null", "--hidden", "--no-config", "--glob", "!.git",
+		"--type-add", "todos:todo.txt", "--type", "todos",
 		"--no-require-git", "--no-ignore-dot", "--no-ignore-global", "--no-ignore-exclude",
 		"--",
 	}
 	for _, root := range roots {
-		abs, err := filepath.Abs(root)
-		if err != nil {
-			return nil, err
-		}
-		dir, err := filepath.EvalSymlinks(abs)
+		dir, err := physicalPath(root)
 		if err != nil {
 			return nil, err
 		}
@@ -51,4 +47,12 @@ func findTodoFiles(roots []string) ([]string, error) {
 	}
 	slices.Sort(files)
 	return slices.Compact(files), nil
+}
+
+func physicalPath(path string) (string, error) {
+	abs, err := filepath.Abs(path)
+	if err != nil {
+		return "", err
+	}
+	return filepath.EvalSymlinks(abs)
 }

@@ -1,7 +1,6 @@
 package main
 
 import (
-	"os"
 	"path/filepath"
 	"strings"
 	"unicode"
@@ -16,7 +15,7 @@ printf '%s\n' "${title##*/}"
 exec bat --language=Todo.txt --style=plain --color=always --paging=never --wrap=never -- {value}`
 
 func pickFile(files []string, preferred editor) (*fzf.Selection, error) {
-	cwd, err := os.Getwd()
+	cwd, err := physicalPath(".")
 	if err != nil {
 		return nil, err
 	}
@@ -43,9 +42,6 @@ func label(cwd, path string) string {
 	rel, err := filepath.Rel(cwd, dir)
 	if err != nil || filepath.Base(rel) == ".." {
 		rel = dir
-	}
-	if rel == "." {
-		rel = filepath.Base(dir)
 	}
 	prefix, name := filepath.Split(rel)
 	return dim + clean(prefix) + bold + clean(name) + dim + "/todo.txt" + reset
