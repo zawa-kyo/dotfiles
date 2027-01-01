@@ -16,7 +16,7 @@ func main() {
 		editor = tuxedoEditor
 	}
 	if err := run(flag.Args(), editor); err != nil {
-		fmt.Fprintln(os.Stderr, "search-actions:", err)
+		fmt.Fprintln(os.Stderr, "reveal-actions:", err)
 		os.Exit(1)
 	}
 }

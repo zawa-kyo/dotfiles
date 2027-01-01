@@ -19,6 +19,9 @@
 
 | コマンド                         | 用途                                                       |
 | -------------------------------- | ---------------------------------------------------------- |
+| `reveal-actions`                 | `todo.txt` をパスで検索し、Neovim または Tuxedo で開く     |
+| `reveal-actions-with-neovim`     | Enter で Neovim を開く（`ra`、`ran`）                      |
+| `reveal-actions-with-tuxedo`     | Enter で Tuxedo を開く（`rat`）                            |
 | `reveal-process`                 | プロセス一覧を `fzf` で検索・確認する                      |
 | `reveal-process-cpu`             | CPU 使用率順にソートしてプロセス一覧を表示する             |
 | `reveal-process-memory`          | メモリ使用量順にソートしてプロセス一覧を表示する           |
@@ -27,7 +30,7 @@
 | `reveal-repository-with-fork`    | リポジトリを Fork で開く                                   |
 | `reveal-repository-with-lazygit` | リポジトリで Lazygit を起動する                            |
 | `reveal-repository-with-neovim`  | リポジトリを Neovim で開く                                 |
-| `search-abbreviation`            | シェルの省略コマンド定義を検索・確認する（`sA`）                   |
+| `search-abbreviation`            | シェルの省略コマンド定義を検索・確認する（`sa`）           |
 | `search-bookmarks`               | ブラウザのブックマークを横断検索する                       |
 | `search-bookmarks-chrome`        | Google Chrome のブックマークを検索する                     |
 | `search-bookmarks-safari`        | Safari のブックマークを検索する                            |
@@ -35,9 +38,6 @@
 | `search-google`                  | コマンドラインから Google 検索を実行する                   |
 | `search-line-with-neovim`        | 行検索 (grep) を行い、選択箇所を Neovim で開く             |
 | `search-task`                    | mise タスクを検索して実行する                              |
-| `search-actions`                 | `todo.txt` をパスで検索し、Neovim または Tuxedo で開く     |
-| `search-actions-with-neovim`     | Enter で Neovim を開く（`sa`、`san`）                      |
-| `search-actions-with-tuxedo`     | Enter で Tuxedo を開く（`sat`）                            |
 | `starship-git-context`           | Starship プロンプト用の Git コンテキスト情報を生成する     |
 | `switch-branch`                  | ローカルブランチを一覧から選択して切り替える               |
 | `switch-branch-remote`           | リモートブランチを含めたブランチ一覧から選択して切り替える |

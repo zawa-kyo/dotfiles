@@ -49,6 +49,13 @@ abbr 'here'='pwd'
 # - verb + object
 # - add a qualifier only when verb + object is not enough
 
+# reveal-actions-with-neovim
+abbr 'ra'='reveal-actions-with-neovim'
+abbr 'ran'='reveal-actions-with-neovim'
+
+# reveal-actions-with-tuxedo
+abbr 'rat'='reveal-actions-with-tuxedo'
+
 # reveal-repository-with-zoxide
 abbr 'rr'='reveal-repository-with-zoxide'
 
@@ -95,7 +102,7 @@ abbr 'cb'='switch-branch'
 abbr 'cbr'='switch-branch-remote'
 
 # search-abbreviation
-abbr 'sA'='search-abbreviation'
+abbr 'sa'='search-abbreviation'
 
 # search-bookmarks
 abbr 'sb'='search-bookmarks'
@@ -117,13 +124,6 @@ abbr 'sln'='search-line-with-neovim'
 
 # search-task
 abbr 'st'='search-task'
-
-# search-actions-with-neovim
-abbr 'sa'='search-actions-with-neovim'
-abbr 'san'='search-actions-with-neovim'
-
-# search-actions-with-tuxedo
-abbr 'sat'='search-actions-with-tuxedo'
 
 # search-theme
 abbr 'sT'='search-theme'
