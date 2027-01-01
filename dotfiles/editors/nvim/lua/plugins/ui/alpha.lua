@@ -65,7 +65,11 @@ return {
       dashboard.button("n", "  Create New File", ":ene <BAR> startinsert <CR>"),
       dashboard.button("l", "󰱼  Find Lines", ":lua require('plugins.picker.actions').search_workspace_lines()<CR>"),
       dashboard.button("f", "󰥨  Find Files", ":lua require('plugins.picker.actions').search_files()<CR>"),
-      dashboard.button("F", "  Show Recent Files", ":lua require('plugins.picker.actions').search_recent_files()<CR>"),
+      dashboard.button(
+        "F",
+        "  Show Recent Files",
+        ":lua require('plugins.picker.actions').search_recent_files()<CR>"
+      ),
       dashboard.button(
         "e",
         "󰉖  Snacks Explorer",
