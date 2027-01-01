@@ -8,13 +8,13 @@ Zsh の起動順序と、Zsh・Bash で共有する環境設定の役割をま�
 
 | ディレクトリ / ファイル    | 役割                            |
 | -------------------------- | ------------------------------- |
-| `dotfiles/shell/terminal/` | Zsh 設定ファイル群              |
+| `dotfiles/shell/terminal/` | Bash・Zsh の起動設定            |
 | `dotfiles/shell/sheldon/`  | Sheldon の設定 (`plugins.toml`) |
 | `dotfiles/shell/starship/` | Starship の設定およびテーマ定義 |
 
 ## 共通の環境設定
 
-`DIR_*`、`EDITOR`、`GHQ_ROOT` などのシェルに依存しない変数は [グローバル mise の env.toml](../../tools/mise/conf.d/env.toml) で管理します。`~/.local/bin` を PATH に加えるだけではこれらの変数や mise 管理ツールは有効になりません。対話 Bash での有効化とログイン Bash の読み込み方法は [README の Linux 手順](../../../README-ja.md#新しい-bash-セッションで-mise-を使う) を参照してください。非対話 SSH では `~/.local/bin/mise exec -- ...` を利用します。既存の Bash 起動ファイルは bootstrap によって変更されません。
+`DIR_*`、`EDITOR`、`GHQ_ROOT` などのシェルに依存しない変数は [グローバル mise の env.toml](../../tools/mise/conf.d/env.toml) で管理します。`~/.local/bin` を PATH に加えるだけではこれらの変数や mise 管理ツールは有効になりません。対話 Bash での有効化とログイン Bash の読み込み方法は [README の Linux 手順](../../../README-ja.md#新しい-bash-セッションで-mise-を使う) を参照してください。非対話 SSH では `~/.local/bin/mise exec -- ...` を利用します。Linux の `~/.bashrc` は dotfiles で管理し、ログインプロファイルは管理しません。
 
 ## Zsh の起動順序
 

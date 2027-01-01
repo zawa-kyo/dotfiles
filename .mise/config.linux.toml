@@ -1,0 +1,2 @@
+[dotfiles]
+"~/.bashrc" = "../dotfiles/shell/terminal/bashrc.bash"

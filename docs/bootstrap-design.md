@@ -9,6 +9,7 @@ dotfiles の通常のリンク・コピー配備には mise の標準機能を�
 | 役割                             | 管理場所                                                                      |
 | -------------------------------- | ----------------------------------------------------------------------------- |
 | 共通の dotfiles 宣言             | `mise.toml` の `[dotfiles]`                                                   |
+| Linux 固有の dotfiles 宣言       | `.mise/config.linux.toml` の `[dotfiles]`                                     |
 | macOS 固有の dotfiles 宣言       | `.mise/config.macos.toml` の `[dotfiles]`                                     |
 | 共通のグローバル mise 設定       | `dotfiles/tools/mise/` の共通設定                                             |
 | macOS 固有のグローバル mise 設定 | `dotfiles/tools/mise/config.macos.toml`                                       |
