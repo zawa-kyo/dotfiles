@@ -54,3 +54,34 @@ func TestDefaultSearchOnlyWalksCurrentDirectory(t *testing.T) {
 		t.Fatalf("got %q", got)
 	}
 }
+
+func TestGitignoreRules(t *testing.T) {
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, content := range map[string]string{
+		".gitignore":                "node_modules/\n*.txt\n!todo.txt\n",
+		"nested/.gitignore":         "/todo.txt\n",
+		"node_modules/pkg/todo.txt": "",
+		"nested/todo.txt":           "",
+		"nested/keep/todo.txt":      "",
+		".hidden/todo.txt":          "",
+	} {
+		path := filepath.Join(root, name)
+		if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(content), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got, err := findTodoFiles([]string{root})
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []string{filepath.Join(root, ".hidden/todo.txt"), filepath.Join(root, "nested/keep/todo.txt")}
+	if !slices.Equal(got, want) {
+		t.Fatalf("got %q, want %q", got, want)
+	}
+}
