@@ -21,3 +21,8 @@ hk check --all --check \
 [test-deployment]
 description = "Test mise bootstrap deployment in isolated home directories"
 run = "go test -count=1 -v ./tests"
+
+[test-cli]
+description = "Test the Go commands and their shared picker"
+tools = { go = "1" }
+run = "go test -count=1 ./cmd/... ./internal/..."

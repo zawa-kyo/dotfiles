@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+#MISE description="Open a task list through the real fzf picker (requires a terminal)"
+#MISE depends=["build-cli"]
+
+set -euo pipefail
+
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+tmp=$(cd "$tmp" && pwd -P)
+todo="$tmp/next actions/todo.txt"
+mkdir "$tmp/next actions"
+touch "$todo"
+
+# Capture the editor's argument boundaries without starting a real editor.
+cat >"$tmp/nvim" <<'SH'
+#!/bin/sh
+printf '%s\0' "$@" > "$EDITOR_ARGS"
+SH
+chmod +x "$tmp/nvim"
+export EDITOR_ARGS="$tmp/editor.args"
+PATH="$tmp:$PATH" FZF_DEFAULT_OPTS_FILE= FZF_DEFAULT_OPTS='--select-1 --exit-0' \
+	bin/reveal-actions "$tmp"
+printf '%s\0' -- "$todo" | cmp - "$EDITOR_ARGS"
