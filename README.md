@@ -60,21 +60,15 @@ bash bootstrap-linux.sh
 
 The script installs standalone `mise` at `~/.local/bin/mise` if missing, clones this repository with `ghq get` into `~/Git/ghq/github.com/zawa-kyo/dotfiles`, previews the deployment, and asks before running `mise bootstrap`.
 
-- **Conflicts:** If the preview finds an existing file or directory such as `~/.gitconfig` or `~/.config/nvim`, the script stops before applying changes. Stop there to keep your existing files, or back up the conflicting paths and rerun the script to adopt this setup. Check symlink updates in the preview as well, as deployment can retarget existing links.
+- **Conflicts:** If the preview finds an existing file or directory such as `~/.bashrc`, `~/.gitconfig` or `~/.config/nvim`, the script stops before applying changes. Stop there to keep your existing files, or back up the conflicting paths and rerun the script to adopt this setup. Check symlink updates in the preview as well, as deployment can retarget existing links.
 - **Reruns:** On later runs, the script checks `origin` and reuses the existing checkout. Inspect `git status` and update the repository yourself before rerunning to apply newer commits.
 - **Scope:** Linux bootstrap installs the shared shell and editor tools. Neovim installs language servers and formatters on demand, and yanks over SSH stay in Neovim registers. Zsh is optional (install Zsh and run `zsh -l` to use the deployed Zsh setup); your login shell stays unchanged.
 
 #### Use mise in a new Bash session
 
-The installer leaves your login shell and Bash startup files untouched. Adding `~/.local/bin` to `PATH` exposes the `mise` CLI only, without activating managed tools or variables such as `DIR_TODO_NOTES`. To enable them in interactive Bash, add this snippet once to the interactive section of `~/.bashrc`:
+On Linux, bootstrap links `~/.bashrc` to the [repository's Bash configuration](./dotfiles/shell/terminal/bashrc.bash). If you already have a regular `~/.bashrc`, inspect it and move it to an unused backup path before applying. Don't add a `source` line to the old file: the repository manages the entire file. On macOS, `~/.bashrc` is not managed.
 
-```bash
-case ":$PATH:" in
-  *":$HOME/.local/bin:"*) ;;
-  *) export PATH="$HOME/.local/bin:$PATH" ;;
-esac
-eval "$(~/.local/bin/mise activate bash)"
-```
+In an interactive Bash session, the configuration adds `~/.local/bin` to `PATH`, activates mise (including `ghq` and shared environment variables), then initializes Starship if installed. It does nothing in non-interactive shells.
 
 Interactive non-login Bash reads `~/.bashrc`. Login Bash reads only the first readable file among `~/.bash_profile`, `~/.bash_login`, and `~/.profile`. If your login profile does not source `~/.bashrc`, add this block to that existing file instead of creating a new `~/.bash_profile` that shadows `~/.profile`:
 
@@ -84,7 +78,7 @@ case $- in
 esac
 ```
 
-Open a new interactive Bash session and verify `command -v mise`, `command -v nvim`, and `printf '%s\n' "$DIR_TODO_NOTES"`. For non-interactive SSH commands, invoke mise instead of relying on rc files, for example `ssh host '~/.local/bin/mise exec -- nvim --version'`.
+Open a new interactive Bash session and verify `ghq --version`, `command -v nvim`, and `printf '%s\n' "$DIR_TODO_NOTES"`. For non-interactive SSH commands, invoke mise instead of relying on rc files, for example `ssh host '~/.local/bin/mise exec -- nvim --version'`.
 
 ### Verify Setup
 

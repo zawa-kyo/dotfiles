@@ -22,8 +22,9 @@ func TestDotfilesApply(t *testing.T) {
 	repo := repositoryRoot(t)
 	home := t.TempDir()
 
-	for _, rc := range []string{".bashrc", ".bash_profile"} {
-		mustWriteFile(t, filepath.Join(home, rc), "# user-owned Bash setup\n", 0o644)
+	mustWriteFile(t, filepath.Join(home, ".bash_profile"), "# user-owned Bash setup\n", 0o644)
+	if runtime.GOOS != "linux" {
+		mustWriteFile(t, filepath.Join(home, ".bashrc"), "# existing Bash setup\n", 0o644)
 	}
 	mustWriteFile(t, filepath.Join(home, ".local", "bin", "unrelated"), "user-owned\n", 0o644)
 	userLink := filepath.Join(home, ".local", "bin", "user-cli")
@@ -105,9 +106,11 @@ func TestDotfilesApply(t *testing.T) {
 	runDotfiles(t, repo, home, nil, "status", "--missing")
 	runDotfiles(t, repo, home, nil, "apply", "--yes")
 	after := symlinksUnder(t, home)
-	for _, rc := range []string{".bashrc", ".bash_profile"} {
-		assertRegularFile(t, filepath.Join(home, rc))
-		assertFileContent(t, filepath.Join(home, rc), "# user-owned Bash setup\n")
+	assertFileContent(t, filepath.Join(home, ".bash_profile"), "# user-owned Bash setup\n")
+	if runtime.GOOS == "linux" {
+		assertLink(t, filepath.Join(home, ".bashrc"), filepath.Join(repo, "dotfiles/shell/terminal/bashrc.bash"))
+	} else {
+		assertFileContent(t, filepath.Join(home, ".bashrc"), "# existing Bash setup\n")
 	}
 
 	if !reflect.DeepEqual(before, after) {

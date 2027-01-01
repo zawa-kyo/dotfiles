@@ -60,21 +60,15 @@ bash bootstrap-linux.sh
 
 このスクリプトは、`~/.local/bin/mise` がなければ standalone 版の `mise` を導入し、`ghq get` で `~/Git/ghq/github.com/zawa-kyo/dotfiles` にクローンします。配備内容をプレビューしたあと、`mise bootstrap` を実行するか確認します。
 
-- **競合が起きた場合：** プレビューで `~/.gitconfig` や `~/.config/nvim` など既存のファイルやディレクトリとの競合が見つかると、適用前に停止します。現在の設定を残す場合はそのまま終了してください。このリポジトリの設定を使う場合は、競合するパスを退避してからスクリプトを再実行してください。既存のシンボリックリンクもリンク先が変わる場合があるため、プレビューで確認してください。
+- **競合が起きた場合：** プレビューで `~/.bashrc`、`~/.gitconfig`、`~/.config/nvim` など既存のファイルやディレクトリとの競合が見つかると、適用前に停止します。現在の設定を残す場合はそのまま終了してください。このリポジトリの設定を使う場合は、競合するパスを退避してからスクリプトを再実行してください。既存のシンボリックリンクもリンク先が変わる場合があるため、プレビューで確認してください。
 - **再実行する場合：** 2 回目以降は `origin` を確認した上で既存のクローンを再利用します。新しいコミットを反映したい場合は、`git status` で変更を確認して自分で更新してからスクリプトを再実行してください。
 - **Linux 版の範囲：** 共通のシェルとエディタのツールのみを導入します。Neovim の言語サーバーやフォーマッタは必要なときに自動で入り、SSH 接続時のヤンクは Neovim レジスタに保存されます。Zsh の導入は任意です（配備済みの設定を使う場合は Zsh を入れて `zsh -l` を実行します）。ログインシェルは変更しません。
 
 #### 新しい Bash セッションで mise を使う
 
-インストーラはログインシェルも Bash の設定ファイルも変更しません。`~/.local/bin` を `PATH` に通すだけでは `mise` 本体は呼べても、mise 管理のツールや `DIR_TODO_NOTES` などの環境変数は有効になりません。対話 Bash で使う場合は、既存の `~/.bashrc` の対話シェル向けセクションに次を一度だけ追加してください。
+Linux では、bootstrap が `~/.bashrc` を[リポジトリの Bash 設定](./dotfiles/shell/terminal/bashrc.bash)にリンクします。既存の `~/.bashrc` が通常ファイルなら、内容を確認し、未使用の名前に退避してから適用してください。ファイル全体を管理するため、古いファイルへの `source` の追記は不要です。macOS の `~/.bashrc` は管理しません。
 
-```bash
-case ":$PATH:" in
-  *":$HOME/.local/bin:"*) ;;
-  *) export PATH="$HOME/.local/bin:$PATH" ;;
-esac
-eval "$(~/.local/bin/mise activate bash)"
-```
+対話 Bash では `~/.local/bin` を `PATH` に追加し、mise を有効にして `ghq` などの管理ツールと共通環境変数を読み込んでから、インストール済みの Starship を初期化します。非対話シェルでは何もしません。
 
 非ログインの対話 Bash は `~/.bashrc` を読み込みます。ログイン Bash は `~/.bash_profile`、`~/.bash_login`、`~/.profile` の順で最初に見つかった読み取り可能なファイルだけを読み込みます。そのファイルから `~/.bashrc` をまだ読み込んでいない場合は、既存のファイルに次を追記してください。新しく `~/.bash_profile` を作ると、それまで読まれていた `~/.profile` が無視されるため注意してください。
 
@@ -84,7 +78,7 @@ case $- in
 esac
 ```
 
-新しい対話 Bash を開き、`command -v mise`、`command -v nvim`、`printf '%s\n' "$DIR_TODO_NOTES"` を確認します。非対話の SSH では rc ファイルの読み込みに頼らず、`ssh host '~/.local/bin/mise exec -- nvim --version'` のように呼び出してください。
+新しい対話 Bash を開き、`ghq --version`、`command -v nvim`、`printf '%s\n' "$DIR_TODO_NOTES"` を確認します。非対話の SSH では rc ファイルの読み込みに頼らず、`ssh host '~/.local/bin/mise exec -- nvim --version'` のように呼び出してください。
 
 ### セットアップ後の確認
 

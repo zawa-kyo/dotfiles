@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-// Shell startup is optional; the CLI must also work without reading an rc file.
+// Interactive Bash activates managed tools; the CLI also works without an rc file.
 func TestBashMiseEnvironment(t *testing.T) {
 	if runtime.GOOS != "linux" {
 		t.Skip("Linux Bash login contract")
@@ -31,7 +31,7 @@ func TestBashMiseEnvironment(t *testing.T) {
 	}
 	mustSymlink(t, node, filepath.Join(home, "node-tool/bin/node"))
 	mustWriteFile(t, filepath.Join(home, ".config/mise/config.toml"), "[tools]\nnode = \"path:{{env.HOME}}/node-tool\"\n", 0o644)
-	mustSymlink(t, filepath.Join(repositoryRoot(t), "tests/testdata/shell/bashrc"), filepath.Join(home, ".bashrc"))
+	mustSymlink(t, filepath.Join(repositoryRoot(t), "dotfiles/shell/terminal/bashrc.bash"), filepath.Join(home, ".bashrc"))
 	mustWriteFile(t, filepath.Join(home, ".bash_profile"), `[[ $- == *i* ]] && . "$HOME/.bashrc"`, 0o644)
 	mustSymlink(t, filepath.Join(repositoryRoot(t), "tests/testdata/shell/check-node"), filepath.Join(home, "check-node"))
 
