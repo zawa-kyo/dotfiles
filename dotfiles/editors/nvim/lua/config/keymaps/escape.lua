@@ -69,7 +69,12 @@ end
 
 -- Close local transient windows first; otherwise clear the search highlight.
 local function close_window()
+  local origin = vim.api.nvim_get_current_win()
   if close_windows(is_closable_floating_window) or close_windows(is_noice_window) then
+    -- WinClosed handlers can focus a popup's owner instead of the split where Esc was pressed.
+    if vim.api.nvim_win_is_valid(origin) then
+      vim.api.nvim_set_current_win(origin)
+    end
     return
   end
   vim.cmd("nohlsearch")
