@@ -177,3 +177,9 @@
 | `<leader>tT`  | `<leader>tTg` | toggle todo ghost text  | ghost text の ON/OFF         |
 | `z`           | `zz`          | built-in center screen  | 画面中央へ                   |
 | `z`           | `zt`          | built-in top of screen  | 画面上へ移動                 |
+
+### 検索結果の置換
+
+`mw` は現在のバッファ、`mW` は quickfix に含まれるファイルで、直前の検索パターンを指定した文字列に置き換えます。`mw` は保存せず、`mW` は変更したファイルを保存します。
+
+確認にはどちらも標準の `:substitute` を使います。`y` で置換、`n` でスキップ、`a` でそのファイルの残りをすべて置換、`q` でそのファイルの置換を終了します。
