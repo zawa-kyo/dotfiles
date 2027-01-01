@@ -120,6 +120,7 @@ Open a new shell and run `~/.local/bin/mise bootstrap dotfiles status --missing`
 | `mise tasks`                                | List available mise tasks                                                  |
 
 - **Published CLI tools:** Setup links scripts from `bin/` into `~/.local/bin` for daily tasks such as Git operations and task search.
+  Run `search-todo` to preview and filter `todo.txt` paths under `$DIR_TODO_NOTES` and `$GHQ_ROOT/github.com/zawa-kyo/lifelog/life/tasks`. Use `search-todo DIR ...` to search only the specified directories. Enter opens Neovim, Ctrl-T opens Tuxedo, and Esc cancels. Bootstrap builds the CLI. After changing Go sources, run `mise run build-cli` in this repository.
 - **Update checks:** The global mise configuration sets `auto_update = true`, which checks for new mise releases before eligible interactive commands. Set `MISE_AUTO_UPDATE=false` to suppress this check for a command.
 - **CI vs. local checks:** GitHub Actions runs only lightweight static checks on Ubuntu (`mise run check-ci`); it skips deployment tests and macOS jobs. Use `MISE_ENV=ci` locally for full static checks and isolated deployment tests. See [the verification guide](./docs/operations.md#検証用ツールと-ci) for tool installation and Git hook requirements.
 
