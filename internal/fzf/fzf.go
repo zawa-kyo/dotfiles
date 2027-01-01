@@ -13,14 +13,14 @@ import (
 type Item struct{ Label, Value string }
 type Selection struct{ Key, Value string }
 
-// Pick returns nil on cancellation or no match. The preview can use {value}
-// for the original value. Labels must not contain tabs.
+// Pick returns nil on cancellation or no match. The preview can use {label}
+// for the displayed text and {value} for the original value. Labels must not contain tabs.
 func Pick(items []Item, preview, keys string, options ...string) (*Selection, error) {
 	var input strings.Builder
 	for i, item := range items {
 		fmt.Fprintf(&input, "%d\t%s\t%s\x00", i, item.Label, item.Value)
 	}
-	preview = strings.ReplaceAll(preview, "{value}", "{3..}")
+	preview = strings.NewReplacer("{label}", "{2}", "{value}", "{3..}").Replace(preview)
 	// Display the label, preview the value, and return only the stable index.
 	args := []string{
 		"--expect=" + keys, "--ansi", "--read0", "--print0", "--no-multi",

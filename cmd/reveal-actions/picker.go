@@ -9,6 +9,12 @@ import (
 	"github.com/zawa-kyo/dotfiles/internal/fzf"
 )
 
+// Reuse the selected label as a sticky title without spawning a second shell.
+const preview = `title={label}
+title=${title%/todo.txt}
+printf '%s\n' "${title##*/}"
+exec bat --language=Todo.txt --style=plain --color=always --paging=never --wrap=never -- {value}`
+
 func pickFile(files []string, preferred editor) (*fzf.Selection, error) {
 	cwd, err := os.Getwd()
 	if err != nil {
@@ -19,10 +25,10 @@ func pickFile(files []string, preferred editor) (*fzf.Selection, error) {
 		items = append(items, fzf.Item{Label: label(cwd, path), Value: path})
 	}
 	header := "Enter: " + string(preferred) + "   Esc: cancel\nCtrl-E: Neovim   Ctrl-T: Tuxedo"
-	return fzf.Pick(items, "head -n 80 {value}", "ctrl-t,ctrl-e",
-		"--prompt=actions> ",
+	return fzf.Pick(items, preview, "ctrl-t,ctrl-e",
+		"--height=80%", "--layout=reverse", "--prompt=actions> ",
 		"--header="+header,
-		"--preview-window=right,60%,wrap",
+		"--preview-window=right,60%,wrap,~1,<54(down,55%,wrap,~1)",
 	)
 }
 
