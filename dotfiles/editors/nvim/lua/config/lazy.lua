@@ -2,7 +2,7 @@
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
 if not vim.uv.fs_stat(lazypath) then
-  vim.fn.system({
+  local output = vim.fn.system({
     "git",
     "clone",
     "--filter=blob:none",
@@ -10,11 +10,16 @@ if not vim.uv.fs_stat(lazypath) then
     "--branch=stable", -- latest stable release
     lazypath,
   })
+  if vim.v.shell_error ~= 0 then
+    error("Failed to clone lazy.nvim:\n" .. output)
+  end
 end
 vim.opt.rtp:prepend(lazypath)
 
 -- Load configuration and plugins
 require("lazy").setup("plugins", {
+  -- Capture process failures as task errors instead of only streaming their output.
+  headless = { process = false },
   performance = {
     cache = { enabled = true },
     reset_packpath = true,
