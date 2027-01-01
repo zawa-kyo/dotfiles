@@ -6,47 +6,23 @@ local keymap = utils.getKeymap
 -- Diagnostics / Lists
 ------------------------
 
---- Check whether a quickfix window is currently open.
-local function is_quickfix_open()
-  for _, win in ipairs(vim.fn.getwininfo()) do
-    if win.quickfix == 1 and win.loclist == 0 then
-      return true
-    end
-  end
-
-  return false
-end
-
---- Check whether a location list window is currently open.
-local function is_loclist_open()
-  for _, win in ipairs(vim.fn.getwininfo()) do
-    if win.loclist == 1 then
-      return true
-    end
-  end
-
-  return false
-end
-
---- Toggle the quickfix list window.
+-- The quickfix list is shared, but its window is local to a tab.
 local function toggle_quickfix()
-  if is_quickfix_open() then
+  if vim.fn.getqflist({ winid = 0 }).winid ~= 0 then
     vim.cmd("cclose")
   else
     vim.cmd("copen")
   end
 end
 
---- Toggle the location list window.
+-- A location list belongs to its editing window.
 local function toggle_loclist()
-  if is_loclist_open() then
+  local list = vim.fn.getloclist(0, { winid = 0, size = 0 })
+  if list.winid ~= 0 then
     vim.cmd("lclose")
+  elseif list.size == 0 then
+    vim.notify("Location list is empty", vim.log.levels.WARN, { title = "Location List" })
   else
-    local info = vim.fn.getloclist(0, { size = 0 })
-    if not info or info.size == 0 then
-      vim.notify("Location list is empty", vim.log.levels.WARN, { title = "Location List" })
-      return
-    end
     vim.cmd("lopen")
   end
 end
