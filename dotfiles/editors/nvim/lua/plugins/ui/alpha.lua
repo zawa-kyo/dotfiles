@@ -60,25 +60,16 @@ return {
       return table.concat(segments, "  ")
     end
 
-    local function refresh_footer()
-      dashboard.section.footer.val = footer()
-      pcall(vim.cmd, "AlphaRedraw")
-    end
-
     -- Set shortcuts
     dashboard.section.buttons.val = {
       dashboard.button("n", "  Create New File", ":ene <BAR> startinsert <CR>"),
       dashboard.button("l", "󰱼  Find Lines", ":lua require('plugins.picker.actions').search_workspace_lines()<CR>"),
-      dashboard.button(
-        "f",
-        "󰥨  Find Files",
-        ":lua require('snacks').picker.files(require('plugins.files.visibility').navigation_opts())<CR>"
-      ),
-      dashboard.button("F", "  Show Recent Files", ":lua require('snacks').picker.recent()<CR>"),
+      dashboard.button("f", "󰥨  Find Files", ":lua require('plugins.picker.actions').search_files()<CR>"),
+      dashboard.button("F", "  Show Recent Files", ":lua require('plugins.picker.actions').search_recent_files()<CR>"),
       dashboard.button(
         "e",
         "󰉖  Snacks Explorer",
-        ":lua require('snacks').explorer.open(require('plugins.files.visibility').navigation_opts())<CR>"
+        ":lua require('plugins.navigation.snacks-explorer.actions').toggle_explorer()<CR>"
       ),
       dashboard.button("E", "󰉖  Mini Explorer", ":lua require('mini.files').open()<CR>"),
       dashboard.button("L", "󰒲  Open Lazy.nvim", ":Lazy<CR>"),
@@ -86,7 +77,7 @@ return {
     }
 
     -- Set footer
-    refresh_footer()
+    dashboard.section.footer.val = footer()
 
     -- Set footer color (for example, 'Type' is a built-in highlight group)
     vim.api.nvim_set_hl(0, "DashboardFooter", { fg = "#9CBF86", bold = true })
@@ -100,27 +91,13 @@ return {
             autocmd FileType alpha setlocal nofoldenable
         ]])
 
-    local function refresh_footer_when_ready()
-      local tries = 0
-      local max_tries = 20
-      local interval_ms = 50
-
-      local function tick()
-        tries = tries + 1
-        if require("lazy").stats().startuptime > 0 or tries >= max_tries then
-          refresh_footer()
-          return
-        end
-        vim.defer_fn(tick, interval_ms)
-      end
-
-      vim.defer_fn(tick, interval_ms)
-    end
-
     -- Update footer after lazy.nvim computes startuptime
     vim.api.nvim_create_autocmd("User", {
       pattern = "LazyVimStarted",
-      callback = refresh_footer_when_ready,
+      callback = function()
+        dashboard.section.footer.val = footer()
+        alpha.redraw()
+      end,
       once = true,
     })
 

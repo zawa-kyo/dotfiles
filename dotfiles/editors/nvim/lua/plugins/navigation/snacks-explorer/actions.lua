@@ -1,11 +1,7 @@
-local utils = require("config.utils")
+local M = {}
+
 local file_visibility = require("plugins.files.visibility")
 local editor_windows = setmetatable({}, { __mode = "k" })
-
-if vim.g.vscode then
-  utils.vscode_map("te", "workbench.action.toggleSidebarVisibility", "Toggle Explorer (VSCode)")
-  utils.vscode_map("re", "workbench.action.toggleSidebarVisibility", "Show Explorer (VSCode)")
-end
 
 -- Resize and position the main-window preview after Snacks initializes it.
 local function configure_preview_window(picker)
@@ -35,12 +31,12 @@ local function explorer_opts(on_show)
 end
 
 -- Toggle the Snacks explorer with shared navigation visibility.
-local function toggle_explorer()
+function M.toggle_explorer()
   require("snacks").explorer.open(explorer_opts())
 end
 
 -- Move focus between the explorer and the editor window it was entered from.
-local function focus_explorer()
+function M.focus_explorer()
   local Snacks = require("snacks")
   local explorer = Snacks.picker.get({ source = "explorer" })[1]
 
@@ -65,7 +61,7 @@ local function focus_explorer()
 end
 
 -- Show the Snacks explorer and reveal the current file.
-local function reveal_in_explorer()
+function M.reveal_in_explorer()
   local Snacks = require("snacks")
   local explorer = Snacks.picker.get({ source = "explorer" })[1]
   local file = vim.api.nvim_buf_get_name(0)
@@ -81,30 +77,4 @@ local function reveal_in_explorer()
   Snacks.explorer.reveal({ file = file })
 end
 
-return {
-  "folke/snacks.nvim",
-  cond = not vim.g.vscode,
-  opts = {
-    explorer = {
-      replace_netrw = false,
-      trash = true,
-    },
-  },
-  keys = {
-    {
-      "te",
-      toggle_explorer,
-      desc = "Toggle explorer",
-    },
-    {
-      "ge",
-      focus_explorer,
-      desc = "Go to explorer or editor",
-    },
-    {
-      "re",
-      reveal_in_explorer,
-      desc = "Show or reveal in explorer",
-    },
-  },
-}
+return M
