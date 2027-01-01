@@ -44,13 +44,14 @@ function M.search_snippets()
     format = "text",
     preview = "none",
     confirm = function(picker, item)
-      picker:close()
-      if item then
-        vim.schedule(function()
-          vim.cmd("startinsert")
-          luasnip.snip_expand(item.snippet)
-        end)
+      if not item then
+        return
       end
+      picker:close()
+      vim.schedule(function()
+        vim.cmd("startinsert")
+        luasnip.snip_expand(item.snippet)
+      end)
     end,
   })
 end
