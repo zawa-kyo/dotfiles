@@ -144,7 +144,12 @@ local function replace_last_search(command, title)
     return
   end
 
-  vim.g.config_last_search_replacement = vim.fn.input("Replace with: ")
+  local replacement = vim.fn.input({ prompt = "Replace with: ", cancelreturn = vim.NIL })
+  if replacement == vim.NIL then
+    return
+  end
+
+  vim.g.config_last_search_replacement = replacement
   local ok, err = pcall(vim.cmd, command)
   vim.g.config_last_search_replacement = nil
   if not ok then
