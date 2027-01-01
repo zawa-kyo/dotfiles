@@ -19,3 +19,6 @@ nvim.log
 # apm dependencies
 apm_modules/
 **/apm_modules/
+
+# Cache
+.cache/cli/

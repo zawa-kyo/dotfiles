@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# DESCRIPTION: Select a todo.txt file and open it in Neovim or Tuxedo
+
+set -eu
+root="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/.."
+if [[ ! -x "$root/.cache/cli/reveal-actions" ]]; then
+	echo "Run 'mise run build-cli' in the dotfiles repository first." >&2
+	exit 1
+fi
+exec "$root/.cache/cli/reveal-actions" "$@"

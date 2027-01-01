@@ -8,7 +8,8 @@
 
 ### 単独実行コマンド
 
-- 実装は `bin/` 配下に配置する
+- 公開するコマンドは `bin/` 配下に配置する
+- Go 製コマンドは `cmd/<コマンド名>/` に実装し、`bin/` には起動用スクリプトだけを置く。bootstrap からも呼ぶ `mise run build-cli` で `.cache/cli/` にビルドし、起動時のコンパイルを避ける
 - mise の `symlink-each` により、`~/.local/bin` へ同名でシンボリックリンクを公開する
 - 利用時は mise タスクを経由せず、シェルから直接呼び出せる
 - スクリプトファイル名に `.sh` などの拡張子を付けず、公開コマンド名と一致させる
@@ -18,6 +19,9 @@
 
 | コマンド                         | 用途                                                       |
 | -------------------------------- | ---------------------------------------------------------- |
+| `reveal-actions`                 | `todo.txt` をパスで検索し、Neovim または Tuxedo で開く     |
+| `reveal-actions-with-neovim`     | `todo.txt` をパスで検索し、Neovim で開く                   |
+| `reveal-actions-with-tuxedo`     | `todo.txt` をパスで検索し、Tuxedo で開く                   |
 | `reveal-process`                 | プロセス一覧を `fzf` で検索・確認する                      |
 | `reveal-process-cpu`             | CPU 使用率順にソートしてプロセス一覧を表示する             |
 | `reveal-process-memory`          | メモリ使用量順にソートしてプロセス一覧を表示する           |
@@ -33,7 +37,7 @@
 | `search-file-with-neovim`        | ファイル検索を行い、選択したファイルを Neovim で開く       |
 | `search-google`                  | コマンドラインから Google 検索を実行する                   |
 | `search-line-with-neovim`        | 行検索 (grep) を行い、選択箇所を Neovim で開く             |
-| `search-task`                    | `todo.txt` のタスクをインタラクティブに検索する            |
+| `search-task`                    | mise タスクを検索して実行する                              |
 | `starship-git-context`           | Starship プロンプト用の Git コンテキスト情報を生成する     |
 | `switch-branch`                  | ローカルブランチを一覧から選択して切り替える               |
 | `switch-branch-remote`           | リモートブランチを含めたブランチ一覧から選択して切り替える |
@@ -75,6 +79,7 @@
 
 - `bin/` や `setup/` 配下で `fzf` を利用する際は、原則として `libexec/fzf.sh` のラッパーを経由する
 - `--preview` の有無に関わらず、生の `fzf` を直接呼び出さない
+- Go では `internal/fzf.Pick` を使い、シェル版と同じく `FZF_PREVIEW_SHELL`（既定は `/bin/sh`）を尊重する
 - 候補リストの生成、`--bind`、`--delimiter` など、各コマンド固有のオプション指定は呼び出し元に残す
 - プレビュー処理を別シェルで実行する場合に限り、ラッパーを上書きする手段を明示する
 

@@ -33,6 +33,7 @@ hide = true
 description = "Install global tools and prepare macOS development tools"
 run = [
   { task = "install-global-tools" },
+  { task = "build-cli" },
   { task = "init-fnox" },
   { task = "install-apm" },
   { task = "install-bun" },

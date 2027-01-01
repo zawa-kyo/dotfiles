@@ -49,6 +49,13 @@ abbr 'here'='pwd'
 # - verb + object
 # - add a qualifier only when verb + object is not enough
 
+# reveal-actions-with-neovim
+abbr 'ra'='reveal-actions-with-neovim'
+abbr 'ran'='reveal-actions-with-neovim'
+
+# reveal-actions-with-tuxedo
+abbr 'rat'='reveal-actions-with-tuxedo'
+
 # reveal-repository-with-zoxide
 abbr 'rr'='reveal-repository-with-zoxide'
 

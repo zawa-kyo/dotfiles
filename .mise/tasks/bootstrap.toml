@@ -17,7 +17,7 @@ run = "mise -C ~ install"
 [bootstrap]
 hide = true
 description = "Install shared global tools"
-run = [{ task = "install-global-tools" }]
+run = [{ task = "install-global-tools" }, { task = "build-cli" }]
 
 [install-bun]
 description = "Install Bun globals outside the repository"
@@ -27,3 +27,8 @@ file = "setup/install-bun.sh"
 hide = true
 description = "Initialize machine-specific fnox configuration and age key"
 run = "bash setup/init-fnox.sh"
+
+[build-cli]
+description = "Build Go commands for the bin launchers"
+tools = { go = "1" }
+run = "go build -o .cache/cli/ ./cmd/..."

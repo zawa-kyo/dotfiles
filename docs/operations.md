@@ -13,11 +13,12 @@
 
 ## 検証用ツールと CI
 
-ローカルの全体検査と配備テストには、リポジトリのルートで検証用 profile を有効にします。必要なツールは [`.mise/config.ci.toml`](../.mise/config.ci.toml) と [`.mise/mise.ci.lock`](../.mise/mise.ci.lock) で管理します。標準の Linux bootstrap やグローバル設定に検証用ツールを加える必要はありません。
+ローカルの全体検査と配備テストには、リポジトリのルートで検証用 profile を有効にします。必要なツールは [`.mise/config.ci.toml`](../.mise/config.ci.toml) と [`.mise/mise.ci.lock`](../.mise/mise.ci.lock) で管理します。標準の Linux bootstrap やグローバル設定に検証用ツールを加える必要はありません。 `test-cli` に必要な `rg` は共通ツールです。検証用 profile には含まれないため、以下を実行する前に `rg --version` で使えることを確認してください。
 
 ```sh
 MISE_ENV=ci mise install --locked
 MISE_ENV=ci mise run check
+MISE_ENV=ci mise run test-cli
 MISE_ENV=ci mise run test-deployment
 ```
 
@@ -38,6 +39,10 @@ Linux でこのリポジトリにコミットするとき、hk の pre-commit ho
 ### ドキュメントのみ
 
 - 対象ファイルの書式と変更したリンクを確認する（Markdown の場合、たとえば `MISE_ENV=ci mise exec -- prettier --check README.md`）
+
+### Go 製の CLI
+
+`mise run test-cli` は `cmd/` と `internal/` のテストを実行します。`reveal-actions` の探索テストには共通ツールの `rg` が必要です。fzf との接続を変更したら、端末で `mise run smoke-cli` も実行します。実物の fzf が空白を含むパスを自動選択し、代替エディタがそのパスを一つの引数として受け取ることを確認します。
 
 ### Neovim 設定
 
