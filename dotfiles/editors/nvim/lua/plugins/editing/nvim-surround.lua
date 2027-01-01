@@ -4,7 +4,16 @@ return {
   version = "*",
   event = "VeryLazy",
 
-  config = function()
-    require("nvim-surround").setup()
-  end,
+  opts = {
+    surrounds = {
+      l = {
+        add = function()
+          local target = vim.trim(vim.fn.getreg("+"))
+          if target:match("^%S+$") then
+            return { "[", "](" .. target .. ")" }
+          end
+        end,
+      },
+    },
+  },
 }
