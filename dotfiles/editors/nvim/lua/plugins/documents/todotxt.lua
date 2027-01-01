@@ -23,6 +23,18 @@ local function ensure_file(path)
   return true
 end
 
+-- The LSP runs commands in the requesting buffer, but archiving always writes the configured pair.
+local function guard_shared_archive(plugin)
+  local archive = plugin.move_done_tasks
+  plugin.move_done_tasks = function()
+    local path = vim.api.nvim_buf_get_name(0)
+    if path ~= plugin.config.todotxt and path ~= plugin.config.donetxt then
+      return "Move done tasks is only available in DIR_TODO_NOTES. Use :Tuxedo for this project."
+    end
+    return archive()
+  end
+end
+
 -- Prepare todo.txt storage and configure the plugin.
 local function setup_todotxt()
   local todo_notes_dir = vim.env.DIR_TODO_NOTES
@@ -49,11 +61,13 @@ local function setup_todotxt()
   end
 
   local configured, err = pcall(function()
-    require("todotxt").setup({
+    local plugin = require("todotxt")
+    plugin.setup({
       todotxt = todotxt,
       donetxt = donetxt,
       ghost_text = { enable = false },
     })
+    guard_shared_archive(plugin)
   end)
   if not configured then
     notify_setup_error("Failed to configure todotxt.nvim: " .. tostring(err))
