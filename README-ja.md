@@ -120,7 +120,7 @@ esac
 | `mise tasks`                                | 利用可能な mise タスクを一覧表示する                                        |
 
 - **公開 CLI コマンド：** セットアップ時に `bin/` 配下のスクリプトを `~/.local/bin` へリンクします。Git 操作やタスク検索など、日常作業向けの小さな CLI ツールが入っています。
-  `search-todo` で `$DIR_TODO_NOTES` と `$GHQ_ROOT/github.com/zawa-kyo/lifelog/life/tasks` 以下の `todo.txt` をプレビューしながらパスで絞り込めます。`search-todo DIR ...` なら指定したディレクトリだけを検索します。Enter で Neovim、Ctrl-T で Tuxedo を開き、Esc でキャンセルします。 初回は bootstrap でビルドします。Go のソースを変更したら、このリポジトリで `mise run build-cli` を実行してください。
+  `search-actions [DIR ...]` は、カレントディレクトリまたは指定したディレクトリ配下の `todo.txt` を再帰検索し、親ディレクトリ名を強調します。Enter で Neovim を開きます。`-t` または `--tuxedo` を付けると Enter で Tuxedo を開きます。Ctrl-E は常に Neovim、Ctrl-T は常に Tuxedo、Esc はキャンセルです。Zsh では `sa` と `san` が `search-actions-with-neovim`、`sat` が `search-actions-with-tuxedo`、`st` が mise 用の `search-task` に展開されます。初回は bootstrap でビルドします。Go のソース変更後は `mise run build-cli` を実行してください。
 - **自動更新の抑制：** グローバルな mise 設定では `auto_update = true` を有効にしており、該当する対話コマンドの実行前に新しいリリースを確認します。一時的に止めたい場合は `MISE_AUTO_UPDATE=false` を指定してください。
 - **CI とローカル検査の違い：** GitHub Actions は Ubuntu 上で軽量な静的検査（`mise run check-ci`）だけを実行し、配備テストや macOS ジョブは実行しません。全体の静的検査と隔離環境での配備テストには、ローカルで `MISE_ENV=ci` を使います。ツールの導入と Git hook の前提条件は[検証用ツールと CI](./docs/operations.md#検証用ツールと-ci)を参照してください。
 

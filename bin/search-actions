@@ -3,8 +3,8 @@
 
 set -eu
 root="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/.."
-if [[ ! -x "$root/.cache/cli/search-todo" ]]; then
+if [[ ! -x "$root/.cache/cli/search-actions" ]]; then
 	echo "Run 'mise run build-cli' in the dotfiles repository first." >&2
 	exit 1
 fi
-exec "$root/.cache/cli/search-todo" "$@"
+exec "$root/.cache/cli/search-actions" "$@"

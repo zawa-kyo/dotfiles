@@ -27,7 +27,7 @@
 | `reveal-repository-with-fork`    | リポジトリを Fork で開く                                   |
 | `reveal-repository-with-lazygit` | リポジトリで Lazygit を起動する                            |
 | `reveal-repository-with-neovim`  | リポジトリを Neovim で開く                                 |
-| `search-abbreviation`            | シェルの省略コマンド定義を検索・確認する                   |
+| `search-abbreviation`            | シェルの省略コマンド定義を検索・確認する（`sA`）                   |
 | `search-bookmarks`               | ブラウザのブックマークを横断検索する                       |
 | `search-bookmarks-chrome`        | Google Chrome のブックマークを検索する                     |
 | `search-bookmarks-safari`        | Safari のブックマークを検索する                            |
@@ -35,7 +35,9 @@
 | `search-google`                  | コマンドラインから Google 検索を実行する                   |
 | `search-line-with-neovim`        | 行検索 (grep) を行い、選択箇所を Neovim で開く             |
 | `search-task`                    | mise タスクを検索して実行する                              |
-| `search-todo`                    | `todo.txt` をパスで検索し、Neovim または Tuxedo で開く     |
+| `search-actions`                 | `todo.txt` をパスで検索し、Neovim または Tuxedo で開く     |
+| `search-actions-with-neovim`     | Enter で Neovim を開く（`sa`、`san`）                      |
+| `search-actions-with-tuxedo`     | Enter で Tuxedo を開く（`sat`）                            |
 | `starship-git-context`           | Starship プロンプト用の Git コンテキスト情報を生成する     |
 | `switch-branch`                  | ローカルブランチを一覧から選択して切り替える               |
 | `switch-branch-remote`           | リモートブランチを含めたブランチ一覧から選択して切り替える |
@@ -77,7 +79,7 @@
 
 - `bin/` や `setup/` 配下で `fzf` を利用する際は、原則として `libexec/fzf.sh` のラッパーを経由する
 - `--preview` の有無に関わらず、生の `fzf` を直接呼び出さない
-- Go では `internal/fzf.WithPreview` を使い、シェル版と同じく `FZF_PREVIEW_SHELL`（既定は `/bin/sh`）を尊重する
+- Go では `internal/fzf.Pick` を使い、シェル版と同じく `FZF_PREVIEW_SHELL`（既定は `/bin/sh`）を尊重する
 - 候補リストの生成、`--bind`、`--delimiter` など、各コマンド固有のオプション指定は呼び出し元に残す
 - プレビュー処理を別シェルで実行する場合に限り、ラッパーを上書きする手段を明示する
 

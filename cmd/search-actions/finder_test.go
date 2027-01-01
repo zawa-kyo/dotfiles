@@ -34,29 +34,23 @@ func TestFindTodoFiles(t *testing.T) {
 	}
 }
 
-func TestDefaultRoots(t *testing.T) {
-	notes := t.TempDir()
-	t.Setenv("DIR_TODO_NOTES", notes)
-	t.Setenv("GHQ_ROOT", t.TempDir())
-	if got := defaultRoots(); !slices.Equal(got, []string{notes}) {
-		t.Fatalf("got %q", got)
+func TestDefaultSearchOnlyWalksCurrentDirectory(t *testing.T) {
+	root := t.TempDir()
+	dir := filepath.Join(root, "child")
+	if err := os.Mkdir(dir, 0755); err != nil {
+		t.Fatal(err)
 	}
-}
-
-func TestEditorCommand(t *testing.T) {
-	path := "/a b/line\nbreak/todo.txt"
-	for key, want := range map[string][]string{"": {"nvim", "--", path}, "ctrl-t": {"tuxedo", path}} {
-		cmd, err := editorCommand([]byte(key+"\x00"+path+"\x00"), []string{path})
-		if err != nil {
+	for _, base := range []string{root, dir} {
+		if err := os.WriteFile(filepath.Join(base, "todo.txt"), nil, 0600); err != nil {
 			t.Fatal(err)
 		}
-		if !slices.Equal(cmd.Args, want) {
-			t.Fatalf("got %q, want %q", cmd.Args, want)
-		}
 	}
-	for _, output := range []string{"", "\x00unknown\x00", "other\x00" + path + "\x00"} {
-		if _, err := editorCommand([]byte(output), []string{path}); err == nil {
-			t.Errorf("accepted %q", output)
-		}
+	t.Chdir(dir)
+	got, err := findTodoFiles(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 1 || filepath.Base(filepath.Dir(got[0])) != "child" {
+		t.Fatalf("got %q", got)
 	}
 }

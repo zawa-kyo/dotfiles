@@ -95,7 +95,7 @@ abbr 'cb'='switch-branch'
 abbr 'cbr'='switch-branch-remote'
 
 # search-abbreviation
-abbr 'sa'='search-abbreviation'
+abbr 'sA'='search-abbreviation'
 
 # search-bookmarks
 abbr 'sb'='search-bookmarks'
@@ -117,6 +117,13 @@ abbr 'sln'='search-line-with-neovim'
 
 # search-task
 abbr 'st'='search-task'
+
+# search-actions-with-neovim
+abbr 'sa'='search-actions-with-neovim'
+abbr 'san'='search-actions-with-neovim'
+
+# search-actions-with-tuxedo
+abbr 'sat'='search-actions-with-tuxedo'
 
 # search-theme
 abbr 'sT'='search-theme'
