@@ -13,7 +13,7 @@
 
 ## 検証用ツールと CI
 
-ローカルの全体検査と配備テストには、リポジトリのルートで検証用 profile を有効にします。必要なツールは [`.mise/config.ci.toml`](../.mise/config.ci.toml) と [`.mise/mise.ci.lock`](../.mise/mise.ci.lock) で管理します。標準の Linux bootstrap やグローバル設定に検証用ツールを加える必要はありません。
+ローカルの全体検査と配備テストには、リポジトリのルートで検証用 profile を有効にします。必要なツールは [`.mise/config.ci.toml`](../.mise/config.ci.toml) と [`.mise/mise.ci.lock`](../.mise/mise.ci.lock) で管理します。標準の Linux bootstrap やグローバル設定に検証用ツールを加える必要はありません。 `test-cli` に必要な `rg` は共通ツールです。検証用 profile には含まれないため、以下を実行する前に `rg --version` で使えることを確認してください。
 
 ```sh
 MISE_ENV=ci mise install --locked

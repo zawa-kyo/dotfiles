@@ -18,6 +18,6 @@ printf '%s\0' "$@" > "$EDITOR_ARGS"
 SH
 chmod +x "$tmp/nvim"
 export EDITOR_ARGS="$tmp/editor.args"
-PATH="$tmp:$PATH" FZF_DEFAULT_OPTS_FILE= FZF_DEFAULT_OPTS='--select-1 --exit-0' \
+PATH="$tmp:$PATH" FZF_DEFAULT_OPTS_FILE='' FZF_DEFAULT_OPTS='--select-1 --exit-0' \
 	bin/reveal-actions "$tmp"
 printf '%s\0' -- "$todo" | cmp - "$EDITOR_ARGS"
