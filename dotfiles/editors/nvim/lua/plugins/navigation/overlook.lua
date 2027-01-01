@@ -1,5 +1,7 @@
 return {
   "WilliamHsieh/overlook.nvim",
+  -- Register WinClosed cleanup so native window closes also update popup stacks.
+  opts = {},
 
   keys = {
     {
