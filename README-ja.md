@@ -120,7 +120,7 @@ esac
 | `mise tasks`                                | 利用可能な mise タスクを一覧表示する                                        |
 
 - **公開 CLI コマンド：** セットアップ時に `bin/` 配下のスクリプトを `~/.local/bin` へリンクします。Git 操作やタスク検索など、日常作業向けの小さな CLI ツールが入っています。
-  `reveal-actions [DIR ...]` は、カレントディレクトリまたは指定したディレクトリ配下の `todo.txt` を再帰検索し、親ディレクトリ名を強調します。プレビューには bat 内蔵の Todo.txt 構文定義を使い、画面が狭い場合は一覧の下に表示します。検索には ripgrep（`rg`）を使い、`.git` と `.gitignore` に一致するパスを除外します。Enter で Neovim を開きます。`-t` または `--tuxedo` を付けると Enter で Tuxedo を開きます。Ctrl-E は常に Neovim、Ctrl-T は常に Tuxedo、Esc はキャンセルです。Zsh では `ra` と `ran` が `reveal-actions-with-neovim`、`rat` が `reveal-actions-with-tuxedo`、`st` が mise 用の `search-task` に展開されます。初回は bootstrap でビルドします。Go のソース変更後は `mise run build-cli` を実行してください。
+  `reveal-actions [DIR ...]` は、カレントディレクトリまたは指定したディレクトリ配下の `todo.txt` を再帰検索し、親ディレクトリ名を強調します。プレビューには bat 内蔵の Todo.txt 構文定義を使い、画面が狭い場合は一覧の下に表示します。検索には ripgrep（`rg`）を使い、`.git` と `.gitignore` に一致するパスを除外します。Enter で Neovim を開きます。`-t` または `--tuxedo` を付けると Enter で Tuxedo を開きます。Ctrl-E は常に Neovim、Ctrl-T は常に Tuxedo、Esc はキャンセルです。Zsh では `ra` と `ran` が `reveal-actions-with-neovim`、`rat` が `reveal-actions-with-tuxedo`、`st` が mise 用の `search-task` に展開されます。両 OS とも bootstrap が Go を用意してビルドします。ビルド済み CLI の起動には Go は不要です。Go のソース変更後は `mise run build-cli` と `mise run test-cli` を実行してください。一覧選択からエディタ起動まで確かめるには、端末で `mise run smoke-cli` を実行します。
 - **自動更新の抑制：** グローバルな mise 設定では `auto_update = true` を有効にしており、該当する対話コマンドの実行前に新しいリリースを確認します。一時的に止めたい場合は `MISE_AUTO_UPDATE=false` を指定してください。
 - **CI とローカル検査の違い：** GitHub Actions は Ubuntu 上で軽量な静的検査（`mise run check-ci`）だけを実行し、配備テストや macOS ジョブは実行しません。全体の静的検査と隔離環境での配備テストには、ローカルで `MISE_ENV=ci` を使います。ツールの導入と Git hook の前提条件は[検証用ツールと CI](./docs/operations.md#検証用ツールと-ci)を参照してください。
 
