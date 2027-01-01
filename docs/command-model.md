@@ -20,8 +20,8 @@
 | コマンド                         | 用途                                                       |
 | -------------------------------- | ---------------------------------------------------------- |
 | `reveal-actions`                 | `todo.txt` をパスで検索し、Neovim または Tuxedo で開く     |
-| `reveal-actions-with-neovim`     | Enter で Neovim を開く（`ra`、`ran`）                      |
-| `reveal-actions-with-tuxedo`     | Enter で Tuxedo を開く（`rat`）                            |
+| `reveal-actions-with-neovim`     | `todo.txt` をパスで検索し、Neovim で開く                   |
+| `reveal-actions-with-tuxedo`     | `todo.txt` をパスで検索し、Tuxedo で開く                   |
 | `reveal-process`                 | プロセス一覧を `fzf` で検索・確認する                      |
 | `reveal-process-cpu`             | CPU 使用率順にソートしてプロセス一覧を表示する             |
 | `reveal-process-memory`          | メモリ使用量順にソートしてプロセス一覧を表示する           |
@@ -30,7 +30,7 @@
 | `reveal-repository-with-fork`    | リポジトリを Fork で開く                                   |
 | `reveal-repository-with-lazygit` | リポジトリで Lazygit を起動する                            |
 | `reveal-repository-with-neovim`  | リポジトリを Neovim で開く                                 |
-| `search-abbreviation`            | シェルの省略コマンド定義を検索・確認する（`sa`）           |
+| `search-abbreviation`            | シェルの省略コマンド定義を検索・確認する                   |
 | `search-bookmarks`               | ブラウザのブックマークを横断検索する                       |
 | `search-bookmarks-chrome`        | Google Chrome のブックマークを検索する                     |
 | `search-bookmarks-safari`        | Safari のブックマークを検索する                            |
