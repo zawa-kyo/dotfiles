@@ -134,8 +134,8 @@ keymap("n", "mO", function()
   vim.fn.append(vim.fn.line(".") - 1, "")
 end, opts("Add blank line above"))
 
--- A fixed expression keeps the user's replacement literal, including /, & and backslashes.
-local confirm_substitute = [[%s//\=g:config_last_search_replacement/gc]]
+-- Use the replacement literally and keep its temporary expression out of :& history.
+local confirm_substitute = [[keeppatterns %s//\=g:config_last_search_replacement/gc]]
 
 ---Prompt for replacement text and reuse the last search pattern.
 local function replace_last_search(command, title)
