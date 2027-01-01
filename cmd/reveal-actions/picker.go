@@ -18,8 +18,12 @@ func pickFile(files []string, preferred editor) (*fzf.Selection, error) {
 	for _, path := range files {
 		items = append(items, fzf.Item{Label: label(cwd, path), Value: path})
 	}
-	header := "Enter: " + string(preferred) + "   Ctrl-E: Neovim   Ctrl-T: Tuxedo   Esc: cancel"
-	return fzf.Pick(items, "head -n 80 {value}", "ctrl-t,ctrl-e", "--prompt=actions> ", "--header="+header)
+	header := "Enter: " + string(preferred) + "   Esc: cancel\nCtrl-E: Neovim   Ctrl-T: Tuxedo"
+	return fzf.Pick(items, "head -n 80 {value}", "ctrl-t,ctrl-e",
+		"--prompt=actions> ",
+		"--header="+header,
+		"--preview-window=right,60%,wrap",
+	)
 }
 
 // Keep enough context to distinguish equal directory names.
