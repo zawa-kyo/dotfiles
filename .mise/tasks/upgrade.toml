@@ -33,5 +33,5 @@ run = [{ task = "upgrade-local-tools" }, { task = "upgrade-global-tools" }]
 description = "Upgrade Neovim plugins managed by lazy.nvim"
 run = '''
 XDG_CACHE_HOME=/tmp XDG_STATE_HOME=/tmp XDG_CONFIG_HOME="$PWD/dotfiles/editors" \
-nvim -l setup/upgrade-nvim-plugins.lua
+NVIM_APPNAME=nvim nvim -l setup/upgrade-nvim-plugins.lua
 '''

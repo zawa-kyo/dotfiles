@@ -49,6 +49,8 @@ Linux でこのリポジトリにコミットするとき、hk の pre-commit ho
 - Lua やフォーマッタ対象ファイルを変更した場合は `MISE_ENV=ci mise run format` を実行する
 - プラグイン、provider、runtime 設定を変更した場合は適切な検証環境の `nvim` 内で `:checkhealth` を実行する
 
+`mise run upgrade-nvim-plugins` は、シェルの `NVIM_APPNAME` にかかわらず、このリポジトリの `nvim` 構成だけを更新します。プラグインのビルドに失敗したら、原因を解消し、同じ `nvim` 構成で `:Lazy build <plugin>` を実行して結果を確認してください。同じコミットでは、更新タスクを再実行してもビルドが再試行されないことがあります。また、固定版の lazy.nvim がエラーとして記録しない無出力のビルド失敗は、このタスクの終了コードには反映されません。
+
 ### シェルスクリプト、タスク、端末設定
 
 - `MISE_ENV=ci mise run check` を実行する。シェルだけを確認する場合は `MISE_ENV=ci mise run check-shell` も利用できる
